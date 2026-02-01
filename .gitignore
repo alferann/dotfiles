@@ -1,0 +1,18 @@
+# Cache
+*.cache
+.cache/
+
+# Pywal generated (sera régénéré localement)
+.cache/wal/
+
+# Logs
+*.log
+
+# Temp
+*.tmp
+*~
+.swp
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,222 @@
+/* ============================================
+   WAYBAR STYLE - ÎLOTS
+   ============================================ */
+
+@import "~/.cache/wal/colors-waybar.css";
+
+* {
+    font-family: "CaskaydiaCove Nerd Font Mono", monospace;
+    font-size: 13px;
+    border: none;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: transparent;
+}
+
+#custom-arch-menu {
+    background-color: rgba(30, 30, 46, 0.85);
+    color: @color4;
+    padding: 0 18px;
+    margin: 5px;
+    border-radius: 12px;
+    border: 2px solid @color1;
+    font-size: 20px;
+    transition: all 0.3s ease;
+}
+
+#custom-arch-menu:hover {
+    background-color: @color1;
+    color: @background;
+    transform: scale(1.1);
+}
+
+#custom-media {
+    background-color: rgba(30, 30, 46, 0.85);
+    color: @foreground;
+    padding: 0 15px;
+    margin: 5px 5px 5px 0;
+    border-radius: 12px;
+    border: 2px solid @color2;
+    transition: all 0.3s ease;
+}
+
+#custom-media.Playing {
+    color: @color2;
+}
+
+#custom-media.Paused {
+    color: @color3;
+    opacity: 0.7;
+}
+
+#clock {
+    background-color: rgba(30, 30, 46, 0.85);
+    color: @foreground;
+    padding: 0 20px;
+    margin: 5px 5px 5px 0;
+    border-radius: 12px 0 0 12px;
+    border: 2px solid @color1;
+    border-right: none;
+    font-weight: bold;
+}
+
+#workspaces {
+    background-color: rgba(30, 30, 46, 0.85);
+    padding: 0 8px;
+    margin: 5px 5px 5px 0;
+    border-radius: 0 12px 12px 0;
+    border: 2px solid @color1;
+    border-left: 1px solid @color0;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    margin: 0 2px;
+    background-color: transparent;
+    color: @foreground;
+    border-radius: 50%;
+    min-width: 24px;
+    transition: all 0.3s cubic-bezier(0.55, 0.085, 0.68, 0.53);
+}
+
+#workspaces button:not(.active) {
+    opacity: 0.5;
+    font-size: 10px;
+}
+
+#workspaces button.active {
+    background-color: @color1;
+    color: @background;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    min-width: 32px;
+    padding: 0 12px;
+}
+
+.custom-separator-1,
+.custom-separator-2,
+.custom-separator-3,
+.custom-separator-4 {
+    background: transparent;
+    margin: 0;
+    padding: 0;
+}
+
+#memory {
+    background-color: rgba(30, 30, 46, 0.85);
+    color: @color5;
+    padding: 0 15px;
+    margin: 5px;
+    border-radius: 12px;
+    border: 2px solid @color5;
+}
+
+#custom-mullvad {
+    background-color: rgba(30, 30, 46, 0.85);
+    padding: 0 12px;
+    margin: 5px 0 5px 5px;
+    border-radius: 12px 0 0 12px;
+    border: 2px solid @color1;
+    border-right: none;
+}
+
+#network {
+    background-color: rgba(30, 30, 46, 0.85);
+    padding: 0 12px;
+    margin: 5px 0;
+    border-top: 2px solid @color1;
+    border-bottom: 2px solid @color1;
+}
+
+#custom-gammastep {
+    background-color: rgba(30, 30, 46, 0.85);
+    padding: 0 12px;
+    margin: 5px 5px 5px 0;
+    border-radius: 0 12px 12px 0;
+    border: 2px solid @color1;
+    border-left: none;
+}
+
+#custom-gammastep.Day { color: #89b4fa; }
+#custom-gammastep.Sunrise { color: #fab387; }
+#custom-gammastep.Sunset { color: #f9e2af; }
+#custom-gammastep.Night { color: #f38ba8; }
+#custom-gammastep.off { color: @foreground; opacity: 0.5; }
+
+#battery {
+    background-color: rgba(30, 30, 46, 0.85);
+    padding: 0 15px;
+    margin: 5px;
+    border-radius: 12px;
+    border: 2px solid @color1;
+}
+
+#battery.charging { color: @color2; }
+#battery.warning { color: @color3; animation: blink 1s linear infinite; }
+#battery.critical { color: @color1; animation: blink 0.5s linear infinite; }
+
+@keyframes blink { to { opacity: 0.5; } }
+
+#custom-dashboard {
+    background-color: rgba(30, 30, 46, 0.85);
+    padding: 0 12px;
+    margin: 5px 0 5px 5px;
+    border-radius: 12px 0 0 12px;
+    border: 2px solid @color1;
+    border-right: none;
+    font-size: 18px;
+}
+
+#custom-theme {
+    background-color: rgba(30, 30, 46, 0.85);
+    padding: 0 12px;
+    margin: 5px 5px 5px 0;
+    border-radius: 0 12px 12px 0;
+    border: 2px solid @color1;
+    border-left: none;
+    font-size: 16px;
+}
+
+#custom-speech-indicator {
+    background-color: rgba(30, 30, 46, 0.85);
+    padding: 0 10px;
+    margin: 5px 0 5px 5px;
+    border-radius: 12px 0 0 12px;
+    border: 2px solid @color1;
+    border-right: none;
+    font-size: 18px;
+}
+
+#custom-speech-indicator.active {
+    color: @color1;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+#custom-speech-indicator.inactive {
+    color: @foreground;
+    opacity: 0.4;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+#tray {
+    background-color: rgba(30, 30, 46, 0.85);
+    padding: 0 12px;
+    margin: 5px 5px 5px 0;
+    border-radius: 0 12px 12px 0;
+    border: 2px solid @color1;
+    border-left: 1px solid @color0;
+}
+
+tooltip {
+    background-color: rgba(30, 30, 46, 0.95);
+    border: 2px solid @color1;
+    border-radius: 8px;
+    padding: 10px;
+}

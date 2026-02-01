@@ -1,0 +1,64 @@
+📁 STRUCTURE DU REPO DOTFILES
+================================
+
+dotfiles-github/
+├── README.md                    # Présentation du repo
+├── INSTALL.md                   # Guide installation complète
+├── install.sh                   # Script automatique (avec Monero GUI)
+├── .gitignore                   # Fichiers à ignorer
+│
+├── hypr/
+│   └── .config/hypr/
+│       ├── hyprland.conf        # Config principale (avec Monero keybind)
+│       ├── hyprlock.conf        # Lock screen
+│       ├── hypridle.conf        # Idle management
+│       └── hyprpaper.conf       # Wallpaper
+│
+├── waybar/
+│   └── .config/waybar/
+│       ├── config               # Configuration JSON
+│       ├── style.css            # Style CSS complet
+│       └── scripts/             # Tous les scripts
+│           ├── power-menu.sh
+│           ├── mullvad-status.sh
+│           ├── mullvad-toggle.sh
+│           ├── gammastep-status.sh
+│           ├── dashboard.sh
+│           ├── wallpaper-picker.sh
+│           ├── speech-indicator.sh
+│           └── speech-toggle.sh
+│
+├── kitty/
+│   └── .config/kitty/
+│       └── kitty.conf
+│
+├── mako/
+│   └── .config/mako/
+│       └── config
+│
+├── wofi/
+│   └── .config/wofi/
+│       └── style.css
+│
+├── starship/
+│   └── .config/
+│       └── starship.toml
+│
+├── gtk/
+│   └── .config/gtk-3.0/
+│       └── settings.ini
+│
+└── bash/
+    ├── .bashrc
+    └── .bash_profile
+
+TOTAL : 25 fichiers
+
+MODIFICATIONS PRINCIPALES :
+✅ Monero GUI ajouté dans install.sh
+✅ Keybind SUPER + M pour Monero dans hyprland.conf
+✅ Workspace 2 assigné à Monero
+✅ Opacity rule pour Monero GUI
+✅ README.md mis à jour avec Monero
+✅ Structure GNU Stow parfaite
+✅ Tous les scripts exécutables
