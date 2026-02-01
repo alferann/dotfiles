@@ -1,8 +1,8 @@
 #!/bin/bash
 if pgrep -x gammastep > /dev/null; then
     hour=$(date +%H)
-    lat="48.6"
-    long="2.3"
+    lat="43.3"
+    long="-0.366667"
     if [ $hour -ge 6 ] && [ $hour -lt 8 ]; then
         icon="🌅"; status="Sunrise"
     elif [ $hour -ge 8 ] && [ $hour -lt 18 ]; then
