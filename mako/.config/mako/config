@@ -1,4 +1,4 @@
-include ~/.cache/wal/colors-mako
+include=~/.cache/wal/colors-mako
 
 anchor=top-right
 margin=10

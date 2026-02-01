@@ -96,10 +96,10 @@ window#waybar {
     padding: 0 12px;
 }
 
-.custom-separator-1,
-.custom-separator-2,
-.custom-separator-3,
-.custom-separator-4 {
+#custom-separator-1,
+#custom-separator-2,
+#custom-separator-3,
+#custom-separator-4 {
     background: transparent;
     margin: 0;
     padding: 0;

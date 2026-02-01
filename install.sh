@@ -35,9 +35,9 @@ sudo pacman -S --needed --noconfirm \
     bluez bluez-utils blueman openssh \
     nautilus gvfs gvfs-mtp gvfs-smb file-roller \
     firefox telegram-desktop gimp freecad xournalpp libreoffice-fresh vlc \
-    btop micro neofetch brightnessctl \
+    btop micro fastfetch brightnessctl \
     git base-devel stow docker \
-    ttf-cascadia-mono-nerd ttf-jetbrains-mono-nerd \
+    ttf-cascadia-code-nerd ttf-jetbrains-mono-nerd \
     noto-fonts noto-fonts-emoji ttf-font-awesome \
     arc-gtk-theme papirus-icon-theme capitaine-cursors \
     python-pywal imagemagick gammastep \
@@ -54,6 +54,7 @@ if ! command -v yay &> /dev/null; then
     cd yay
     makepkg -si --noconfirm
     cd ~
+    rm -rf /tmp/yay
 fi
 
 # ============================================
@@ -89,7 +90,7 @@ sudo systemctl enable NetworkManager bluetooth ly docker
 sudo systemctl enable --now ollama mullvad-daemon
 sudo ufw enable
 sudo ufw allow 3000/tcp
-sudo usermod -aG docker,video $USER
+sudo usermod -aG docker,video "$USER"
 
 # ============================================
 # DOSSIERS
@@ -104,7 +105,7 @@ echo "✅ INSTALLATION TERMINÉE !"
 echo "✅ =========================================="
 echo ""
 echo "📋 PROCHAINES ÉTAPES :"
-echo "  1. cd ~/dotfiles"
+echo "  1. cd ~/archlinux_hyprland_dotfiles"
 echo "  2. stow */"
 echo "  3. Télécharger wallpaper dans ~/Pictures/wallpaper.jpg"
 echo "  4. wal -i ~/Pictures/wallpaper.jpg -n"

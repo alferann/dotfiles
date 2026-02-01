@@ -8,5 +8,5 @@ case "$choice" in
     "🔵 Bluetooth") blueman-manager ;;
     "⚙️ Hyprland conf") kitty -e micro ~/.config/hypr/hyprland.conf ;;
     "📊 System Monitor") kitty -e btop ;;
-    "ℹ️ System Info") kitty -e sh -c "neofetch && read" ;;
+    "ℹ️ System Info") kitty -e sh -c "fastfetch && read" ;;
 esac

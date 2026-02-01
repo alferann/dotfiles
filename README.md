@@ -60,8 +60,8 @@ Suivre `INSTALL.md` pour l'installation complète depuis zéro.
 
 ```bash
 cd ~
-git clone https://github.com/[votre-username]/dotfiles.git
-cd dotfiles
+git clone https://github.com/[votre-username]/archlinux_hyprland_dotfiles.git
+cd archlinux_hyprland_dotfiles
 ```
 
 ### 3. Exécuter le script

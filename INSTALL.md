@@ -13,8 +13,8 @@ Installation complète Arch Linux + Hyprland de A à Z.
 Sur votre système actuel :
 
 ```bash
-# Télécharger ISO
-wget https://mirror.rackspace.com/archlinux/iso/2025.01.01/archlinux-2025.01.01-x86_64.iso
+# Télécharger ISO depuis https://archlinux.org/download/
+wget https://mirror.rackspace.com/archlinux/iso/latest/archlinux-x86_64.iso
 
 # Créer clé (⚠️ vérifier /dev/sdX)
 sudo dd if=archlinux-*.iso of=/dev/sdX bs=4M status=progress oflag=sync
@@ -108,8 +108,8 @@ ping -c 3 archlinux.org
 ```bash
 # Cloner ce repo
 cd ~
-git clone https://github.com/[votre-username]/dotfiles.git
-cd dotfiles
+git clone https://github.com/[votre-username]/archlinux_hyprland_dotfiles.git
+cd archlinux_hyprland_dotfiles
 
 # Exécuter script
 chmod +x install.sh
@@ -127,7 +127,7 @@ chmod +x install.sh
 
 ```bash
 # Activer dotfiles
-cd ~/dotfiles
+cd ~/archlinux_hyprland_dotfiles
 stow */
 
 # Télécharger wallpaper

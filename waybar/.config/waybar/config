@@ -118,7 +118,7 @@
         "exec": "~/.config/waybar/scripts/gammastep-status.sh",
         "interval": 60,
         "return-type": "json",
-        "on-click": "pkill gammastep || gammastep -l 48.6:2.3 &",
+        "on-click": "pkill gammastep || gammastep -l 44.8378:-0.5792 &",
         "tooltip": true
     },
     

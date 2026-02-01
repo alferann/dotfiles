@@ -61,4 +61,4 @@ MODIFICATIONS PRINCIPALES :
 ✅ Opacity rule pour Monero GUI
 ✅ README.md mis à jour avec Monero
 ✅ Structure GNU Stow parfaite
-✅ Tous les scripts exécutables
+✅ Tous les scripts exécutables (chmod +x)
