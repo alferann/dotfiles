@@ -27,7 +27,7 @@ window#waybar {
     padding: 0 15px;
     margin: 5px 4px;
     border-radius: 12px;
-    border: 1px solid @color1;
+    border: 0px solid @color1;
     transition: all 0.3s ease;
     min-width: 20px;
 }
@@ -45,7 +45,7 @@ window#waybar {
     padding: 0 15px;
     margin: 5px 4px;
     border-radius: 12px;
-    border: 1px solid @color2;
+    border: 0px solid @color2;
     transition: all 0.3s ease;
 }
 
@@ -60,7 +60,7 @@ window#waybar {
     padding: 0 15px;
     margin: 5px 4px;
     border-radius: 12px;
-    border: 1px solid @color5;
+    border: 0px solid @color5;
 }
 
 /* --- Battery (ilot seul) --- */
@@ -70,7 +70,7 @@ window#waybar {
     padding: 0 15px;
     margin: 5px 4px;
     border-radius: 12px;
-    border: 1px solid @color1;
+    border: 0px solid @color1;
 }
 
 #battery.charging { color: @color2; }
@@ -91,7 +91,7 @@ window#waybar {
 #system {
     background-color: alpha(@background, 0.85);
     border-radius: 12px;
-    border: 1px solid @color1;
+    border: 0px solid @color1;
     margin: 5px 4px;
     padding: 0;
 }
@@ -137,13 +137,25 @@ window#waybar {
 }
 
 #workspaces button.active {
-    background-color: @color1;
+    background: linear-gradient(
+        135deg,
+        alpha(@color1, 0.85) 0%,
+        alpha(@color2, 0.7) 100%
+    );
     color: @background;
-    border-radius: 8px;
+    border-radius: 12px;
     font-size: 14px;
     font-weight: bold;
     min-width: 32px;
     padding: 0 12px;
+}
+
+/* Dernier workspace actif : epouse le bord droit de l'ilot */
+#workspaces button:last-child.active {
+    margin-right: -8px;
+    padding-right: 20px;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
 }
 
 /* --- Connectivity : Mullvad + Network + Gammastep --- */
@@ -160,7 +172,7 @@ window#waybar {
 
 #network {
     background-color: transparent;
-    color: @color5;
+    color: @color6;
     padding: 0 12px;
     margin: 0;
     border: none;
@@ -177,11 +189,12 @@ window#waybar {
     border-radius: 0;
 }
 
-#custom-gammastep.Day { color: @color4; }
-#custom-gammastep.Sunrise { color: @color3; }
-#custom-gammastep.Sunset { color: @color11; }
-#custom-gammastep.Night { color: @color1; }
-#custom-gammastep.off { color: @foreground; opacity: 0.5; }
+/* Couleurs fixes pour gammastep (independantes du theme pywal) */
+#custom-gammastep.Day { color: #FFD93D; }      /* Jaune soleil */
+#custom-gammastep.Sunrise { color: #FF8C00; }  /* Orange lever */
+#custom-gammastep.Sunset { color: #FF8C00; }   /* Orange coucher */
+#custom-gammastep.Night { color: #4A90D9; }    /* Bleu nuit */
+#custom-gammastep.off { color: #888888; opacity: 0.5; }
 
 /* --- Tools : Dashboard + Theme --- */
 
@@ -247,7 +260,7 @@ window#waybar {
 
 tooltip {
     background-color: alpha(@background, 0.95);
-    border: 1px solid @color1;
-    border-radius: 8px;
+    border: 0px solid @color1;
+    border-radius: 12px;
     padding: 10px;
 }

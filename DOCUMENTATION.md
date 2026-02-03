@@ -343,7 +343,7 @@ est modifie. Les deux chemins pointent vers le meme fichier.
 ### 3.2 Structure du depot
 
 ```
-archlinux_hyprland_dotfiles/
+dotfiles/
 |
 |-- install.sh                          # Script d'installation automatique
 |-- README.md                           # Presentation du projet
@@ -1023,7 +1023,7 @@ systemctl list-unit-files --state=enabled  # Services actifs
 
 ```bash
 # Deployer tous les dotfiles
-cd ~/archlinux_hyprland_dotfiles && stow */
+cd ~/dotfiles && stow */
 
 # Voir changements non commites
 git diff

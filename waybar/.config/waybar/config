@@ -55,10 +55,10 @@
         "format": "{player_icon} {artist} - {title}",
         "format-paused": "{status_icon} {artist} - {title}",
         "player-icons": {
-            "default": ""
+            "default": "󰎆"
         },
         "status-icons": {
-            "paused": ""
+            "paused": "󰏤"
         },
         "max-length": 40,
         "on-click": "playerctl play-pause",

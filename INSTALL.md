@@ -378,8 +378,8 @@ ping -c 3 archlinux.org
 ```bash
 # Cloner ce repo
 cd ~
-git clone https://github.com/[votre-username]/archlinux_hyprland_dotfiles.git
-cd archlinux_hyprland_dotfiles
+git clone https://github.com/[votre-username]/dotfiles.git
+cd dotfiles
 
 # Executer script
 chmod +x install.sh
@@ -400,12 +400,12 @@ Duree : 30-45 minutes
 
 ```bash
 # Activer dotfiles
-cd ~/archlinux_hyprland_dotfiles
+cd ~/dotfiles
 stow */
 
 # Verifier liens symboliques crees
 ls -la ~/.config/hypr/
-# -> hyprland.conf -> ../../archlinux_hyprland_dotfiles/hypr/.config/hypr/hyprland.conf
+# -> hyprland.conf -> ../../dotfiles/hypr/.config/hypr/hyprland.conf
 
 # Telecharger wallpaper
 wget -O ~/Pictures/wallpaper.jpg "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80"
@@ -475,9 +475,9 @@ systemctl status docker            # Active
 ### Dotfiles
 
 ```bash
-ls -la ~/.config/hypr/hyprland.conf   # -> symlink vers ~/archlinux_hyprland_dotfiles/
+ls -la ~/.config/hypr/hyprland.conf   # -> symlink vers ~/dotfiles/
 ls ~/.cache/wal/colors-*.conf         # Fichiers pywal generes
-cd ~/archlinux_hyprland_dotfiles && git status  # Clean working tree
+cd ~/dotfiles && git status  # Clean working tree
 ```
 
 ### Performance

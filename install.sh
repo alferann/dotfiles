@@ -46,14 +46,14 @@ run_step "Paquets officiels" sudo pacman -S --needed --noconfirm \
     networkmanager network-manager-applet \
     bluez bluez-utils blueman openssh \
     nautilus gvfs gvfs-mtp gvfs-smb file-roller \
-    telegram-desktop gimp freecad xournalpp libreoffice-fresh vlc \
+    telegram-desktop gimp freecad xournalpp libreoffice-fresh vlc imv \
     btop fastfetch brightnessctl \
     git base-devel stow docker cmake cpio \
     ttf-cascadia-code-nerd ttf-jetbrains-mono-nerd \
     noto-fonts noto-fonts-emoji ttf-font-awesome \
     papirus-icon-theme capitaine-cursors \
     python-pywal imagemagick gammastep \
-    unzip p7zip wget curl tree ufw wdisplays playerctl zenity less
+    unzip p7zip wget curl tree ufw wdisplays playerctl yad zenity micro less
 
 # ============================================
 # [3/9] YAY (AUR helper)
@@ -131,7 +131,7 @@ mkdir -p ~/Notes ~/Pictures
 # ============================================
 echo ""
 echo "[8/9] Dotfiles et theme initial..."
-cd ~/archlinux_hyprland_dotfiles
+cd ~/dotfiles
 run_step "GNU Stow" stow */
 run_step "Pywal theme initial" wal --theme base16-mocha -n -e
 ln -sf ~/.cache/wal/colors-waybar.css ~/.config/waybar/colors-waybar.css
