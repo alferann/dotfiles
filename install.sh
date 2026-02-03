@@ -46,8 +46,8 @@ run_step "Paquets officiels" sudo pacman -S --needed --noconfirm \
     networkmanager network-manager-applet \
     bluez bluez-utils blueman openssh \
     nautilus gvfs gvfs-mtp gvfs-smb file-roller \
-    firefox telegram-desktop gimp freecad xournalpp libreoffice-fresh vlc \
-    btop micro fastfetch brightnessctl \
+    telegram-desktop gimp freecad xournalpp libreoffice-fresh vlc \
+    btop fastfetch brightnessctl \
     git base-devel stow docker cmake cpio \
     ttf-cascadia-code-nerd ttf-jetbrains-mono-nerd \
     noto-fonts noto-fonts-emoji ttf-font-awesome \
@@ -78,11 +78,10 @@ echo "[4/9] Paquets AUR..."
 AUR_PACKAGES=(
     ly brave-bin vesktop visual-studio-code-bin
     github-desktop-bin mullvad-vpn-bin bitwarden-bin
-    monero-gui
-    nerd-dictation-git hyprpicker hyprshot hyprkeys
-    nwg-dock-hyprland nwg-look
+    monero-gui obsidian-bin
+    nerd-dictation-git hyprpicker hyprshot
+    nwg-look swayosd-git
     catppuccin-gtk-theme-mocha nordic-theme-git arc-gtk-theme
-    ollama
 )
 for pkg in "${AUR_PACKAGES[@]}"; do
     echo "  -> $pkg"
@@ -116,10 +115,8 @@ echo "[6/9] Services..."
 run_step "Enable NetworkManager" sudo systemctl enable --now NetworkManager
 run_step "Enable bluetooth" sudo systemctl enable --now bluetooth
 run_step "Enable docker" sudo systemctl enable docker
-run_step "Enable ollama" sudo systemctl enable --now ollama
 run_step "Enable mullvad" sudo systemctl enable --now mullvad-daemon
 run_step "Enable ufw" sudo ufw enable
-run_step "UFW allow 3000" sudo ufw allow 3000/tcp comment "Open WebUI"
 run_step "Ajout groupes user" sudo usermod -aG docker,video "$USER"
 
 # ============================================
@@ -167,7 +164,5 @@ echo "  2. wal -i ~/Pictures/wallpaper.jpg"
 echo "  3. sudo reboot"
 echo ""
 echo "POST-INSTALLATION (apres reboot) :"
-echo "  - Open WebUI : docker run -d -p 3000:8080 -v open-webui:/app/backend/data --name open-webui --restart always ghcr.io/open-webui/open-webui:main"
-echo "  - Ollama : ollama pull llama3.2"
 echo "  - Voir INSTALL.md pour le guide complet post-installation"
 echo ""

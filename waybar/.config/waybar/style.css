@@ -104,7 +104,7 @@ window#waybar {
 
 #clock {
     background-color: transparent;
-    color: @foreground;
+    color: @color4;
     padding: 0 15px;
     margin: 0;
     border: none;
@@ -125,7 +125,7 @@ window#waybar {
     padding: 0 8px;
     margin: 0 2px;
     background-color: transparent;
-    color: @foreground;
+    color: @color7;
     border-radius: 50%;
     min-width: 24px;
     transition: all 0.3s cubic-bezier(0.55, 0.085, 0.68, 0.53);
@@ -150,6 +150,7 @@ window#waybar {
 
 #custom-mullvad {
     background-color: transparent;
+    color: @color2;
     padding: 0 12px;
     margin: 0;
     border: none;
@@ -159,6 +160,7 @@ window#waybar {
 
 #network {
     background-color: transparent;
+    color: @color5;
     padding: 0 12px;
     margin: 0;
     border: none;
@@ -168,6 +170,7 @@ window#waybar {
 
 #custom-gammastep {
     background-color: transparent;
+    color: @color3;
     padding: 0 12px;
     margin: 0;
     border: none;
@@ -184,6 +187,7 @@ window#waybar {
 
 #custom-dashboard {
     background-color: transparent;
+    color: @color6;
     padding: 0 12px;
     margin: 0;
     border: none;
@@ -194,6 +198,7 @@ window#waybar {
 
 #custom-theme {
     background-color: transparent;
+    color: @color4;
     padding: 0 12px;
     margin: 0;
     border: none;
