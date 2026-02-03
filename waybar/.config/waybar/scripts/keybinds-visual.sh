@@ -49,7 +49,7 @@ tr:nth-child(odd) { background: ${color8}22; }
 <tr><td>SUPER + F</td><td>Plein ecran</td></tr>
 <tr><td>SUPER + T</td><td>Flottant</td></tr>
 <tr><td>SUPER + L</td><td>Verrouiller</td></tr>
-<tr><td>SUPER + 2</td><td>Scratchpad</td></tr>
+<tr><td>SUPER + ²</td><td>Scratchpad</td></tr>
 </table>
 </div>
 

@@ -106,7 +106,7 @@
         "interval": 5,
         "return-type": "json",
         "on-click": "~/.config/waybar/scripts/mullvad-toggle.sh",
-        "on-click-right": "mullvad-vpn",
+        "on-click-right": "\"/opt/Mullvad VPN/mullvad-vpn\"",
         "tooltip": true
     },
 
