@@ -1,12 +1,12 @@
 /* ============================================
-   WAYBAR STYLE - ÎLOTS
+   WAYBAR STYLE - ILOTS GROUPES
    ============================================ */
 
-@import "~/.cache/wal/colors-waybar.css";
+@import "colors-waybar.css";
 
 * {
-    font-family: "CaskaydiaCove Nerd Font Mono", monospace;
-    font-size: 13px;
+    font-family: "CaskaydiaCove Nerd Font", "Font Awesome 7 Free Solid", "Font Awesome 7 Brands", monospace;
+    font-size: 15px;
     border: none;
     min-height: 0;
 }
@@ -15,60 +15,110 @@ window#waybar {
     background-color: transparent;
 }
 
+/* ===================================================
+   ILOTS AUTONOMES (modules seuls)
+   =================================================== */
+
+/* --- Arch menu --- */
+
 #custom-arch-menu {
-    background-color: rgba(30, 30, 46, 0.85);
+    background-color: alpha(@background, 0.85);
     color: @color4;
-    padding: 0 18px;
-    margin: 5px;
+    padding: 0 15px;
+    margin: 5px 4px;
     border-radius: 12px;
-    border: 2px solid @color1;
-    font-size: 20px;
+    border: 1px solid @color1;
     transition: all 0.3s ease;
+    min-width: 20px;
 }
 
 #custom-arch-menu:hover {
     background-color: @color1;
     color: @background;
-    transform: scale(1.1);
 }
 
-#custom-media {
-    background-color: rgba(30, 30, 46, 0.85);
+/* --- Media --- */
+
+#mpris {
+    background-color: alpha(@background, 0.85);
     color: @foreground;
     padding: 0 15px;
-    margin: 5px 5px 5px 0;
+    margin: 5px 4px;
     border-radius: 12px;
-    border: 2px solid @color2;
+    border: 1px solid @color2;
     transition: all 0.3s ease;
 }
 
-#custom-media.Playing {
-    color: @color2;
+#mpris.playing { color: @color2; }
+#mpris.paused { color: @color3; opacity: 0.7; }
+
+/* --- Memory (ilot seul) --- */
+
+#memory {
+    background-color: alpha(@background, 0.85);
+    color: @color5;
+    padding: 0 15px;
+    margin: 5px 4px;
+    border-radius: 12px;
+    border: 1px solid @color5;
 }
 
-#custom-media.Paused {
-    color: @color3;
-    opacity: 0.7;
+/* --- Battery (ilot seul) --- */
+
+#battery {
+    background-color: alpha(@background, 0.85);
+    padding: 0 15px;
+    margin: 5px 4px;
+    border-radius: 12px;
+    border: 1px solid @color1;
 }
+
+#battery.charging { color: @color2; }
+#battery.warning { color: @color3; animation: blink 1s linear infinite; }
+#battery.critical { color: @color1; animation: blink 0.5s linear infinite; }
+
+@keyframes blink { to { opacity: 0.5; } }
+
+/* ===================================================
+   ILOTS GROUPES (sous-ilots colles, rebords arrondis)
+   =================================================== */
+
+/* --- Conteneur groupe : fond + bordure arrondie --- */
+
+#center,
+#connectivity,
+#tools,
+#system {
+    background-color: alpha(@background, 0.85);
+    border-radius: 12px;
+    border: 1px solid @color1;
+    margin: 5px 4px;
+    padding: 0;
+}
+
+/* ===================================================
+   SOUS-ILOTS : modules dans les groupes
+   =================================================== */
+
+/* --- Centre : Clock + Workspaces --- */
 
 #clock {
-    background-color: rgba(30, 30, 46, 0.85);
+    background-color: transparent;
     color: @foreground;
-    padding: 0 20px;
-    margin: 5px 5px 5px 0;
-    border-radius: 12px 0 0 12px;
-    border: 2px solid @color1;
-    border-right: none;
+    padding: 0 15px;
+    margin: 0;
+    border: none;
+    border-radius: 0;
     font-weight: bold;
+    border-right: 1px solid alpha(@foreground, 0.15);
 }
 
 #workspaces {
-    background-color: rgba(30, 30, 46, 0.85);
+    background-color: transparent;
     padding: 0 8px;
-    margin: 5px 5px 5px 0;
-    border-radius: 0 12px 12px 0;
-    border: 2px solid @color1;
-    border-left: 1px solid @color0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
 }
 
 #workspaces button {
@@ -96,103 +146,76 @@ window#waybar {
     padding: 0 12px;
 }
 
-#custom-separator-1,
-#custom-separator-2,
-#custom-separator-3,
-#custom-separator-4 {
-    background: transparent;
-    margin: 0;
-    padding: 0;
-}
-
-#memory {
-    background-color: rgba(30, 30, 46, 0.85);
-    color: @color5;
-    padding: 0 15px;
-    margin: 5px;
-    border-radius: 12px;
-    border: 2px solid @color5;
-}
+/* --- Connectivity : Mullvad + Network + Gammastep --- */
 
 #custom-mullvad {
-    background-color: rgba(30, 30, 46, 0.85);
+    background-color: transparent;
     padding: 0 12px;
-    margin: 5px 0 5px 5px;
-    border-radius: 12px 0 0 12px;
-    border: 2px solid @color1;
-    border-right: none;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    border-right: 1px solid alpha(@foreground, 0.15);
 }
 
 #network {
-    background-color: rgba(30, 30, 46, 0.85);
+    background-color: transparent;
     padding: 0 12px;
-    margin: 5px 0;
-    border-top: 2px solid @color1;
-    border-bottom: 2px solid @color1;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    border-right: 1px solid alpha(@foreground, 0.15);
 }
 
 #custom-gammastep {
-    background-color: rgba(30, 30, 46, 0.85);
+    background-color: transparent;
     padding: 0 12px;
-    margin: 5px 5px 5px 0;
-    border-radius: 0 12px 12px 0;
-    border: 2px solid @color1;
-    border-left: none;
+    margin: 0;
+    border: none;
+    border-radius: 0;
 }
 
-#custom-gammastep.Day { color: #89b4fa; }
-#custom-gammastep.Sunrise { color: #fab387; }
-#custom-gammastep.Sunset { color: #f9e2af; }
-#custom-gammastep.Night { color: #f38ba8; }
+#custom-gammastep.Day { color: @color4; }
+#custom-gammastep.Sunrise { color: @color3; }
+#custom-gammastep.Sunset { color: @color11; }
+#custom-gammastep.Night { color: @color1; }
 #custom-gammastep.off { color: @foreground; opacity: 0.5; }
 
-#battery {
-    background-color: rgba(30, 30, 46, 0.85);
-    padding: 0 15px;
-    margin: 5px;
-    border-radius: 12px;
-    border: 2px solid @color1;
-}
-
-#battery.charging { color: @color2; }
-#battery.warning { color: @color3; animation: blink 1s linear infinite; }
-#battery.critical { color: @color1; animation: blink 0.5s linear infinite; }
-
-@keyframes blink { to { opacity: 0.5; } }
+/* --- Tools : Dashboard + Theme --- */
 
 #custom-dashboard {
-    background-color: rgba(30, 30, 46, 0.85);
+    background-color: transparent;
     padding: 0 12px;
-    margin: 5px 0 5px 5px;
-    border-radius: 12px 0 0 12px;
-    border: 2px solid @color1;
-    border-right: none;
+    margin: 0;
+    border: none;
+    border-radius: 0;
     font-size: 18px;
+    border-right: 1px solid alpha(@foreground, 0.15);
 }
 
 #custom-theme {
-    background-color: rgba(30, 30, 46, 0.85);
+    background-color: transparent;
     padding: 0 12px;
-    margin: 5px 5px 5px 0;
-    border-radius: 0 12px 12px 0;
-    border: 2px solid @color1;
-    border-left: none;
+    margin: 0;
+    border: none;
+    border-radius: 0;
     font-size: 16px;
 }
 
+/* --- System : Speech indicator + Tray --- */
+
 #custom-speech-indicator {
-    background-color: rgba(30, 30, 46, 0.85);
+    background-color: transparent;
     padding: 0 10px;
-    margin: 5px 0 5px 5px;
-    border-radius: 12px 0 0 12px;
-    border: 2px solid @color1;
-    border-right: none;
+    margin: 0;
+    border: none;
+    border-radius: 0;
     font-size: 18px;
+    border-right: 1px solid alpha(@foreground, 0.15);
 }
 
 #custom-speech-indicator.active {
     color: @color1;
-    animation: pulse 2s ease-in-out infinite;
+    animation: pulse 1s ease-in-out infinite alternate;
 }
 
 #custom-speech-indicator.inactive {
@@ -201,22 +224,25 @@ window#waybar {
 }
 
 @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
+    from { opacity: 1; }
+    to { opacity: 0.5; }
 }
 
 #tray {
-    background-color: rgba(30, 30, 46, 0.85);
+    background-color: transparent;
     padding: 0 12px;
-    margin: 5px 5px 5px 0;
-    border-radius: 0 12px 12px 0;
-    border: 2px solid @color1;
-    border-left: 1px solid @color0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
 }
 
+/* ===================================================
+   TOOLTIP
+   =================================================== */
+
 tooltip {
-    background-color: rgba(30, 30, 46, 0.95);
-    border: 2px solid @color1;
+    background-color: alpha(@background, 0.95);
+    border: 1px solid @color1;
     border-radius: 8px;
     padding: 10px;
 }
