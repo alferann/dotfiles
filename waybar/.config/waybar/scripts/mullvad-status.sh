@@ -6,7 +6,7 @@ fi
 status=$(mullvad status 2>/dev/null)
 if echo "$status" | grep -q "Connected"; then
     location=$(echo "$status" | grep -oP '(?<=to )[^,]+' | head -1)
-    echo "{\"text\":\"󰒃 $location\",\"class\":\"connected\",\"tooltip\":\"Connected\\nClick: Disconnect\"}"
+    printf '{"text":"󰒃 %s","class":"connected","tooltip":"Connected\nClick: Disconnect"}\n' "$location"
 else
-    echo '{"text":"󰌽","class":"disconnected","tooltip":"Disconnected\\nClick: Connect"}'
+    printf '{"text":"󰌽","class":"disconnected","tooltip":"Disconnected\nClick: Connect"}\n'
 fi
