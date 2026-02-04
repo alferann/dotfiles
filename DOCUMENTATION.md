@@ -199,10 +199,11 @@ Tous les raccourcis sont definis dans `hyprland.conf`.
 | `SUPER + Return` | Ouvrir kitty | Lance un nouveau terminal |
 | `SUPER + B` | Ouvrir Brave | Lance le navigateur web principal |
 | `SUPER + E` | Ouvrir Nautilus | Lance le gestionnaire de fichiers |
-| `SUPER + D` | Ouvrir Wofi | Lance le menu de recherche d'applications. Tapez le nom de l'app et appuyez sur Entree. |
+| `SUPER + D` | Ouvrir Wofi | Lance le menu de recherche d'applications (avec icones). Tapez le nom de l'app et appuyez sur Entree. |
 | `SUPER + C` | Ouvrir VS Code | Lance l'editeur de code |
 | `SUPER + V` | Ouvrir VLC | Lance le lecteur multimedia |
 | `SUPER + M` | Ouvrir Monero GUI | Lance le portefeuille Monero |
+| `SUPER + N` | Ouvrir Obsidian | Lance l'application de notes |
 
 ### 2.2 Gestion des fenetres
 
@@ -221,7 +222,7 @@ Tous les raccourcis sont definis dans `hyprland.conf`.
 | `SUPER + K` | Hyprkeys | Affiche la liste de tous les raccourcis clavier configures |
 | `SUPER + I` | Ollama Web | Ouvre l'interface web d'Ollama (IA locale) dans Brave sur `localhost:3000` |
 | `SUPER + SHIFT + C` | Pipette couleur | Active la pipette : cliquez sur n'importe quel pixel pour copier sa couleur dans le presse-papiers |
-| `SUPER + N` | Notes | Ouvre un fichier de notes du jour (format YYYY-MM-DD.md) dans le terminal avec l'editeur micro |
+| `SUPER + ALT + C` | Claude Code Cheat Sheet | Affiche la cheat sheet Claude Code (skills, MCPs, agents, hooks) dans un popup yad |
 
 ### 2.4 Dictee vocale (Speech-to-text)
 
@@ -242,11 +243,14 @@ Tous les raccourcis sont definis dans `hyprland.conf`.
 
 | Raccourci | Action | Description |
 |-----------|--------|-------------|
-| `Volume +` (touche clavier) | Augmenter le volume | Augmente le volume de 5% (repete si maintenu) |
-| `Volume -` (touche clavier) | Baisser le volume | Baisse le volume de 5% (repete si maintenu) |
-| `Mute` (touche clavier) | Couper le son | Active/desactive la sourdine |
-| `Luminosite +` (touche clavier) | Augmenter luminosite | Augmente la luminosite de 5% (repete si maintenu) |
-| `Luminosite -` (touche clavier) | Baisser luminosite | Baisse la luminosite de 5% (repete si maintenu) |
+| `Volume +` (touche clavier) | Augmenter le volume | Via SwayOSD (affichage visuel a l'ecran) |
+| `Volume -` (touche clavier) | Baisser le volume | Via SwayOSD (affichage visuel a l'ecran) |
+| `Mute` (touche clavier) | Couper le son | Active/desactive la sourdine via SwayOSD |
+| `Luminosite +` (touche clavier) | Augmenter luminosite | Via SwayOSD (affichage visuel a l'ecran) |
+| `Luminosite -` (touche clavier) | Baisser luminosite | Via SwayOSD (affichage visuel a l'ecran) |
+| `Play/Pause` (touche clavier) | Lecture/Pause | Via playerctl |
+| `Next/Prev` (touche clavier) | Piste suivante/precedente | Via playerctl |
+| `Eclairage clavier +/-` | Luminosite clavier | Via SwayOSD (si supporte par le materiel) |
 
 ### 2.7 Workspaces (espaces de travail)
 
@@ -254,13 +258,9 @@ Les workspaces sont des bureaux virtuels. Imaginez plusieurs ecrans superposes e
 lesquels vous pouvez basculer instantanement. Chaque workspace peut contenir differentes
 fenetres.
 
-**Attribution par defaut des workspaces :**
-- Workspace 1 : Code / GitHub Desktop (developpement)
-- Workspace 2 : Monero (finance)
-- Workspace 3 : Brave / Firefox (navigation web)
-- Workspace 4 : VLC (multimedia)
-- Workspace 5 : Nautilus (fichiers)
-- Workspace 9 : btop (monitoring systeme)
+6 workspaces persistants (1-6) + 1 dynamique (9), affiches comme des points (●) dans Waybar.
+Les workspaces sont repartis sur 3 ecrans en bande glissante circulaire. Certaines applications
+s'ouvrent automatiquement sur un workspace dedie via les window rules dans `conf.d/windowrules.conf`.
 
 | Raccourci | Action | Description |
 |-----------|--------|-------------|
@@ -277,7 +277,7 @@ fenetres.
 | Raccourci | Action | Description |
 |-----------|--------|-------------|
 | `SUPER + A` | Vue d'ensemble | Affiche tous les workspaces en miniature (plugin hyprexpo). Cliquez sur un workspace pour y acceder. |
-| `SUPER + TAB` | Vue d'ensemble | Meme fonction que SUPER+A (raccourci alternatif) |
+| `SUPER + ALT + ↑/↓` | Vue d'ensemble | Meme fonction que SUPER+A (raccourci alternatif) |
 | Geste 4 doigts sur trackpad | Vue d'ensemble | Balayez avec 4 doigts sur le trackpad pour activer la vue d'ensemble |
 
 ### 2.9 Navigation entre fenetres
@@ -297,10 +297,10 @@ fenetres.
 
 ### 2.10 Multi-ecrans
 
-Cette configuration supporte 3 ecrans :
-- **eDP-1** : ecran du laptop (centre), 2560x1600 a 120Hz
-- **HDMI-A-1** : ecran externe gauche, 1920x1200 a 60Hz
-- **DP-2** : ecran externe droite, 1920x1200 a 60Hz
+Cette configuration supporte 3 ecrans avec bande glissante circulaire :
+- **HDMI-A-1** : ecran externe gauche, 1920x1200 a 60Hz (workspace 1 par defaut)
+- **eDP-1** : ecran du laptop (centre), 2560x1600 a 120Hz, scale 1.25 (workspace 2 par defaut)
+- **DP-2** : ecran externe droite, 1920x1200 a 60Hz (workspace 3 par defaut)
 
 | Raccourci | Action | Description |
 |-----------|--------|-------------|
@@ -352,31 +352,42 @@ dotfiles/
 |
 |-- hypr/                               # Configuration Hyprland
 |   |-- .config/hypr/
-|       |-- hyprland.conf               # Config principale : ecrans, keybinds,
-|       |                               #   window rules, animations, autostart
-|       |-- hyprlock.conf               # Ecran de verrouillage : apparence,
-|       |                               #   champ mot de passe, labels
-|       |-- hypridle.conf               # Gestion inactivite : timeouts pour
-|       |                               #   baisser luminosite, verrouiller, dpms
-|       |-- hyprpaper.conf              # Configuration du wallpaper pour
-|                                       #   chaque ecran
+|       |-- hyprland.conf               # Fichier racine : env, sources conf.d/
+|       |-- conf.d/                     # Sous-fichiers modulaires
+|       |   |-- monitors.conf           # 3 ecrans + assignation workspaces
+|       |   |-- autostart.conf          # Programmes lances au demarrage
+|       |   |-- input.conf              # Clavier AZERTY, trackpad, gestes
+|       |   |-- appearance.conf         # Bordures, blur, ombres, animations
+|       |   |-- layout.conf             # Algorithme tiling (dwindle), gaps
+|       |   |-- keybinds.conf           # Tous les raccourcis clavier
+|       |   |-- windowrules.conf        # Opacite, workspaces, fenetres flottantes
+|       |-- hyprlock.conf               # Ecran de verrouillage
+|       |-- hypridle.conf               # Gestion inactivite
+|       |-- hyprpaper.conf              # Wallpaper (syntaxe v0.8+)
+|       |-- scripts/
+|           |-- workspace-strip.sh      # Bande glissante circulaire
 |
-|-- waybar/                             # Barre de statut
+|-- waybar/                             # Barre de statut (ilots groupes)
 |   |-- .config/waybar/
-|       |-- config                      # Configuration JSON : modules,
-|       |                               #   disposition, comportement
-|       |-- style.css                   # Style visuel : couleurs, bordures,
-|       |                               #   arrondi, animations
+|       |-- config                      # Modules JSON (groupes, ilots)
+|       |-- style.css                   # CSS avec couleurs Pywal
+|       |-- icons/                      # Icones personnalisees
+|       |   |-- claude.png              # Logo Claude Code (18px, waybar)
+|       |   |-- claude-64.png           # Logo Claude Code (64px, notifications)
 |       |-- scripts/
 |           |-- power-menu.sh           # Menu arret/redemarrage/verrouillage
 |           |-- dashboard.sh            # Menu rapide des parametres systeme
 |           |-- wallpaper-picker.sh     # Selection et application de wallpaper
-|           |                           #   avec mise a jour auto du theme Pywal
-|           |-- mullvad-status.sh       # Statut du VPN Mullvad
+|           |-- mullvad-status.sh       # Statut du VPN Mullvad (JSON)
 |           |-- mullvad-toggle.sh       # Activer/desactiver le VPN
 |           |-- gammastep-status.sh     # Statut du filtre lumiere bleue
-|           |-- speech-indicator.sh     # Indicateur dictee vocale active/inactive
+|           |-- gammastep-toggle.sh     # Activer/desactiver gammastep
+|           |-- gammastep-location.sh   # Configurer la localisation gammastep
+|           |-- speech-indicator.sh     # Indicateur dictee vocale
 |           |-- speech-toggle.sh        # Activer/desactiver la dictee vocale
+|           |-- keybinds-visual.sh      # Affichage visuel des raccourcis
+|           |-- claude-cheatsheet.sh    # Cheat sheet Claude Code (yad popup)
+|           |-- ly-pywal.sh             # Integration pywal + ly
 |
 |-- kitty/                              # Terminal
 |   |-- .config/kitty/
@@ -390,6 +401,7 @@ dotfiles/
 |
 |-- wofi/                               # Lanceur d'applications
 |   |-- .config/wofi/
+|       |-- config                      # Configuration (allow_images=true)
 |       |-- style.css                   # Style visuel du lanceur : fond
 |                                       #   semi-transparent, arrondi, couleurs
 |
@@ -429,8 +441,7 @@ Certains fichiers sont generes automatiquement et ne sont pas dans le repo :
   - `colors-mako` : Couleurs pour Mako
   - `sequences` : Sequences d'echappement pour appliquer les couleurs au terminal
   - `colors-tty.sh` : Couleurs pour le TTY (terminal hors Wayland)
-- `~/Pictures/wallpaper.jpg` : Le wallpaper actif (copie par le script de wallpaper)
-- `~/Notes/` : Dossier des notes quotidiennes (SUPER+N)
+- `~/60-69_medias/61_fonds_ecran/wallpaper.jpg` : Le wallpaper actif (copie par le script de wallpaper)
 
 ---
 
@@ -510,10 +521,10 @@ Il applique les couleurs du wallpaper aux notifications.
 #### Methode 1 : Depuis une image (wallpaper)
 ```bash
 # Appliquer un theme a partir d'une image
-wal -i ~/Pictures/mon-image.jpg
+wal -i ~/60-69_medias/61_fonds_ecran/mon-image.jpg
 
 # L'option -n empeche de changer le wallpaper (juste les couleurs)
-wal -i ~/Pictures/mon-image.jpg -n
+wal -i ~/60-69_medias/61_fonds_ecran/mon-image.jpg -n
 ```
 Le script `wallpaper-picker.sh` (accessible via Waybar, clic droit sur l'icone theme)
 fait tout automatiquement : il copie l'image, lance Pywal, recharge Hyprpaper, et
@@ -576,7 +587,13 @@ un fond semi-transparent et des bordures colorees par Pywal.
   - Deconnexion
 - **Style** : Ilot individuel avec bordure `color1`
 
-#### Media (`custom/media`)
+#### Claude Code (`custom/claude-code`)
+- **Affichage** : Logo Claude Code (favicon 18px via CSS `background-image`)
+- **Clic** : Ouvre la cheat sheet Claude Code (popup yad avec skills, MCPs, agents, hooks)
+- **Raccourci** : SUPER+ALT+C
+- **Style** : Ilot individuel avec fond semi-transparent
+
+#### Media (`mpris`)
 - **Affichage** : Artiste et titre de la musique en cours de lecture
 - **Icones** : Icone lecture ou pause selon l'etat
 - **Clic gauche** : Lecture/Pause
@@ -594,17 +611,11 @@ un fond semi-transparent et des bordures colorees par Pywal.
 - **Style** : Connecte au module workspaces (coin arrondi a gauche uniquement)
 
 #### Workspaces (`hyprland/workspaces`)
-- **Affichage** : Icones des workspaces avec emojis :
-  - 1 : Laptop (developpement)
-  - 2 : Graphique (finance)
-  - 3 : Globe (web)
-  - 4 : Manette (multimedia)
-  - 5 : Dossier (fichiers)
-  - 9 : Engrenage (systeme)
+- **Affichage** : Points (●) pour chaque workspace. 6 persistants (1-6).
 - **Clic** : Active le workspace clique
 - **Molette** : Navigue entre les workspaces
-- **Style** : Le workspace actif est mis en evidence avec un fond colore et un texte plus grand.
-  Les workspaces inactifs sont plus petits et semi-transparents.
+- **Style** : Le workspace actif est mis en evidence avec un degrade colore (`color1` vers `color2`)
+  et un texte plus grand. Les workspaces inactifs sont plus petits et semi-transparents.
 
 ### 5.3 Zone droite
 
@@ -821,15 +832,15 @@ aller plus loin avec un changement automatique periodique :
 # Script: auto-wallpaper.sh
 # Change le wallpaper aleatoirement depuis un dossier
 
-WALLPAPER_DIR=~/Pictures/Wallpapers
+WALLPAPER_DIR=~/60-69_medias/61_fonds_ecran
 WALLPAPER=$(find "$WALLPAPER_DIR" -type f \( -name "*.jpg" -o -name "*.png" \) | shuf -n 1)
 
 if [ -n "$WALLPAPER" ]; then
-    cp "$WALLPAPER" ~/Pictures/wallpaper.jpg
-    wal -i ~/Pictures/wallpaper.jpg -n
+    cp "$WALLPAPER" ~/60-69_medias/61_fonds_ecran/wallpaper.jpg
+    wal -i ~/60-69_medias/61_fonds_ecran/wallpaper.jpg -n
     hyprctl hyprpaper unload all
-    hyprctl hyprpaper preload ~/Pictures/wallpaper.jpg
-    hyprctl hyprpaper wallpaper ",~/Pictures/wallpaper.jpg"
+    hyprctl hyprpaper preload ~/60-69_medias/61_fonds_ecran/wallpaper.jpg
+    hyprctl hyprpaper wallpaper ",~/60-69_medias/61_fonds_ecran/wallpaper.jpg"
     pkill waybar; waybar &
     pkill mako; mako &
 fi
@@ -1038,7 +1049,7 @@ git add . && git commit -m "Update configs" && git push
 ### 8.10 Pywal (theme dynamique)
 
 ```bash
-wal -i ~/Pictures/image.jpg -n    # Generer theme depuis image
+wal -i ~/60-69_medias/61_fonds_ecran/image.jpg -n    # Generer theme depuis image
 wal -R                             # Restaurer dernier theme
 wal --theme                        # Lister themes predifinis
 wal --theme base16-mocha           # Appliquer theme predifini

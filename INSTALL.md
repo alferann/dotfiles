@@ -408,10 +408,11 @@ ls -la ~/.config/hypr/
 # -> hyprland.conf -> ../../dotfiles/hypr/.config/hypr/hyprland.conf
 
 # Telecharger wallpaper
-wget -O ~/Pictures/wallpaper.jpg "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80"
+mkdir -p ~/60-69_medias/61_fonds_ecran
+wget -O ~/60-69_medias/61_fonds_ecran/wallpaper.jpg "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80"
 
 # Generer theme
-wal -i ~/Pictures/wallpaper.jpg -n
+wal -i ~/60-69_medias/61_fonds_ecran/wallpaper.jpg -n
 ```
 
 ---
@@ -572,9 +573,9 @@ wdisplays
 # Clic droit sur l'icone palette dans Waybar -> Wallpaper picker
 
 # Ou manuellement
-cp [nouveau wallpaper] ~/Pictures/wallpaper.jpg
-wal -i ~/Pictures/wallpaper.jpg -n
-hyprctl hyprpaper wallpaper ",~/Pictures/wallpaper.jpg"
+cp [nouveau wallpaper] ~/60-69_medias/61_fonds_ecran/wallpaper.jpg
+wal -i ~/60-69_medias/61_fonds_ecran/wallpaper.jpg -n
+hyprctl hyprpaper wallpaper ",~/60-69_medias/61_fonds_ecran/wallpaper.jpg"
 pkill waybar && waybar &
 ```
 
@@ -739,7 +740,7 @@ sudo reboot
 
 ```bash
 # Regenerer les couleurs
-wal -i ~/Pictures/wallpaper.jpg -n
+wal -i ~/60-69_medias/61_fonds_ecran/wallpaper.jpg -n
 
 # Verifier les fichiers generes
 ls ~/.cache/wal/

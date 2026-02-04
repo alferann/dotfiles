@@ -18,15 +18,18 @@ Configuration personnalisée complète pour Arch Linux avec Hyprland.
 
 ## ✨ Features
 
-- 🖥️ **Multi-écrans** : Support 3 écrans (laptop + 2 externes)
+- 🖥️ **Multi-écrans** : Support 3 écrans (laptop + 2 externes) avec bande glissante circulaire
 - 🖱️ **Gestes trackpad** : 3/4 doigts (hyprgrass)
 - 🔍 **Overview** : Vue d'ensemble workspaces (hyprexpo)
 - 🎨 **Blur & transparence** : Optimisé AMD
 - 🌈 **Thème dynamique** : Pywal s'adapte au wallpaper
-- 🤖 **IA locale** : Ollama + Open WebUI
+- 🏝️ **Waybar en îlots** : Modules groupés avec séparateurs, design flottant
+- 🚀 **Wofi avec icônes** : Lanceur d'applications avec icônes natives
+- 🤖 **Claude Code** : Cheat sheet intégrée (SUPER+ALT+C), logo dans Waybar
 - 🎤 **Speech-to-text** : Français (nerd-dictation)
 - 💰 **Monero** : Wallet GUI intégré
 - 🔐 **VPN** : Mullvad
+- 📐 **Config modulaire** : Hyprland découpé en 7 sous-fichiers (conf.d/)
 
 ## 📦 Applications
 
@@ -81,10 +84,11 @@ stow */
 
 ```bash
 # Télécharger un wallpaper
-wget -O ~/Pictures/wallpaper.jpg "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80"
+mkdir -p ~/60-69_medias/61_fonds_ecran
+wget -O ~/60-69_medias/61_fonds_ecran/wallpaper.jpg "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80"
 
 # Générer thème
-wal -i ~/Pictures/wallpaper.jpg -n
+wal -i ~/60-69_medias/61_fonds_ecran/wallpaper.jpg -n
 ```
 
 ### 6. Reboot
@@ -97,16 +101,37 @@ sudo reboot
 
 ```
 dotfiles/
-├── hypr/          # Hyprland config
-├── waybar/        # Barre + scripts
-├── kitty/         # Terminal
-├── mako/          # Notifications
-├── wofi/          # Launcher
-├── starship/      # Prompt
-├── gtk/           # Thèmes GTK
-├── bash/          # Shell
-├── install.sh     # Script auto
-└── INSTALL.md     # Guide complet
+├── hypr/                      # Hyprland config
+│   └── .config/hypr/
+│       ├── hyprland.conf      # Fichier racine (sources conf.d/)
+│       ├── conf.d/            # 7 sous-fichiers modulaires
+│       │   ├── monitors.conf
+│       │   ├── autostart.conf
+│       │   ├── input.conf
+│       │   ├── appearance.conf
+│       │   ├── layout.conf
+│       │   ├── keybinds.conf
+│       │   └── windowrules.conf
+│       ├── hyprlock.conf
+│       ├── hypridle.conf
+│       ├── hyprpaper.conf
+│       └── scripts/
+│           └── workspace-strip.sh
+├── waybar/                    # Barre + scripts + icônes
+│   └── .config/waybar/
+│       ├── config             # Modules JSON (îlots groupés)
+│       ├── style.css          # CSS avec couleurs Pywal
+│       ├── icons/             # claude.png, claude-64.png
+│       └── scripts/           # 13 scripts (status, toggle, etc.)
+├── kitty/                     # Terminal
+├── mako/                      # Notifications
+├── wofi/                      # Launcher (config + style)
+├── starship/                  # Prompt
+├── gtk/                       # Thèmes GTK
+├── bash/                      # Shell
+├── pywal/                     # Templates couleurs
+├── install.sh                 # Script auto
+└── INSTALL.md                 # Guide complet
 ```
 
 ## ⌨️ Keybinds principaux
@@ -114,24 +139,24 @@ dotfiles/
 | Touche | Action |
 |--------|--------|
 | `SUPER + Return` | Terminal |
-| `SUPER + D` | Launcher |
-| `SUPER + B` | Browser |
+| `SUPER + D` | Launcher (Wofi) |
+| `SUPER + B` | Browser (Brave) |
+| `SUPER + C` | VS Code |
+| `SUPER + N` | Obsidian |
 | `SUPER + M` | Monero GUI |
-| `SUPER + A` | Overview |
-| `SUPER + Q` | Fermer |
-| `SUPER + L` | Lock |
-| `Print` | Screenshot |
-| `3 doigts →` | Workspace suivant |
-| `4 doigts ↑` | Overview |
+| `SUPER + A` | Overview (hyprexpo) |
+| `SUPER + Q` | Fermer fenêtre |
+| `SUPER + L` | Verrouiller |
+| `SUPER + K` | Raccourcis visuels |
+| `SUPER + ALT + C` | Claude Code Cheat Sheet |
+| `SUPER + ALT + ←/→` | Bande glissante workspaces |
+| `SUPER + SHIFT + C` | Pipette couleur |
+| `Print` | Screenshot (région) |
+| `Media keys` | Volume, luminosité, lecture |
 
 ## 🖼️ Workspaces
 
-- **1** : 💻 Dev (VS Code, GitHub)
-- **2** : 💰 Monero
-- **3** : 🌐 Web (Brave)
-- **4** : 🎮 Media (VLC)
-- **5** : 📁 Files
-- **9** : ⚙️ Settings
+6 workspaces persistants (1-6) + 1 dynamique (9), affichés comme des points (●) dans Waybar. Les workspaces sont répartis sur 3 écrans en bande glissante circulaire. Certaines applications s'ouvrent automatiquement sur un workspace dédié via les window rules.
 
 ## 🎨 Thème
 
@@ -146,7 +171,7 @@ Le thème s'adapte automatiquement à votre wallpaper grâce à **pywal** :
 Configuration pour 3 écrans :
 - Laptop (centre) : eDP-1
 - Externe gauche : HDMI-A-1
-- Externe droite : HDMI-A-2
+- Externe droite : DP-2
 
 Keybinds :
 - `SUPER + ,` : Focus écran gauche

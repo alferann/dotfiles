@@ -29,53 +29,56 @@ Il est destine aux debutants qui souhaitent comprendre comment fonctionne un env
 
 **Fichier :** `hypr/.config/hypr/hyprland.conf`
 
-C'est le fichier principal de Hyprland, le compositeur Wayland (equivalent d'un gestionnaire de fenetres). Il controle tout : ecrans, raccourcis, apparence, animations, comportement des fenetres.
+C'est le fichier racine de Hyprland, le compositeur Wayland (equivalent d'un gestionnaire de fenetres). Il definit les variables d'environnement et source 7 sous-fichiers modulaires depuis `conf.d/`.
 
-### Moniteurs
+### Architecture modulaire (conf.d/)
+
+La configuration est decoupee en sous-fichiers pour faciliter la maintenance :
 
 ```conf
-monitor=eDP-1,2560x1600@120,0x0,1.333333
+source = ~/.cache/wal/colors-hyprland.conf
+source = ~/.config/hypr/conf.d/monitors.conf
+source = ~/.config/hypr/conf.d/autostart.conf
+source = ~/.config/hypr/conf.d/input.conf
+source = ~/.config/hypr/conf.d/appearance.conf
+source = ~/.config/hypr/conf.d/layout.conf
+source = ~/.config/hypr/conf.d/keybinds.conf
+source = ~/.config/hypr/conf.d/windowrules.conf
+```
+
+| Fichier | Contenu |
+|---------|---------|
+| `monitors.conf` | Configuration des 3 ecrans et assignation des workspaces |
+| `autostart.conf` | Programmes lances au demarrage (waybar, mako, etc.) |
+| `input.conf` | Clavier AZERTY, trackpad, gestes |
+| `appearance.conf` | Bordures, blur, ombres, animations, layerrules |
+| `layout.conf` | Algorithme de tiling (dwindle), gaps |
+| `keybinds.conf` | Tous les raccourcis clavier |
+| `windowrules.conf` | Opacite, workspaces assignes, fenetres flottantes |
+
+### Moniteurs (monitors.conf)
+
+```conf
+monitor=eDP-1,2560x1600@120,0x0,1.25
 monitor=HDMI-A-1,1920x1200@60,-1920x0,1
-monitor=DP-2,1920x1200@60,1920x0,1
+monitor=DP-2,1920x1200@60,2048x0,1
 monitor=,preferred,auto,1
 ```
 
-- `eDP-1` : ecran du laptop. `2560x1600` = resolution native, `@120` = 120 Hz, `0x0` = position (origine), `1.333333` = facteur d'echelle (rend le contenu plus lisible sur un ecran haute resolution).
+- `eDP-1` : ecran du laptop. `2560x1600` = resolution native, `@120` = 120 Hz, `0x0` = position (origine), `1.25` = facteur d'echelle (resolution logique ~2048x1280).
 - `HDMI-A-1` : ecran externe gauche. Position `-1920x0` signifie qu'il est place a gauche de l'ecran principal.
-- `DP-2` : ecran externe droit a `1920x0` (a droite).
+- `DP-2` : ecran externe droit a `2048x0` (a droite, aligne avec la resolution logique du laptop).
 - La derniere ligne est un **fallback** : tout ecran non reconnu utilise ses reglages preferes.
 
 ### Espaces de travail (workspaces)
 
 ```conf
-workspace=1,monitor:eDP-1,default:true
-workspace=3,monitor:HDMI-A-1,default:true
-workspace=4,monitor:DP-2,default:true
+workspace = 1, monitor:HDMI-A-1, default:true
+workspace = 2, monitor:eDP-1, default:true
+workspace = 3, monitor:DP-2, default:true
 ```
 
-Chaque workspace est assigne a un ecran. `default:true` signifie que c'est le workspace affiche au demarrage sur cet ecran.
-
-### Demarrage automatique (autostart)
-
-```conf
-exec-once = waybar &
-exec-once = mako &
-exec-once = hyprpaper &
-exec-once = hypridle &
-exec-once = gammastep -l 44.8378:-0.5792 &
-exec-once = wal -R &
-```
-
-`exec-once` lance un programme une seule fois au demarrage de Hyprland :
-
-- **waybar** : barre de taches
-- **mako** : daemon de notifications
-- **hyprpaper** : fond d'ecran
-- **hypridle** : gestion de la veille
-- **gammastep** : filtre de lumiere bleue (les coordonnees GPS definissent la ville pour le cycle jour/nuit)
-- **wal -R** : restaure le dernier theme de couleurs Pywal
-- **nwg-dock-hyprland** : dock style macOS en bas de l'ecran
-- **hyprpolkitagent** : gere les demandes d'autorisation (comme quand une app demande le mot de passe root)
+Les workspaces sont repartis en bande glissante circulaire sur les 3 ecrans. `default:true` signifie que c'est le workspace affiche au demarrage sur cet ecran. Il y a 6 workspaces persistants (1-6) et 1 dynamique (9). Dans Waybar, ils sont affiches comme des points (●) sans attribution nominative.
 
 ### Variables d'environnement
 
@@ -156,31 +159,34 @@ animation = workspaces, 1, 6, default
 
 Definit une courbe de Bezier personnalisee pour les animations. Les fenetres s'ouvrent et se ferment avec une animation fluide de 7 unites de duree.
 
-### Raccourcis clavier
+### Raccourcis clavier (keybinds.conf)
 
-```conf
-$mainMod = SUPER
-bind = $mainMod, Return, exec, kitty
-bind = $mainMod, Q, killactive,
-bind = $mainMod, D, exec, wofi --show drun
-bind = $mainMod, F, fullscreen,
-bind = $mainMod, L, exec, hyprlock
-```
-
-`$mainMod = SUPER` definit la touche Super (Windows/Meta) comme modificateur principal :
+Les raccourcis sont definis dans `conf.d/keybinds.conf`. `$mainMod = SUPER` est declare dans le fichier racine.
 
 | Raccourci | Action |
 |---|---|
 | Super + Entree | Ouvrir le terminal Kitty |
 | Super + Q | Fermer la fenetre active |
-| Super + D | Ouvrir le lanceur d'applications |
+| Super + D | Ouvrir le lanceur Wofi (avec icones) |
 | Super + F | Plein ecran |
 | Super + L | Verrouiller l'ecran |
 | Super + B | Ouvrir Brave (navigateur) |
+| Super + C | Ouvrir VS Code |
+| Super + N | Ouvrir Obsidian |
+| Super + M | Ouvrir Monero GUI |
+| Super + K | Afficher les raccourcis (visuel) |
+| Super + Alt + C | Claude Code Cheat Sheet |
+| Super + Shift + C | Pipette couleur (hyprpicker) |
+| Super + A | Overview workspaces (hyprexpo) |
+| Super + Alt + ←/→ | Bande glissante workspaces (circulaire) |
+| Alt + ↑/↓ | Workspace precedent/suivant sur le moniteur actif |
+| Super + S | Demarrer la dictee vocale |
+| Super + Shift + S | Arreter la dictee vocale |
 | Super + 1-6,9 | Changer de workspace |
 | Super + Shift + 1-6,9 | Deplacer fenetre vers workspace |
 | Impr. ecran | Capture d'ecran (region) |
 | Super + fleches | Naviguer entre les fenetres |
+| Touches media | Volume, luminosite, lecture (via SwayOSD) |
 
 `binde` (au lieu de `bind`) permet la repetition quand on maintient la touche (utile pour volume/luminosite). `bindm` est pour les actions souris.
 
@@ -241,7 +247,7 @@ general {
 
 ```conf
 background {
-    path = ~/Pictures/wallpaper.jpg
+    path = ~/60-69_medias/61_fonds_ecran/wallpaper.jpg
     blur_passes = 3
     brightness = 0.8172
 }
@@ -304,16 +310,20 @@ Trois paliers d'inactivite :
 **Fichier :** `hypr/.config/hypr/hyprpaper.conf`
 
 ```conf
-preload = ~/Pictures/wallpaper.jpg
-wallpaper = eDP-1,~/Pictures/wallpaper.jpg
-wallpaper = HDMI-A-1,~/Pictures/wallpaper.jpg
-wallpaper = ,~/Pictures/wallpaper.jpg
+wallpaper {
+    monitor =
+    path = ~/60-69_medias/61_fonds_ecran/wallpaper.jpg
+    fit_mode = cover
+}
 splash = false
 ipc = on
 ```
 
-- `preload` : charge l'image en memoire.
-- `wallpaper` : assigne l'image a chaque ecran. La derniere ligne (sans nom d'ecran) sert de fallback.
+Nouvelle syntaxe hyprpaper (v0.8+) : le bloc `wallpaper {}` remplace les anciennes directives `preload` et `wallpaper =`.
+
+- `monitor =` (vide) : applique le wallpaper a tous les ecrans.
+- `path` : chemin vers l'image (architecture Johnny Decimal).
+- `fit_mode = cover` : l'image remplit l'ecran en conservant le ratio.
 - `ipc = on` : permet a d'autres programmes de changer le fond d'ecran dynamiquement.
 
 ---
@@ -340,25 +350,37 @@ Waybar est la barre de taches en haut de l'ecran. La config est en JSON.
 - `output: eDP-1` : affichee uniquement sur l'ecran du laptop.
 - Les marges creent un effet "flottant" (la barre ne touche pas les bords).
 
-### Disposition des modules
+### Disposition des modules (ilots groupes)
+
+Les modules sont organises en **ilots groupes** (visuellement colles avec des separateurs internes) :
 
 ```json
-"modules-left": ["custom/arch-menu", "custom/media"],
-"modules-center": ["clock", "hyprland/workspaces"],
-"modules-right": ["memory", "custom/mullvad", "network", "battery", "tray"]
+"modules-left": ["custom/arch-menu", "custom/claude-code", "mpris"],
+"modules-center": ["group/center"],
+"modules-right": ["memory", "group/connectivity", "battery", "group/tools", "group/system"]
 ```
 
-La barre est divisee en trois zones. Les modules personnalises (`custom/`) executent des scripts.
+Les groupes regroupent plusieurs modules dans un meme ilot visuel :
+
+| Groupe | Modules | Description |
+|--------|---------|-------------|
+| `group/center` | clock, hyprland/workspaces | Heure + workspaces au centre |
+| `group/connectivity` | custom/mullvad, network, custom/gammastep | Reseau et filtres |
+| `group/tools` | custom/dashboard, custom/theme | Outils et parametres |
+| `group/system` | custom/speech-indicator, tray | Indicateurs systeme |
 
 ### Modules importants
 
-- **clock** : heure, avec format alternatif au clic (date complete).
-- **workspaces** : affiche les workspaces avec des icones emoji. Le scroll de la souris permet de naviguer entre eux.
+- **clock** : heure au format HH:MM, avec format alternatif au clic (date complete). Tooltip avec calendrier.
+- **workspaces** : affiche les workspaces comme des points (●). 6 persistants (1-6). Le workspace actif a un degrade colore. Le scroll de la souris permet de naviguer entre eux.
+- **custom/claude-code** : logo Claude Code (favicon) affiche via CSS `background-image`. Clic pour ouvrir la cheat sheet Claude Code. Raccourci : SUPER+ALT+C.
+- **mpris** : affiche l'artiste et le titre en cours de lecture. Clic pour play/pause, clic droit pour piste suivante.
 - **memory** : utilisation RAM en pourcentage. Clic pour ouvrir btop.
 - **battery** : niveau de batterie avec icones differentes selon le niveau, et animation clignotante en dessous de 30%.
 - **network** : affiche le SSID WiFi avec des icones de force de signal.
-- **custom/mullvad** : statut du VPN Mullvad, clic pour activer/desactiver.
-- **custom/gammastep** : filtre lumiere bleue, clic pour activer/desactiver.
+- **custom/mullvad** : statut du VPN Mullvad (JSON), clic pour activer/desactiver.
+- **custom/gammastep** : filtre lumiere bleue avec couleurs fixes selon la periode (jour/nuit/lever/coucher).
+- **custom/speech-indicator** : indicateur de dictee vocale active/inactive avec animation pulsation.
 - **tray** : icones systeme (comme la zone de notification Windows).
 
 ---
@@ -458,11 +480,13 @@ include=~/.cache/wal/colors-mako
 
 ---
 
-## 9. Wofi style.css
+## 9. Wofi (config + style.css)
 
-**Fichier :** `wofi/.config/wofi/style.css`
+**Fichiers :** `wofi/.config/wofi/config` et `wofi/.config/wofi/style.css`
 
 Wofi est le lanceur d'applications (equivalent du menu Demarrer), ouvert avec Super + D.
+
+Le fichier `config` active les icones d'applications (`allow_images=true`), ce qui affiche les icones natives a cote du nom des applications.
 
 ```css
 window {
@@ -639,7 +663,7 @@ Surcharge les couleurs de Mako. Ce fichier est inclus via `include=` dans la con
 
 ### Fonctionnement global
 
-Quand vous lancez `wal -i ~/Pictures/wallpaper.jpg`, Pywal :
+Quand vous lancez `wal -i ~/60-69_medias/61_fonds_ecran/wallpaper.jpg`, Pywal :
 1. Analyse les couleurs dominantes de l'image.
 2. Remplit ces templates avec les couleurs extraites.
 3. Place les fichiers generes dans `~/.cache/wal/`.
@@ -696,7 +720,7 @@ sudo ufw enable
 
 Active aussi le pare-feu (ufw) et ajoute l'utilisateur aux groupes `docker` et `video`.
 
-**[7/9] Dossiers** : cree `~/Notes` et `~/Pictures`.
+**[7/9] Dossiers** : cree `~/60-69_medias/61_fonds_ecran` (architecture Johnny Decimal).
 
 **[8/9] Dotfiles** : utilise GNU Stow pour deployer les fichiers de configuration :
 ```bash
