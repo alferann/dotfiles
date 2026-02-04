@@ -56,17 +56,19 @@ ws_prev() {
 }
 
 # Appliquer la disposition : deplacer chaque workspace vers son moniteur
+# Uses --batch to execute all commands atomically in a single frame,
+# preventing overlapping animations between workspaces during transition.
 apply_strip() {
+    local batch_cmd=""
     for i in 0 1 2; do
-        hyprctl dispatch moveworkspacetomonitor "${STRIP[$i]}" "${MONITORS[$i]}" > /dev/null 2>&1
+        batch_cmd+="dispatch moveworkspacetomonitor ${STRIP[$i]} ${MONITORS[$i]} ; "
     done
-    # Activer le workspace sur chaque moniteur pour le rendre visible
     for i in 0 1 2; do
-        hyprctl dispatch focusmonitor "${MONITORS[$i]}" > /dev/null 2>&1
-        hyprctl dispatch workspace "${STRIP[$i]}" > /dev/null 2>&1
+        batch_cmd+="dispatch focusmonitor ${MONITORS[$i]} ; "
+        batch_cmd+="dispatch workspace ${STRIP[$i]} ; "
     done
-    # Retourner le focus au moniteur actif d'origine
-    hyprctl dispatch focusmonitor "${MONITORS[$ACTIVE_MON_IDX]}" > /dev/null 2>&1
+    batch_cmd+="dispatch focusmonitor ${MONITORS[$ACTIVE_MON_IDX]}"
+    hyprctl --batch "$batch_cmd" > /dev/null 2>&1
 }
 
 # Detecter l'index du moniteur actif
