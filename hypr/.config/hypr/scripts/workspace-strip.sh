@@ -11,7 +11,7 @@ STATE_FILE="/tmp/hypr-strip-state"
 MONITORS=("HDMI-A-1" "eDP-1" "DP-2")
 
 # Workspaces dans l'ordre circulaire
-WORKSPACES=(1 2 3 4 5 6 9)
+WORKSPACES=(1 2 3 4 5 6)
 WS_COUNT=${#WORKSPACES[@]}
 
 # Lire l'etat courant ou initialiser

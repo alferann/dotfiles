@@ -56,7 +56,7 @@ tr:nth-child(odd) { background: ${color8}22; }
 <div class="section">
 <h2>[ WORKSPACES ]</h2>
 <table>
-<tr><td>SUPER + 1-6, 9</td><td>Aller au workspace</td></tr>
+<tr><td>SUPER + 1-6</td><td>Aller au workspace</td></tr>
 <tr><td>SUPER + Shift + #</td><td>Deplacer fenetre</td></tr>
 <tr><td>ALT + Up/Down</td><td>Vue d'ensemble</td></tr>
 <tr><td>SUPER + A</td><td>Vue d'ensemble</td></tr>
