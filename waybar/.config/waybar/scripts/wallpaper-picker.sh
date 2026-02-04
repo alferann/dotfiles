@@ -1,17 +1,18 @@
 #!/bin/bash
-WALLPAPER="$HOME/Pictures/wallpaper.jpg"
+WALLPAPER="$HOME/60-69_medias/61_fonds_ecran/wallpaper.jpg"
 SCRIPT_DIR="$(dirname "$0")"
 
-wallpaper=$(yad --file --title="Choose Wallpaper" --filename="$HOME/Pictures/" --file-filter="Images | *.jpg *.jpeg *.png *.webp")
+wallpaper=$(yad --file --title="Choose Wallpaper" --filename="$HOME/60-69_medias/61_fonds_ecran/" --file-filter="Images | *.jpg *.jpeg *.png *.webp")
 if [ -n "$wallpaper" ]; then
     cp "$wallpaper" "$WALLPAPER"
     # wal genere le theme pywal (couleurs terminaux, waybar, etc.)
     wal -i "$WALLPAPER" -n -e
     # Nouvelle syntaxe hyprpaper (v0.8+): wallpaper '[monitor], [path], [fit_mode]'
     hyprctl hyprpaper wallpaper ", $WALLPAPER, cover"
-    sleep 0.5 && pkill waybar && waybar &
-    pkill mako; mako &
-    # Appliquer les couleurs pywal a ly (demande sudo)
-    "$SCRIPT_DIR/ly-pywal.sh"
+    # Recharger waybar et mako avec les nouvelles couleurs
+    sleep 1 && pkill waybar && waybar &
+    pkill mako; sleep 0.3; mako &
+    # Appliquer les couleurs pywal a ly (en arriere-plan pour ne pas bloquer)
+    "$SCRIPT_DIR/ly-pywal.sh" &
     notify-send "Wallpaper changed" "Theme updated"
 fi

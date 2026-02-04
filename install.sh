@@ -124,7 +124,7 @@ run_step "Ajout groupes user" sudo usermod -aG docker,video "$USER"
 # ============================================
 echo ""
 echo "[7/9] Dossiers..."
-mkdir -p ~/Notes ~/Pictures
+mkdir -p ~/60-69_medias/61_fonds_ecran
 
 # ============================================
 # [8/9] DOTFILES (stow + pywal)
@@ -159,8 +159,8 @@ fi
 echo "======================================"
 echo ""
 echo "PROCHAINES ETAPES :"
-echo "  1. Telecharger un wallpaper dans ~/Pictures/"
-echo "  2. wal -i ~/Pictures/wallpaper.jpg"
+echo "  1. Telecharger un wallpaper dans ~/60-69_medias/61_fonds_ecran/"
+echo "  2. wal -i ~/60-69_medias/61_fonds_ecran/wallpaper.jpg"
 echo "  3. sudo reboot"
 echo ""
 echo "POST-INSTALLATION (apres reboot) :"
