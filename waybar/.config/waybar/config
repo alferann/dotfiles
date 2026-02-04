@@ -76,16 +76,7 @@
     },
 
     "hyprland/workspaces": {
-        "format": "{icon}",
-        "format-icons": {
-            "1": "󰋜",
-            "2": "󰖟",
-            "3": "",
-            "4": "󰂽",
-            "5": "󰈸",
-            "6": "󰝰",
-            "9": "󰉋"
-        },
+        "format": "●",
         "persistent-workspaces": {
             "*": [1, 2, 3, 4, 5, 6]
         },
