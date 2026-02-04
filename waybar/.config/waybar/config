@@ -10,7 +10,7 @@
 
     "modules-left": [
         "custom/arch-menu",
-        "image#claude",
+        "custom/claude-code",
         "mpris"
     ],
 
@@ -160,9 +160,8 @@
         "tooltip": true
     },
 
-    "image#claude": {
-        "path": "~/.config/waybar/icons/claude.png",
-        "size": 18,
+    "custom/claude-code": {
+        "format": " ",
         "on-click": "~/.config/waybar/scripts/claude-cheatsheet.sh",
         "tooltip-text": "Claude Code Cheat Sheet (Super+Alt+C)"
     },
