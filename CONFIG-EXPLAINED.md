@@ -247,7 +247,7 @@ general {
 
 ```conf
 background {
-    path = ~/60-69_medias/61_fonds_ecran/wallpaper.jpg
+    path = ~/50-59_medias/51_fonds_ecran/wallpaper.jpg
     blur_passes = 3
     brightness = 0.8172
 }
@@ -312,7 +312,7 @@ Trois paliers d'inactivite :
 ```conf
 wallpaper {
     monitor =
-    path = ~/60-69_medias/61_fonds_ecran/wallpaper.jpg
+    path = ~/50-59_medias/51_fonds_ecran/wallpaper.jpg
     fit_mode = cover
 }
 splash = false
@@ -663,7 +663,7 @@ Surcharge les couleurs de Mako. Ce fichier est inclus via `include=` dans la con
 
 ### Fonctionnement global
 
-Quand vous lancez `wal -i ~/60-69_medias/61_fonds_ecran/wallpaper.jpg`, Pywal :
+Quand vous lancez `wal -i ~/50-59_medias/51_fonds_ecran/wallpaper.jpg`, Pywal :
 1. Analyse les couleurs dominantes de l'image.
 2. Remplit ces templates avec les couleurs extraites.
 3. Place les fichiers generes dans `~/.cache/wal/`.
@@ -720,7 +720,7 @@ sudo ufw enable
 
 Active aussi le pare-feu (ufw) et ajoute l'utilisateur aux groupes `docker` et `video`.
 
-**[7/9] Dossiers** : cree `~/60-69_medias/61_fonds_ecran` (architecture Johnny Decimal).
+**[7/9] Dossiers** : cree `~/50-59_medias/51_fonds_ecran` (architecture Johnny Decimal).
 
 **[8/9] Dotfiles** : utilise GNU Stow pour deployer les fichiers de configuration :
 ```bash

@@ -84,11 +84,11 @@ stow */
 
 ```bash
 # Télécharger un wallpaper
-mkdir -p ~/60-69_medias/61_fonds_ecran
-wget -O ~/60-69_medias/61_fonds_ecran/wallpaper.jpg "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80"
+mkdir -p ~/50-59_medias/51_fonds_ecran
+wget -O ~/50-59_medias/51_fonds_ecran/wallpaper.jpg "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80"
 
 # Générer thème
-wal -i ~/60-69_medias/61_fonds_ecran/wallpaper.jpg -n
+wal -i ~/50-59_medias/51_fonds_ecran/wallpaper.jpg -n
 ```
 
 ### 6. Reboot

@@ -441,7 +441,7 @@ Certains fichiers sont generes automatiquement et ne sont pas dans le repo :
   - `colors-mako` : Couleurs pour Mako
   - `sequences` : Sequences d'echappement pour appliquer les couleurs au terminal
   - `colors-tty.sh` : Couleurs pour le TTY (terminal hors Wayland)
-- `~/60-69_medias/61_fonds_ecran/wallpaper.jpg` : Le wallpaper actif (copie par le script de wallpaper)
+- `~/50-59_medias/51_fonds_ecran/wallpaper.jpg` : Le wallpaper actif (copie par le script de wallpaper)
 
 ---
 
@@ -521,10 +521,10 @@ Il applique les couleurs du wallpaper aux notifications.
 #### Methode 1 : Depuis une image (wallpaper)
 ```bash
 # Appliquer un theme a partir d'une image
-wal -i ~/60-69_medias/61_fonds_ecran/mon-image.jpg
+wal -i ~/50-59_medias/51_fonds_ecran/mon-image.jpg
 
 # L'option -n empeche de changer le wallpaper (juste les couleurs)
-wal -i ~/60-69_medias/61_fonds_ecran/mon-image.jpg -n
+wal -i ~/50-59_medias/51_fonds_ecran/mon-image.jpg -n
 ```
 Le script `wallpaper-picker.sh` (accessible via Waybar, clic droit sur l'icone theme)
 fait tout automatiquement : il copie l'image, lance Pywal, recharge Hyprpaper, et
@@ -832,15 +832,15 @@ aller plus loin avec un changement automatique periodique :
 # Script: auto-wallpaper.sh
 # Change le wallpaper aleatoirement depuis un dossier
 
-WALLPAPER_DIR=~/60-69_medias/61_fonds_ecran
+WALLPAPER_DIR=~/50-59_medias/51_fonds_ecran
 WALLPAPER=$(find "$WALLPAPER_DIR" -type f \( -name "*.jpg" -o -name "*.png" \) | shuf -n 1)
 
 if [ -n "$WALLPAPER" ]; then
-    cp "$WALLPAPER" ~/60-69_medias/61_fonds_ecran/wallpaper.jpg
-    wal -i ~/60-69_medias/61_fonds_ecran/wallpaper.jpg -n
+    cp "$WALLPAPER" ~/50-59_medias/51_fonds_ecran/wallpaper.jpg
+    wal -i ~/50-59_medias/51_fonds_ecran/wallpaper.jpg -n
     hyprctl hyprpaper unload all
-    hyprctl hyprpaper preload ~/60-69_medias/61_fonds_ecran/wallpaper.jpg
-    hyprctl hyprpaper wallpaper ",~/60-69_medias/61_fonds_ecran/wallpaper.jpg"
+    hyprctl hyprpaper preload ~/50-59_medias/51_fonds_ecran/wallpaper.jpg
+    hyprctl hyprpaper wallpaper ",~/50-59_medias/51_fonds_ecran/wallpaper.jpg"
     pkill waybar; waybar &
     pkill mako; mako &
 fi
@@ -1049,7 +1049,7 @@ git add . && git commit -m "Update configs" && git push
 ### 8.10 Pywal (theme dynamique)
 
 ```bash
-wal -i ~/60-69_medias/61_fonds_ecran/image.jpg -n    # Generer theme depuis image
+wal -i ~/50-59_medias/51_fonds_ecran/image.jpg -n    # Generer theme depuis image
 wal -R                             # Restaurer dernier theme
 wal --theme                        # Lister themes predifinis
 wal --theme base16-mocha           # Appliquer theme predifini

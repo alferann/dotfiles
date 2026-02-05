@@ -1,8 +1,8 @@
 #!/bin/bash
-WALLPAPER="$HOME/60-69_medias/61_fonds_ecran/wallpaper.jpg"
+WALLPAPER="$HOME/50-59_medias/51_fonds_ecran/wallpaper.jpg"
 SCRIPT_DIR="$(dirname "$0")"
 
-wallpaper=$(yad --file --title="Choose Wallpaper" --filename="$HOME/60-69_medias/61_fonds_ecran/" --file-filter="Images | *.jpg *.jpeg *.png *.webp")
+wallpaper=$(yad --file --title="Choose Wallpaper" --filename="$HOME/50-59_medias/51_fonds_ecran/" --file-filter="Images | *.jpg *.jpeg *.png *.webp")
 if [ -n "$wallpaper" ]; then
     cp "$wallpaper" "$WALLPAPER"
     # Purge le cache pywal pour ce fichier (pywal cache par chemin, pas par contenu)

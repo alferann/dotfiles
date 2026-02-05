@@ -7,8 +7,8 @@ set -euo pipefail
 CLAUDE_DIR="$HOME/.claude"
 SCAN_DIRS=(
     "$HOME/dotfiles"
-    "$HOME/50-59_code_et_ressources/51_depots_github"
-    "$HOME/40-49_projets/41_actifs"
+    "$HOME/40-49_code_et_ressources/41_depots_github"
+    "$HOME/40-49_code_et_ressources/43_archives"
 )
 
 # Load pywal colors (disable nounset: colors.sh references optional vars)
