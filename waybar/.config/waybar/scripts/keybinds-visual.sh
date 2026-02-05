@@ -1,10 +1,109 @@
-#!/bin/bash
-# Affiche les keybinds dans une fenetre flottante avec tableaux par section
-# Utilise les couleurs pywal
+#!/usr/bin/env bash
+set -euo pipefail
+# Dynamically generates keybinds help from annotations in keybinds.conf
+# Annotation format: # @help:SECTION:Description or # @help:SECTION:Description:Key override
 
-# Charger les couleurs pywal
+KEYBINDS_CONF="$HOME/.config/hypr/conf.d/keybinds.conf"
+
+# Load pywal colors
 source ~/.cache/wal/colors.sh
 
+# Section display order
+SECTION_ORDER=("APPLICATIONS" "FENETRES" "WORKSPACES" "NAVIGATION" "MEDIA" "UTILITAIRES")
+
+# Key translation map for auto-extraction
+declare -A KEY_MAP=(
+    ["code:10"]="1" ["code:11"]="2" ["code:12"]="3"
+    ["code:13"]="4" ["code:14"]="5" ["code:15"]="6"
+    ["code:16"]="7" ["code:17"]="8" ["code:18"]="9"
+    ["code:19"]="0" ["code:49"]="²"
+    ["left"]="Gauche" ["right"]="Droite" ["up"]="Haut" ["down"]="Bas"
+    ["Return"]="Return" ["Print"]="Print" ["space"]="Espace"
+    ["comma"]="," ["period"]="." ["slash"]="/"
+    ["mouse:272"]="Clic G" ["mouse:273"]="Clic D"
+)
+
+# Translate modifier string from Hyprland syntax to readable form
+parse_modifiers() {
+    local raw="$1" result=""
+    raw="${raw//\$mainMod/SUPER}"
+    for mod in $raw; do
+        case "$mod" in
+            SUPER) result+="SUPER + " ;;
+            CTRL)  result+="Ctrl + " ;;
+            ALT)   result+="Alt + " ;;
+            SHIFT) result+="Shift + " ;;
+        esac
+    done
+    echo "$result"
+}
+
+# Translate key name to readable form
+translate_key() {
+    local key="$1"
+    key="${key#"${key%%[![:space:]]*}"}"
+    key="${key%"${key##*[![:space:]]}"}"
+    if [[ -n "${KEY_MAP[$key]+_}" ]]; then
+        echo "${KEY_MAP[$key]}"
+    else
+        echo "$key"
+    fi
+}
+
+# Storage: associative array section -> HTML rows
+declare -A SECTION_ROWS
+
+# Parse keybinds.conf
+while IFS= read -r line; do
+    [[ "$line" == *"# @help:"* ]] || continue
+
+    # Extract annotation
+    annotation="${line##*# @help:}"
+
+    # Split on colon (max 3 fields)
+    IFS=':' read -r section description key_override <<< "$annotation"
+
+    if [[ -n "$key_override" ]]; then
+        # Override mode: key combo provided manually
+        key_display="$key_override"
+    else
+        # Auto-extract mode: parse the bind line
+        bind_part="${line%%# @help:*}"
+
+        # Skip standalone comments (no bind statement)
+        if [[ ! "$bind_part" =~ ^bind ]]; then
+            continue
+        fi
+
+        # Extract modifiers and key from: bind[flags] = MODS, KEY, ...
+        bind_body="${bind_part#*= }"
+        raw_mods="${bind_body%%,*}"
+        rest="${bind_body#*,}"
+        raw_key="${rest%%,*}"
+
+        mod_display="$(parse_modifiers "$raw_mods")"
+        key_translated="$(translate_key "$raw_key")"
+        key_display="${mod_display}${key_translated}"
+    fi
+
+    # Append row to section
+    SECTION_ROWS["$section"]+="<tr><td>${key_display}</td><td>${description}</td></tr>"$'\n'
+done < "$KEYBINDS_CONF"
+
+# Build HTML sections in defined order
+html_sections=""
+for section_id in "${SECTION_ORDER[@]}"; do
+    [[ -n "${SECTION_ROWS[$section_id]+_}" ]] || continue
+    html_sections+="<div class=\"section\">"
+    html_sections+="<h2>[ ${section_id} ]</h2>"
+    html_sections+="<table>"
+    html_sections+="${SECTION_ROWS[$section_id]}"
+    html_sections+="</table>"
+    html_sections+="</div>"
+    html_sections+=$'\n'
+done
+
+# Display via yad
 yad --text-info --html --title="Keybinds Hyprland" \
     --width=900 --height=520 \
     --button="Fermer:0" \
@@ -26,75 +125,7 @@ tr:nth-child(odd) { background: ${color8}22; }
 </head>
 <body>
 <div class="container">
-
-<div class="section">
-<h2>[ APPLICATIONS ]</h2>
-<table>
-<tr><td>SUPER + Return</td><td>Terminal</td></tr>
-<tr><td>SUPER + D</td><td>Lanceur</td></tr>
-<tr><td>SUPER + B</td><td>Brave</td></tr>
-<tr><td>SUPER + E</td><td>Nautilus</td></tr>
-<tr><td>SUPER + N</td><td>Obsidian</td></tr>
-<tr><td>SUPER + C</td><td>VS Code</td></tr>
-<tr><td>SUPER + V</td><td>VLC</td></tr>
-<tr><td>SUPER + M</td><td>Monero</td></tr>
-<tr><td>SUPER + K</td><td>Ce menu</td></tr>
-</table>
-</div>
-
-<div class="section">
-<h2>[ FENETRES ]</h2>
-<table>
-<tr><td>SUPER + Q</td><td>Fermer</td></tr>
-<tr><td>SUPER + F</td><td>Plein ecran</td></tr>
-<tr><td>SUPER + T</td><td>Flottant</td></tr>
-<tr><td>SUPER + L</td><td>Verrouiller</td></tr>
-<tr><td>SUPER + ²</td><td>Scratchpad</td></tr>
-</table>
-</div>
-
-<div class="section">
-<h2>[ WORKSPACES ]</h2>
-<table>
-<tr><td>SUPER + 1-6</td><td>Aller au workspace</td></tr>
-<tr><td>SUPER + Shift + #</td><td>Deplacer fenetre</td></tr>
-<tr><td>ALT + Up/Down</td><td>Vue d'ensemble</td></tr>
-<tr><td>SUPER + A</td><td>Vue d'ensemble</td></tr>
-<tr><td>SUPER + , . /</td><td>Focus ecran</td></tr>
-</table>
-</div>
-
-<div class="section">
-<h2>[ NAVIGATION ]</h2>
-<table>
-<tr><td>SUPER + Fleches</td><td>Focus fenetre</td></tr>
-<tr><td>SUPER + Shift + Fl.</td><td>Deplacer fenetre</td></tr>
-<tr><td>SUPER + Ctrl + Fl.</td><td>Redimensionner</td></tr>
-<tr><td>SUPER + Clic G</td><td>Deplacer</td></tr>
-<tr><td>SUPER + Clic D</td><td>Redimensionner</td></tr>
-</table>
-</div>
-
-<div class="section">
-<h2>[ MEDIA ]</h2>
-<table>
-<tr><td>Print</td><td>Capture region</td></tr>
-<tr><td>Shift + Print</td><td>Capture fenetre</td></tr>
-<tr><td>SUPER + Print</td><td>Capture ecran</td></tr>
-<tr><td>Vol +/-</td><td>Volume (OSD)</td></tr>
-<tr><td>Lum +/-</td><td>Luminosite (OSD)</td></tr>
-</table>
-</div>
-
-<div class="section">
-<h2>[ UTILITAIRES ]</h2>
-<table>
-<tr><td>SUPER + S</td><td>Dictee vocale</td></tr>
-<tr><td>SUPER + Shift + S</td><td>Arreter dictee</td></tr>
-<tr><td>SUPER + Shift + C</td><td>Pipette couleur</td></tr>
-</table>
-</div>
-
+${html_sections}
 </div>
 </body>
 </html>
