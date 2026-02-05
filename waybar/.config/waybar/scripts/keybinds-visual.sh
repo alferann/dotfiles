@@ -6,7 +6,9 @@ set -euo pipefail
 KEYBINDS_CONF="$HOME/.config/hypr/conf.d/keybinds.conf"
 
 # Load pywal colors
+set +u
 source ~/.cache/wal/colors.sh
+set -u
 
 # Section display order
 SECTION_ORDER=("APPLICATIONS" "FENETRES" "WORKSPACES" "NAVIGATION" "MEDIA" "UTILITAIRES")
