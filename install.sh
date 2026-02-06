@@ -53,6 +53,7 @@ run_step "Paquets officiels" sudo pacman -S --needed --noconfirm \
     noto-fonts noto-fonts-emoji ttf-font-awesome \
     papirus-icon-theme capitaine-cursors \
     python-pywal imagemagick gammastep \
+    keepassxc \
     unzip p7zip wget curl tree ufw wdisplays playerctl yad zenity micro less
 
 # ============================================

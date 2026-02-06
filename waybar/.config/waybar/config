@@ -21,7 +21,7 @@
     "modules-right": [
         "memory",
         "group/connectivity",
-        "battery",
+        "group/battery",
         "group/tools",
         "group/system"
     ],
@@ -39,6 +39,11 @@
     "group/tools": {
         "orientation": "inherit",
         "modules": ["custom/dashboard", "custom/theme"]
+    },
+
+    "group/battery": {
+        "orientation": "inherit",
+        "modules": ["custom/voyage", "battery"]
     },
 
     "group/system": {
@@ -135,7 +140,16 @@
         "format-plugged": "󰚥 {capacity}%",
         "format-alt": "{icon} {time}",
         "format-icons": ["󰂎", "󰁺", "󰁼", "󰁾", "󰁹"],
-        "tooltip-format": "{timeTo}\nPower: {power}W\nHealth: {health}%\nCycles: {cycles}"
+        "tooltip-format": "{timeTo}\nPower: {power}W\nHealth: {health}%\nCycles: {cycles}",
+        "on-click-right": "~/.config/hypr/scripts/voyage_mode.sh"
+    },
+
+    "custom/voyage": {
+        "format": "{}",
+        "exec": "~/.config/waybar/scripts/voyage_status.sh",
+        "interval": 2,
+        "return-type": "json",
+        "tooltip": true
     },
 
     "custom/dashboard": {

@@ -82,14 +82,22 @@ window#waybar {
     border: 0px solid @color5;
 }
 
-/* --- Battery (ilot seul) --- */
+/* --- Battery group (voyage indicator + battery) --- */
 
-#battery {
+#battery-group {
     background-color: alpha(@background, 0.85);
-    padding: 0 15px;
-    margin: 5px 4px;
     border-radius: 12px;
     border: 0px solid @color1;
+    margin: 5px 4px;
+    padding: 0;
+}
+
+#battery {
+    background-color: transparent;
+    padding: 0 15px;
+    margin: 0;
+    border: none;
+    border-radius: 0;
 }
 
 #battery.charging { color: @color2; }
@@ -97,6 +105,29 @@ window#waybar {
 #battery.critical { color: @color1; animation: blink 0.5s linear infinite; }
 
 @keyframes blink { to { opacity: 0.5; } }
+
+/* --- Voyage mode indicator --- */
+
+#custom-voyage {
+    background-color: transparent;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    min-width: 0;
+}
+
+#custom-voyage.active {
+    color: @color3;
+    padding: 0 0 0 12px;
+    border-right: 1px solid alpha(@foreground, 0.15);
+}
+
+#custom-voyage.inactive {
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
 
 /* ===================================================
    ILOTS GROUPES (sous-ilots colles, rebords arrondis)
