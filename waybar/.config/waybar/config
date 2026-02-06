@@ -21,7 +21,7 @@
     "modules-right": [
         "memory",
         "group/connectivity",
-        "group/battery",
+        "group/power",
         "group/tools",
         "group/system"
     ],
@@ -41,7 +41,7 @@
         "modules": ["custom/dashboard", "custom/theme"]
     },
 
-    "group/battery": {
+    "group/power": {
         "orientation": "inherit",
         "modules": ["custom/voyage", "battery"]
     },

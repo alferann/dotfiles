@@ -82,9 +82,9 @@ window#waybar {
     border: 0px solid @color5;
 }
 
-/* --- Battery group (voyage indicator + battery) --- */
+/* --- Power group (voyage indicator + battery) --- */
 
-#battery-group {
+#power {
     background-color: alpha(@background, 0.85);
     border-radius: 12px;
     border: 0px solid @color1;
