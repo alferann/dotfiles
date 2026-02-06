@@ -1,8 +1,11 @@
-#!/bin/bash
-if pgrep -f "nerd-dictation" > /dev/null; then
-    nerd-dictation end
+#!/usr/bin/env bash
+set -euo pipefail
+
+if pgrep -f "vocalinux" > /dev/null; then
+    pkill -f "vocalinux"
     notify-send "Speech-to-text" "Stopped" -i audio-input-microphone
 else
-    nerd-dictation begin --vosk-model-dir=~/.local/share/nerd-dictation/model-fr &
-    notify-send "Speech-to-text" "Started" -i audio-input-microphone
+    vocalinux --wayland &
+    disown
+    notify-send "Speech-to-text" "Started (Vocalinux)" -i audio-input-microphone
 fi
