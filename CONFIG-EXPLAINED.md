@@ -576,9 +576,10 @@ alias gs='git status'
 alias ga='git add'
 alias gc='git commit -m'
 alias update='sudo pacman -Syu'
+alias claude='claude --dangerously-skip-permissions'
 ```
 
-Les **alias** sont des raccourcis. `ll` affiche les fichiers en liste detaillee, `gs` remplace `git status`, `update` met a jour le systeme.
+Les **alias** sont des raccourcis. `ll` affiche les fichiers en liste detaillee, `gs` remplace `git status`, `update` met a jour le systeme. `claude` lance Claude Code avec le flag `--dangerously-skip-permissions`, ce qui active le bypass mode dans le cycle Shift+Tab (permet de valider les actions sans confirmation manuelle).
 
 ```bash
 HISTSIZE=10000

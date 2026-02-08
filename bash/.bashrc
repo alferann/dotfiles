@@ -13,6 +13,7 @@ alias gc='git commit -m'
 alias gp='git push'
 
 alias update='sudo pacman -Syu'
+alias claude='claude --dangerously-skip-permissions'
 
 HISTSIZE=10000
 HISTFILESIZE=20000
