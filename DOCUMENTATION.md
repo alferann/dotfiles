@@ -15,6 +15,8 @@
 5. [Modules Waybar](#5-modules-waybar)
 6. [Gestion de l'inactivite et ecran de verrouillage](#6-gestion-de-linactivite-et-ecran-de-verrouillage)
 7. [Axes d'amelioration](#7-axes-damelioration)
+8. [Maintenance et backup](#8-maintenance-et-backup)
+9. [Commandes utiles](#9-commandes-utiles)
 
 ---
 
@@ -422,12 +424,39 @@ dotfiles/
 |                                       #   automatique de Hyprland au login
 |
 |-- pywal/                              # Templates de couleurs Pywal
-    |-- .config/wal/templates/
-        |-- colors-hyprland.conf        # Variables de couleur pour Hyprland
-        |                               #   (bordures de fenetres)
-        |-- colors-waybar.css           # Variables CSS pour Waybar
-        |-- colors-kitty.conf           # Couleurs du terminal Kitty
-        |-- colors-mako                 # Couleurs des notifications Mako
+|   |-- .config/wal/templates/
+|       |-- colors-hyprland.conf        # Variables de couleur pour Hyprland
+|       |                               #   (bordures de fenetres)
+|       |-- colors-waybar.css           # Variables CSS pour Waybar
+|       |-- colors-kitty.conf           # Couleurs du terminal Kitty
+|       |-- colors-mako                 # Couleurs des notifications Mako
+|
+|-- maintenance/                        # Maintenance systeme et backup
+    |-- .local/bin/
+    |   |-- borg_backup.sh              # Backup borg chiffre (manuel)
+    |   |-- borg_backup_reminder.sh     # Rappel mensuel backup (notif + daily note)
+    |   |-- btrfs_snapshot.sh           # Snapshot Btrfs @home (copie vers /usr/local/bin/)
+    |   |-- cache_cleanup.sh            # Nettoyage caches (pacman, yay, pip, etc.)
+    |   |-- orphan_check.sh             # Detection paquets orphelins
+    |   |-- daily_note_create.sh        # Creation daily note Obsidian
+    |   |-- daily_task_carryover.sh     # Report taches non terminees
+    |   |-- backlog_review_reminder.sh  # Rappel hebdo review backlog
+    |   |-- monthly_review.sh           # Resume mensuel Obsidian
+    |-- .config/systemd/user/
+        |-- borg-backup-reminder.service
+        |-- borg-backup-reminder.timer  # 1er du mois, 9h
+        |-- cache-cleanup.service
+        |-- cache-cleanup.timer         # 15 du mois, 14h
+        |-- orphan-check.service
+        |-- orphan-check.timer          # 15 du mois, 14h30
+        |-- daily-note.service
+        |-- daily-note.timer            # Chaque jour, 7h
+        |-- daily-task-carryover.service
+        |-- daily-task-carryover.timer  # Chaque jour, 7h05
+        |-- backlog-review.service
+        |-- backlog-review.timer        # Chaque lundi, 9h
+        |-- monthly-review.service
+        |-- monthly-review.timer        # Dernier jour du mois, 20h
 ```
 
 ### 3.3 Fichiers importants hors du depot
@@ -937,16 +966,117 @@ windowrule {
 - **Hyprspace** : Plugin d'overview alternatif a hyprexpo avec un style different.
 - **AGS/Aylur's GTK Shell** : Framework pour creer des widgets de bureau personnalises
   (remplacement plus avance de Waybar).
-- **Backup automatique des dotfiles** : Un script ou un hook Git pour commit/push
-  automatiquement les changements de configuration.
 
 ---
 
-## 8. Commandes utiles
+## 8. Maintenance et backup
+
+Le package `maintenance/` fournit une infrastructure complete de maintenance systeme et de
+sauvegarde, entierement automatisee via des timers systemd.
+
+### 8.1 Scripts de maintenance
+
+| Script | Declenchement | Description |
+|--------|--------------|-------------|
+| `borg_backup.sh` | Manuel | Backup chiffre borg vers disque externe avec dedup, compression zstd, retention 6 mois |
+| `borg_backup_reminder.sh` | 1er du mois, 9h | Notification critique + tache dans la daily note Obsidian |
+| `btrfs_snapshot.sh` | Dimanche, 3h (root) | Snapshot read-only de @home, rotation a 4 snapshots |
+| `cache_cleanup.sh` | 15 du mois, 14h | Nettoyage cache pacman, yay, pip, Electron, thumbnails, corbeille |
+| `orphan_check.sh` | 15 du mois, 14h30 | Detection paquets orphelins (notification seule, pas de suppression) |
+| `daily_note_create.sh` | Chaque jour, 7h | Creation automatique de la daily note Obsidian |
+| `daily_task_carryover.sh` | Chaque jour, 7h05 | Report des taches non terminees de la veille |
+| `backlog_review_reminder.sh` | Lundi, 9h | Rappel de review du backlog avec count des taches |
+| `monthly_review.sh` | Dernier jour du mois, 20h | Resume mensuel avec stats de completion |
+
+### 8.2 Timers systemd
+
+Tous les timers ont `Persistent=true` : si le PC etait eteint au moment prevu, l'action
+se declenche au prochain demarrage.
+
+| Timer | Type | Calendrier |
+|-------|------|-----------|
+| `daily-note.timer` | user | `*-*-* 07:00:00` |
+| `daily-task-carryover.timer` | user | `*-*-* 07:05:00` |
+| `backlog-review.timer` | user | `Mon *-*-* 09:00:00` |
+| `borg-backup-reminder.timer` | user | `*-*-01 09:00:00` |
+| `cache-cleanup.timer` | user | `*-*-15 14:00:00` |
+| `orphan-check.timer` | user | `*-*-15 14:30:00` |
+| `monthly-review.timer` | user | `*-*~1 20:00:00` |
+| `btrfs-snapshot.timer` | system | `Sun *-*-* 03:00:00` |
+
+**Commandes utiles pour les timers :**
+
+```bash
+# Lister tous les user timers
+systemctl --user list-timers --all
+
+# Lister le timer systeme btrfs
+sudo systemctl list-timers | grep btrfs
+
+# Declencher manuellement un service
+systemctl --user start cache-cleanup.service
+
+# Voir les logs d'un service
+journalctl --user -u cache-cleanup.service -n 20
+```
+
+### 8.3 Borg Backup
+
+Borg est un outil de backup avec deduplication et chiffrement. Le script `borg_backup.sh`
+est lance manuellement apres avoir branche un disque externe.
+
+**Commandes borg utiles :**
+
+```bash
+# Lister les archives
+borg list /run/media/alferann/BACKUP/borg
+
+# Voir les details d'une archive
+borg info /run/media/alferann/BACKUP/borg::archive-name
+
+# Extraire un fichier specifique
+borg extract /run/media/alferann/BACKUP/borg::archive-name home/alferann/fichier.txt
+
+# Verifier l'integrite du depot
+borg check /run/media/alferann/BACKUP/borg
+
+# Exporter la cle de chiffrement (a faire apres init !)
+borg key export /run/media/alferann/BACKUP/borg ~/14_securite/borg_key_export.txt
+```
+
+**Passphrase :** Stockee dans `~/10-19_personnel/14_securite/.borg_passphrase` (chmod 600)
+et dans KeePass.
+
+### 8.4 Restauration Btrfs
+
+En cas de probleme, les snapshots Btrfs permettent de restaurer `/home` :
+
+```bash
+# 1. Booter sur un USB live Arch
+# 2. Monter le top-level Btrfs
+mount -o subvolid=5 /dev/nvme0n1p3 /mnt
+
+# 3. Lister les snapshots disponibles
+btrfs subvolume list /mnt
+
+# 4. Renommer le @home actuel
+mv /mnt/@home /mnt/@home_broken
+
+# 5. Creer un snapshot rw depuis le snapshot de sauvegarde
+btrfs subvolume snapshot /mnt/@snapshots_home_YYYYMMDD_HHMMSS /mnt/@home
+
+# 6. Demonter et rebooter
+umount /mnt
+reboot
+```
+
+---
+
+## 9. Commandes utiles
 
 Reference rapide des commandes les plus utiles pour gerer votre systeme.
 
-### 8.1 Hyprland
+### 9.1 Hyprland
 
 ```bash
 hyprctl reload              # Recharger la config sans logout
@@ -960,7 +1090,7 @@ hyprpm list                 # Lister plugins installes
 cat /tmp/hypr/$(ls -t /tmp/hypr/ | head -1)/hyprland.log
 ```
 
-### 8.2 Waybar
+### 9.2 Waybar
 
 ```bash
 # Recharger Waybar
@@ -973,7 +1103,7 @@ waybar -l debug
 cat ~/.config/waybar/config | jq .
 ```
 
-### 8.3 Audio (PipeWire)
+### 9.3 Audio (PipeWire)
 
 ```bash
 systemctl --user status pipewire          # Statut PipeWire
@@ -983,7 +1113,7 @@ wpctl set-volume @DEFAULT_AUDIO_SINK@ 50% # Regler volume
 pavucontrol                               # Interface graphique
 ```
 
-### 8.4 Reseau
+### 9.4 Reseau
 
 ```bash
 nmtui                                 # Interface reseau (TUI)
@@ -992,7 +1122,7 @@ sudo systemctl restart NetworkManager # Redemarrer reseau
 ip addr                               # Voir adresses IP
 ```
 
-### 8.5 GPU et affichage
+### 9.5 GPU et affichage
 
 ```bash
 lspci -k | grep -A 3 VGA             # Info GPU et driver
@@ -1001,14 +1131,14 @@ hyprctl monitors                      # Resolution et refresh rate
 wdisplays                             # Config ecrans (GUI)
 ```
 
-### 8.6 Trackpad
+### 9.6 Trackpad
 
 ```bash
 libinput list-devices | grep -i touchpad  # Verifier detection
 sudo libinput debug-events                # Voir events en direct
 ```
 
-### 8.7 Gestion paquets
+### 9.7 Gestion paquets
 
 ```bash
 sudo pacman -Syu             # Mettre a jour tout le systeme
@@ -1019,7 +1149,7 @@ yay -S paquet                # Installer depuis AUR
 yay -Syu                     # Mettre a jour (officiel + AUR)
 ```
 
-### 8.8 Systeme
+### 9.8 Systeme
 
 ```bash
 uname -r                    # Version kernel
@@ -1030,7 +1160,7 @@ journalctl -xe              # Logs systeme recents
 systemctl list-unit-files --state=enabled  # Services actifs
 ```
 
-### 8.9 Dotfiles (Git + Stow)
+### 9.9 Dotfiles (Git + Stow)
 
 ```bash
 # Deployer tous les dotfiles
@@ -1046,7 +1176,7 @@ git checkout -- fichier
 git add . && git commit -m "Update configs" && git push
 ```
 
-### 8.10 Pywal (theme dynamique)
+### 9.10 Pywal (theme dynamique)
 
 ```bash
 wal -i ~/50-59_medias/51_fonds_ecran/image.jpg -n    # Generer theme depuis image

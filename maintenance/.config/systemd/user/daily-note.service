@@ -1,0 +1,8 @@
+[Unit]
+Description=Daily note creation
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/daily_note_create.sh
+StandardOutput=journal
+StandardError=journal

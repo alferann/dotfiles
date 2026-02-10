@@ -1,0 +1,9 @@
+[Unit]
+Description=Orphan packages check timer
+
+[Timer]
+OnCalendar=*-*-15 14:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
