@@ -81,7 +81,7 @@ AUR_PACKAGES=(
     github-desktop-bin mullvad-vpn-bin bitwarden-bin
     monero-gui obsidian-bin
     nerd-dictation-git hyprpicker hyprshot
-    nwg-look swayosd-git
+    nwg-look swayosd-git superproductivity-bin
     catppuccin-gtk-theme-mocha nordic-theme-git arc-gtk-theme
 )
 for pkg in "${AUR_PACKAGES[@]}"; do
