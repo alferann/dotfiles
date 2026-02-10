@@ -30,6 +30,9 @@ Configuration personnalisée complète pour Arch Linux avec Hyprland.
 - 💰 **Monero** : Wallet GUI intégré
 - 🔐 **VPN** : Mullvad
 - 📐 **Config modulaire** : Hyprland découpé en 7 sous-fichiers (conf.d/)
+- 💾 **Backup borg** : Backup chiffré avec déduplication vers disque externe
+- 🔧 **Maintenance auto** : Nettoyage cache, orphelins, snapshots Btrfs via systemd timers
+- 📝 **Obsidian auto** : Daily notes, report de tâches, review mensuelle automatisés
 
 ## 📦 Applications
 
@@ -130,6 +133,9 @@ dotfiles/
 ├── gtk/                       # Thèmes GTK
 ├── bash/                      # Shell
 ├── pywal/                     # Templates couleurs
+├── maintenance/               # Backup borg + maintenance auto
+│   ├── .local/bin/            # 9 scripts (backup, cleanup, Obsidian)
+│   └── .config/systemd/user/  # 14 timers + services systemd
 ├── install.sh                 # Script auto
 └── INSTALL.md                 # Guide complet
 ```

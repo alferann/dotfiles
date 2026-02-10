@@ -381,6 +381,9 @@ cd ~
 git clone https://github.com/[votre-username]/dotfiles.git
 cd dotfiles
 
+# Installer les paquets de maintenance
+sudo pacman -S --needed borgbackup pacman-contrib
+
 # Executer script
 chmod +x install.sh
 ./install.sh
@@ -399,7 +402,7 @@ Duree : 30-45 minutes
 ## Etape 6 : Activer configurations
 
 ```bash
-# Activer dotfiles
+# Activer dotfiles (incluant maintenance)
 cd ~/dotfiles
 stow */
 
@@ -427,6 +430,41 @@ sudo reboot
 - ly (display manager) demarre
 - Login graphique
 - Hyprland se lance automatiquement
+
+---
+
+## Etape 8 : Activer la maintenance automatique
+
+```bash
+# Activer les timers utilisateur (systemd user)
+systemctl --user daemon-reload
+systemctl --user enable --now daily-note.timer
+systemctl --user enable --now daily-task-carryover.timer
+systemctl --user enable --now backlog-review.timer
+systemctl --user enable --now borg-backup-reminder.timer
+systemctl --user enable --now cache-cleanup.timer
+systemctl --user enable --now orphan-check.timer
+systemctl --user enable --now monthly-review.timer
+
+# Installer et activer le timer systeme pour les snapshots Btrfs
+sudo cp ~/.local/bin/btrfs_snapshot.sh /usr/local/bin/
+sudo cp /tmp/btrfs-snapshot.service /etc/systemd/system/
+sudo cp /tmp/btrfs-snapshot.timer /etc/systemd/system/
+sudo systemctl enable --now btrfs-snapshot.timer
+
+# Configurer sudo sans mot de passe pour paccache
+sudo cp /tmp/sudoers_maintenance /etc/sudoers.d/maintenance
+sudo chmod 440 /etc/sudoers.d/maintenance
+
+# Configurer la passphrase borg
+# Creer le fichier et y mettre votre passphrase
+touch ~/10-19_personnel/14_securite/.borg_passphrase
+chmod 600 ~/10-19_personnel/14_securite/.borg_passphrase
+# nano ~/10-19_personnel/14_securite/.borg_passphrase
+
+# Verifier les timers
+systemctl --user list-timers --all
+```
 
 ---
 

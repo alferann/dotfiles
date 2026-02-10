@@ -1,0 +1,8 @@
+[Unit]
+Description=Orphan packages check
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/orphan_check.sh
+StandardOutput=journal
+StandardError=journal

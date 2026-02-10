@@ -1,0 +1,9 @@
+[Unit]
+Description=Cache cleanup timer
+
+[Timer]
+OnCalendar=*-*-15 14:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

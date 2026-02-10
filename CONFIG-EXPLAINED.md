@@ -22,6 +22,7 @@ Il est destine aux debutants qui souhaitent comprendre comment fonctionne un env
 13. [.bash_profile -- Demarrage de session](#13-bash_profile)
 14. [Templates Pywal -- Couleurs dynamiques](#14-templates-pywal)
 15. [install.sh -- Script d'installation](#15-installsh)
+16. [Scripts de maintenance -- Backup et automatisation](#16-scripts-de-maintenance)
 
 ---
 
@@ -576,9 +577,10 @@ alias gs='git status'
 alias ga='git add'
 alias gc='git commit -m'
 alias update='sudo pacman -Syu'
+alias claude='claude --dangerously-skip-permissions'
 ```
 
-Les **alias** sont des raccourcis. `ll` affiche les fichiers en liste detaillee, `gs` remplace `git status`, `update` met a jour le systeme.
+Les **alias** sont des raccourcis. `ll` affiche les fichiers en liste detaillee, `gs` remplace `git status`, `update` met a jour le systeme. `claude` lance Claude Code avec le flag `--dangerously-skip-permissions`, ce qui active le bypass mode dans le cycle Shift+Tab (permet de valider les actions sans confirmation manuelle).
 
 ```bash
 HISTSIZE=10000
@@ -736,3 +738,115 @@ ln -sf ~/.cache/wal/colors-waybar.css ~/.config/waybar/colors-waybar.css
 ### Rapport final
 
 Le script affiche un resume avec le nombre d'avertissements et les prochaines etapes manuelles : telecharger un fond d'ecran, lancer Pywal, et redemarrer.
+
+---
+
+## 16. Scripts de maintenance
+
+**Dossier :** `maintenance/.local/bin/` et `maintenance/.config/systemd/user/`
+
+Le package `maintenance/` contient 9 scripts et 8 timers systemd pour automatiser la
+maintenance systeme et la gestion des notes Obsidian.
+
+### Paquets requis
+
+```bash
+sudo pacman -S borgbackup pacman-contrib
+```
+
+- `borgbackup` : backup avec deduplication + chiffrement
+- `pacman-contrib` : fournit `paccache` pour le nettoyage du cache pacman
+
+### Scripts de backup
+
+#### borg_backup.sh (manuel)
+
+Backup chiffre vers disque externe avec deduplication.
+
+```bash
+# Brancher le disque externe, puis :
+borg_backup.sh
+```
+
+- **Init automatique** : si le depot borg n'existe pas, le script l'initialise avec `repokey-blake2`
+- **Compression** : zstd niveau 6
+- **Couverture** : tous les repertoires Johnny Decimal, dotfiles, .ssh, .gnupg, .claude
+- **Exclusions** : .cache, telechargements/, node_modules, __pycache__, .venv, .git, .mozilla, .electron, Trash
+- **Retention** : 6 mois (`--keep-monthly=6`)
+- **Verification** : `borg check --last 1` apres chaque backup
+- **Passphrase** : lue depuis `~/10-19_personnel/14_securite/.borg_passphrase` (chmod 600)
+
+#### borg_backup_reminder.sh (timer : 1er du mois, 9h)
+
+Envoie une notification critique persistante et ajoute une tache dans la daily note Obsidian du jour.
+
+#### btrfs_snapshot.sh (timer systeme : dimanche, 3h)
+
+Cree un snapshot read-only de `@home` et supprime les plus anciens au-dela de 4 snapshots.
+Necessite les droits root (service systeme).
+
+### Scripts de maintenance systeme
+
+#### cache_cleanup.sh (timer : 15 du mois, 14h)
+
+Nettoie les caches par categorie :
+
+| Categorie | Commande |
+|-----------|----------|
+| Cache pacman | `sudo paccache -r -k 2` (garde 2 versions) |
+| Cache yay | `rm -rf ~/.cache/yay/*` |
+| Cache pip | `pip cache purge` |
+| Electron/Chromium | Supprime CacheStorage des navigateurs |
+| Thumbnails | `rm -rf ~/.cache/thumbnails/*` |
+| Corbeille | `rm -rf ~/.local/share/Trash/*` |
+
+Affiche un resume avec l'espace libere par categorie.
+
+#### orphan_check.sh (timer : 15 du mois, 14h30)
+
+Detecte les paquets orphelins (`pacman -Qtdq`) et envoie une notification. Ne supprime
+jamais rien automatiquement.
+
+### Scripts Obsidian
+
+#### daily_note_create.sh (timer : chaque jour, 7h)
+
+Cree automatiquement la daily note du jour dans `taches/daily/archives/YYYY/MM/` avec le
+template standard (frontmatter + 5 sections).
+
+#### daily_task_carryover.sh (timer : chaque jour, 7h05)
+
+Lit la daily note de la veille, extrait les taches non cochees (`- [ ]`) des sections
+"Taches du jour" et "Taches avec deadline", et les copie dans la note du jour.
+
+#### backlog_review_reminder.sh (timer : lundi, 9h)
+
+Compte les taches non cochees dans le fichier backlog et envoie un rappel avec le nombre
+de taches en attente. Ajoute aussi une tache de review dans la daily note du jour.
+
+#### monthly_review.sh (timer : dernier jour du mois, 20h)
+
+Parcourt toutes les daily notes du mois, calcule le taux de completion et le streak de
+l'habitude "Coder au moins 1h", puis genere une note resume dans le dossier du mois.
+
+### Timers systemd
+
+Les timers utilisent `Persistent=true` : si le PC etait eteint au moment prevu, l'action
+se declenche au prochain demarrage.
+
+```bash
+# Verifier les timers actifs
+systemctl --user list-timers --all
+sudo systemctl list-timers | grep btrfs
+
+# Declencher manuellement
+systemctl --user start daily-note.service
+systemctl --user start cache-cleanup.service
+
+# Voir les logs
+journalctl --user -u daily-note.service -n 20
+
+# Desactiver temporairement un timer
+systemctl --user stop cache-cleanup.timer
+systemctl --user start cache-cleanup.timer  # reactiver
+```

@@ -1,6 +1,6 @@
-#!/bin/bash
-if pgrep -f "nerd-dictation" > /dev/null; then
-    echo '{"text":"🎤","class":"active","tooltip":"Speech ACTIVE\\nClick to stop"}'
+#!/usr/bin/env bash
+if pgrep -f "vocalinux" > /dev/null; then
+    echo '{"text":"","class":"active","tooltip":"Vocalinux ACTIVE\\nDouble-tap Ctrl to dictate\\nClick to stop"}'
 else
-    echo '{"text":"🎙️","class":"inactive","tooltip":"Speech OFF\\nClick to start"}'
+    echo '{"text":"","class":"inactive","tooltip":"Vocalinux OFF\\nClick to start"}'
 fi

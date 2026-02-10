@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily task carryover timer
+
+[Timer]
+OnCalendar=*-*-* 07:05:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

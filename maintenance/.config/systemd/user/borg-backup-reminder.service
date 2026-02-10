@@ -1,0 +1,8 @@
+[Unit]
+Description=Borg backup reminder
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/borg_backup_reminder.sh
+StandardOutput=journal
+StandardError=journal
