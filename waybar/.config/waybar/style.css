@@ -269,32 +269,7 @@ window#waybar {
     font-size: 16px;
 }
 
-/* --- System : Speech indicator + Tray --- */
-
-#custom-speech-indicator {
-    background-color: transparent;
-    padding: 0 10px;
-    margin: 0;
-    border: none;
-    border-radius: 0;
-    font-size: 18px;
-    border-right: 1px solid alpha(@foreground, 0.15);
-}
-
-#custom-speech-indicator.active {
-    color: @color1;
-    animation: pulse 1s ease-in-out infinite alternate;
-}
-
-#custom-speech-indicator.inactive {
-    color: @foreground;
-    opacity: 0.4;
-}
-
-@keyframes pulse {
-    from { opacity: 1; }
-    to { opacity: 0.5; }
-}
+/* --- System : Tray --- */
 
 #tray {
     background-color: transparent;
