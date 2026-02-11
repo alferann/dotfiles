@@ -26,17 +26,17 @@ echo
 [[ ! $REPLY =~ ^[Yy]$ ]] && [[ -n $REPLY ]] && exit 1
 
 # ============================================
-# [1/9] MISE A JOUR
+# [1/10] MISE A JOUR
 # ============================================
 echo ""
-echo "[1/9] Mise a jour systeme..."
+echo "[1/10] Mise a jour systeme..."
 run_step "Mise a jour pacman" sudo pacman -Syu --noconfirm
 
 # ============================================
-# [2/9] PAQUETS OFFICIELS
+# [2/10] PAQUETS OFFICIELS
 # ============================================
 echo ""
-echo "[2/9] Paquets officiels..."
+echo "[2/10] Paquets officiels..."
 run_step "Paquets officiels" sudo pacman -S --needed --noconfirm \
     hyprland hyprpaper hyprlock hypridle hyprpolkitagent hyprland-qt-support \
     xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
@@ -54,13 +54,13 @@ run_step "Paquets officiels" sudo pacman -S --needed --noconfirm \
     papirus-icon-theme capitaine-cursors \
     python-pywal imagemagick gammastep \
     keepassxc \
-    unzip p7zip wget curl tree ufw wdisplays playerctl yad zenity micro less
+    unzip p7zip wget curl tree ufw wdisplays wtype playerctl yad zenity micro less
 
 # ============================================
-# [3/9] YAY (AUR helper)
+# [3/10] YAY (AUR helper)
 # ============================================
 echo ""
-echo "[3/9] Installation yay..."
+echo "[3/10] Installation yay..."
 if ! command -v yay &> /dev/null; then
     (
         cd /tmp
@@ -72,15 +72,15 @@ if ! command -v yay &> /dev/null; then
 fi
 
 # ============================================
-# [4/9] PAQUETS AUR
+# [4/10] PAQUETS AUR
 # ============================================
 echo ""
-echo "[4/9] Paquets AUR..."
+echo "[4/10] Paquets AUR..."
 AUR_PACKAGES=(
     ly brave-bin vesktop visual-studio-code-bin
     github-desktop-bin mullvad-vpn-bin bitwarden-bin
     monero-gui obsidian-bin
-    nerd-dictation-git hyprpicker hyprshot
+    hyprpicker hyprshot
     nwg-look swayosd-git superproductivity-bin
     catppuccin-gtk-theme-mocha nordic-theme-git arc-gtk-theme
 )
@@ -93,10 +93,19 @@ for pkg in "${AUR_PACKAGES[@]}"; do
 done
 
 # ============================================
-# [5/9] PLUGINS HYPRLAND
+# [5/10] VOCALINUX (speech-to-text)
 # ============================================
 echo ""
-echo "[5/9] Plugins Hyprland..."
+echo "[5/10] Vocalinux (speech-to-text)..."
+if ! command -v vocalinux &> /dev/null; then
+    curl -fsSL https://raw.githubusercontent.com/jatinkrmalik/vocalinux/main/install.sh -o /tmp/vl.sh && bash /tmp/vl.sh --tag=v0.5.0-beta --interactive || ERRORS+=("Installation Vocalinux")
+fi
+
+# ============================================
+# [6/10] PLUGINS HYPRLAND
+# ============================================
+echo ""
+echo "[6/10] Plugins Hyprland..."
 if command -v hyprpm &> /dev/null; then
     run_step "hyprpm update" hyprpm update
     run_step "hyprpm add hyprland-plugins" hyprpm add https://github.com/hyprwm/hyprland-plugins
@@ -109,10 +118,10 @@ else
 fi
 
 # ============================================
-# [6/9] SERVICES
+# [7/10] SERVICES
 # ============================================
 echo ""
-echo "[6/9] Services..."
+echo "[7/10] Services..."
 run_step "Enable NetworkManager" sudo systemctl enable --now NetworkManager
 run_step "Enable bluetooth" sudo systemctl enable --now bluetooth
 run_step "Enable docker" sudo systemctl enable docker
@@ -121,27 +130,27 @@ run_step "Enable ufw" sudo ufw enable
 run_step "Ajout groupes user" sudo usermod -aG docker,video "$USER"
 
 # ============================================
-# [7/9] DOSSIERS
+# [8/10] DOSSIERS
 # ============================================
 echo ""
-echo "[7/9] Dossiers..."
+echo "[8/10] Dossiers..."
 mkdir -p ~/50-59_medias/51_fonds_ecran
 
 # ============================================
-# [8/9] DOTFILES (stow + pywal)
+# [9/10] DOTFILES (stow + pywal)
 # ============================================
 echo ""
-echo "[8/9] Dotfiles et theme initial..."
+echo "[9/10] Dotfiles et theme initial..."
 cd ~/dotfiles
 run_step "GNU Stow" stow */
 run_step "Pywal theme initial" wal --theme base16-mocha -n -e
 ln -sf ~/.cache/wal/colors-waybar.css ~/.config/waybar/colors-waybar.css
 
 # ============================================
-# [9/9] DISPLAY MANAGER
+# [10/10] DISPLAY MANAGER
 # ============================================
 echo ""
-echo "[9/9] Activation display manager..."
+echo "[10/10] Activation display manager..."
 run_step "Enable ly" sudo systemctl enable ly
 
 # ============================================

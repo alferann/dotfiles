@@ -26,7 +26,7 @@ Configuration personnalisée complète pour Arch Linux avec Hyprland.
 - 🏝️ **Waybar en îlots** : Modules groupés avec séparateurs, design flottant
 - 🚀 **Wofi avec icônes** : Lanceur d'applications avec icônes natives
 - 🤖 **Claude Code** : Cheat sheet intégrée (SUPER+ALT+C), logo dans Waybar
-- 🎤 **Speech-to-text** : Français (nerd-dictation)
+- 🎤 **Speech-to-text** : Français (Vocalinux)
 - 💰 **Monero** : Wallet GUI intégré
 - 🔐 **VPN** : Mullvad
 - 📐 **Config modulaire** : Hyprland découpé en 7 sous-fichiers (conf.d/)

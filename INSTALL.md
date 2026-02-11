@@ -560,22 +560,12 @@ ollama run llama3.2
 
 ### Speech-to-text
 
-```bash
-mkdir -p ~/.local/share/nerd-dictation
-cd ~/.local/share/nerd-dictation
-wget https://alphacephei.com/vosk/models/vosk-model-small-fr-0.22.zip
-unzip vosk-model-small-fr-0.22.zip
-mv vosk-model-small-fr-0.22 model-fr
-rm vosk-model-small-fr-0.22.zip
-
-# Verifier
-ls model-fr/
-# -> am/ conf/ graph/ ivector/ ...
-```
+Vocalinux est installe automatiquement par `install.sh`. Il se lance au demarrage
+via l'autostart Hyprland.
 
 **Utilisation :**
-- `SUPER + S` : Demarrer la dictee
-- `SUPER + SHIFT + S` : Arreter la dictee
+- `SUPER + S` : Demarrer/arreter la dictee (toggle)
+- `SUPER + SHIFT + S` : Forcer l'arret de la dictee
 - Le texte s'ecrit ou le curseur est positionne
 
 ### Monero GUI

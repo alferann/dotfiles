@@ -96,7 +96,7 @@ liste complete, organisee par categorie, avec une description de chaque paquet.
 | `freecad` | Logiciel de CAO 3D parametrique. Pour la modelisation 3D, l'ingenierie, et l'impression 3D. |
 | `xournalpp` | Application de prise de notes manuscrites et d'annotation de PDF. Ideal avec un stylet ou un ecran tactile. |
 | `libreoffice-fresh` | Suite bureautique complete (traitement de texte, tableur, presentations). Equivalent libre de Microsoft Office, version la plus recente. |
-| `vlc` | Lecteur multimedia universel. Lit pratiquement tous les formats audio et video existants. Lance avec SUPER+V. |
+| `vlc` | Lecteur multimedia universel. Lit pratiquement tous les formats audio et video existants. |
 
 ### 1.8 Outils systeme
 
@@ -107,6 +107,7 @@ liste complete, organisee par categorie, avec une description de chaque paquet.
 | `fastfetch` | Affiche les informations systeme de maniere esthetique dans le terminal (OS, noyau, RAM, GPU, etc.). |
 | `brightnessctl` | Controle de la luminosite de l'ecran en ligne de commande. Utilise par les touches de luminosite du clavier. |
 | `wdisplays` | Interface graphique pour configurer les ecrans (resolution, position, orientation). L'equivalent de "Parametres d'affichage" sous Linux Wayland. |
+| `wtype` | Simulateur de saisie clavier et souris pour Wayland. Equivalent de xdotool pour X11. Utilise notamment par Vocalinux pour injecter le texte dicte dans les applications Wayland. |
 | `zenity` | Outil pour creer des dialogues graphiques simples depuis des scripts bash. Utilise par le script de selection de wallpaper. |
 
 ### 1.9 Outils de developpement
@@ -167,7 +168,7 @@ sont maintenus par la communaute. Ils sont installes via `yay`, un assistant AUR
 | `mullvad-vpn-bin` | Client VPN Mullvad. Service VPN axe sur la vie privee, sans compte utilisateur. L'icone dans Waybar indique si le VPN est actif. |
 | `bitwarden-bin` | Gestionnaire de mots de passe. Stocke et genere des mots de passe forts de maniere securisee. |
 | `monero-gui` | Portefeuille Monero avec interface graphique. Monero est une cryptomonnaie axee sur la confidentialite. Lance avec SUPER+M, assigne au workspace 2. |
-| `nerd-dictation-git` | Dictee vocale (speech-to-text). Permet de dicter du texte au clavier en francais. Utilise le modele Vosk pour la reconnaissance vocale hors ligne. |
+| `vocalinux` | Dictee vocale (speech-to-text) pour Linux. Reconnaissance vocale en francais avec support natif Wayland. Installe via le script officiel (pas un paquet AUR). |
 | `hyprpicker` | Pipette de couleurs pour Hyprland. Cliquez n'importe ou sur l'ecran pour copier la couleur du pixel dans le presse-papiers. Lance avec SUPER+SHIFT+C. |
 | `hyprshot` | Outil de capture d'ecran pour Hyprland. Supporte la capture de region, de fenetre, ou d'ecran entier. |
 | `hyprkeys` | Affiche la liste des raccourcis clavier Hyprland. Utile pour decouvrir ou se rappeler les keybindings. Lance avec SUPER+K. |
@@ -203,7 +204,7 @@ Tous les raccourcis sont definis dans `hyprland.conf`.
 | `SUPER + E` | Ouvrir Nautilus | Lance le gestionnaire de fichiers |
 | `SUPER + D` | Ouvrir Wofi | Lance le menu de recherche d'applications (avec icones). Tapez le nom de l'app et appuyez sur Entree. |
 | `SUPER + C` | Ouvrir VS Code | Lance l'editeur de code |
-| `SUPER + V` | Ouvrir VLC | Lance le lecteur multimedia |
+| `SUPER + V` | Ouvrir Vesktop | Lance le client Discord (Vesktop) |
 | `SUPER + M` | Ouvrir Monero GUI | Lance le portefeuille Monero |
 | `SUPER + N` | Ouvrir Obsidian | Lance l'application de notes |
 
