@@ -133,6 +133,12 @@ dotfiles/
 ├── gtk/                       # Thèmes GTK
 ├── bash/                      # Shell
 ├── pywal/                     # Templates couleurs
+├── mpv/                       # Lecteur multimedia
+│   └── .config/mpv/
+│       ├── mpv.conf           # Config video/audio/OSD
+│       └── input.conf         # Keybindings personnalises
+├── mimeapps/                  # Associations de fichiers par defaut
+│   └── .config/mimeapps.list  # Types MIME -> applications (video, audio, images, PDF, etc.)
 ├── maintenance/               # Backup borg + maintenance auto
 │   ├── .local/bin/            # 9 scripts (backup, cleanup, Obsidian)
 │   └── .config/systemd/user/  # 14 timers + services systemd

@@ -46,7 +46,7 @@ run_step "Paquets officiels" sudo pacman -S --needed --noconfirm \
     networkmanager network-manager-applet \
     bluez bluez-utils blueman openssh \
     nautilus gvfs gvfs-mtp gvfs-smb file-roller \
-    telegram-desktop gimp freecad xournalpp libreoffice-fresh vlc imv \
+    telegram-desktop gimp freecad xournalpp libreoffice-fresh mpv imv \
     btop fastfetch brightnessctl \
     git base-devel stow docker cmake cpio \
     ttf-cascadia-code-nerd ttf-jetbrains-mono-nerd \
