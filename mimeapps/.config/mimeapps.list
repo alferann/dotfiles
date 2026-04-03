@@ -15,6 +15,7 @@ audio/mpeg=mpv.desktop
 audio/flac=mpv.desktop
 audio/ogg=mpv.desktop
 audio/wav=mpv.desktop
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
 
 [Added Associations]
 text/x-devicetree-source=vim.desktop;code.desktop;

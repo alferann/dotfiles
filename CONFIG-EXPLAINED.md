@@ -677,7 +677,7 @@ Quand vous lancez `wal -i ~/50-59_medias/51_fonds_ecran/wallpaper.jpg`, Pywal :
 
 **Fichier :** `install.sh`
 
-Script d'installation automatique en 10 etapes.
+Script d'installation automatique en 9 etapes.
 
 ### Gestion des erreurs
 
@@ -695,38 +695,39 @@ Les erreurs sont collectees dans un tableau sans arreter le script. A la fin, un
 
 ### Etapes principales
 
-**[1/10] Mise a jour** : `sudo pacman -Syu` met a jour tous les paquets existants.
+**[1/9] Mise a jour** : `sudo pacman -Syu` met a jour tous les paquets existants.
 
-**[2/10] Paquets officiels** : installe environ 60 paquets depuis les depots officiels, repartis en categories :
+**[2/9] Paquets officiels** : installe environ 80 paquets depuis les depots officiels, repartis en categories :
 - Hyprland et ses outils (hyprpaper, hyprlock, hypridle...)
-- Audio (pipewire, wireplumber, pavucontrol)
-- Reseau et Bluetooth (NetworkManager, bluez, blueman)
-- Applications (firefox, vlc, gimp, libreoffice...)
-- Outils de dev (git, docker, cmake)
-- Polices (CaskaydiaCove, JetBrains Mono, Noto, Font Awesome)
+- Audio (pipewire, pipewire-jack, wireplumber, pavucontrol)
+- Reseau et Bluetooth (NetworkManager, wpa_supplicant, bluez, blueman)
+- Applications (brave, gimp, onlyoffice, xournalpp, mpv...)
+- Outils de dev (git, docker, docker-compose, cmake, github-cli, typst, uv)
+- Drivers GPU AMD (vulkan-radeon, xf86-video-amdgpu)
+- Outils systeme (smartmontools, power-profiles-daemon, zram-generator, btrfs-progs, borg, syncthing)
+- Polices (CaskaydiaCove, JetBrains Mono, Inconsolata, Inter, Noto, Font Awesome)
 - Pywal, gammastep, wtype, et utilitaires divers
 
-**[3/10] Yay** : installe `yay`, un outil pour acceder a l'AUR (Arch User Repository), un depot communautaire de paquets supplementaires.
+**[3/9] Yay** : installe `yay`, un outil pour acceder a l'AUR (Arch User Repository), un depot communautaire de paquets supplementaires.
 
-**[4/10] Paquets AUR** : installe des applications non disponibles dans les depots officiels (Brave, VS Code, Discord/Vesktop, Mullvad VPN, etc.).
+**[4/9] Paquets AUR** : installe des applications non disponibles dans les depots officiels (Brave, VS Code, Discord/Vesktop, Mullvad VPN, OnlyOffice, Claude Code, etc.).
 
-**[5/10] Vocalinux** : installe Vocalinux (speech-to-text) via le script d'installation officiel. Reconnaissance vocale en francais avec support natif Wayland.
+**[5/9] Plugins Hyprland** : installe le plugin `hyprexpo` qui ajoute une vue d'ensemble des workspaces (comme Mission Control sur macOS).
 
-**[6/10] Plugins Hyprland** : installe le plugin `hyprexpo` qui ajoute une vue d'ensemble des workspaces (comme Mission Control sur macOS).
-
-**[7/10] Services** : active les services systemd necessaires au demarrage :
+**[6/9] Services** : active les services systemd necessaires au demarrage :
 ```bash
 sudo systemctl enable NetworkManager
 sudo systemctl enable bluetooth
 sudo systemctl enable docker
 sudo ufw enable
+systemctl --user enable --now syncthing
 ```
 
-Active aussi le pare-feu (ufw) et ajoute l'utilisateur aux groupes `docker` et `video`.
+Active aussi le pare-feu (ufw), Syncthing et ajoute l'utilisateur aux groupes `docker` et `video`.
 
-**[8/10] Dossiers** : cree `~/50-59_medias/51_fonds_ecran` (architecture Johnny Decimal).
+**[7/9] Dossiers** : cree `~/50-59_medias/51_fonds_ecran` (architecture Johnny Decimal).
 
-**[9/10] Dotfiles** : utilise GNU Stow pour deployer les fichiers de configuration :
+**[8/9] Dotfiles** : utilise GNU Stow pour deployer les fichiers de configuration :
 ```bash
 stow */
 wal --theme base16-mocha -n -e
@@ -735,7 +736,7 @@ ln -sf ~/.cache/wal/colors-waybar.css ~/.config/waybar/colors-waybar.css
 
 `stow */` cree des liens symboliques de chaque dossier du depot vers `~/.config/`. Le theme Pywal initial est applique, et le fichier CSS de Waybar est lie manuellement.
 
-**[10/10] Display manager** : active `ly`, un gestionnaire de connexion minimaliste en mode texte.
+**[9/9] Display manager** : active `ly`, un gestionnaire de connexion minimaliste en mode texte.
 
 ### Rapport final
 
@@ -752,11 +753,8 @@ maintenance systeme et la gestion des notes Obsidian.
 
 ### Paquets requis
 
-```bash
-sudo pacman -S borgbackup pacman-contrib
-```
-
-- `borgbackup` : backup avec deduplication + chiffrement
+Les paquets `borg` et `pacman-contrib` sont inclus dans `install.sh` :
+- `borg` : backup avec deduplication + chiffrement
 - `pacman-contrib` : fournit `paccache` pour le nettoyage du cache pacman
 
 ### Scripts de backup

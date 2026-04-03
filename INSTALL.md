@@ -316,6 +316,15 @@ archinstall
      /dev/nvme0n1p2    8 GB    Linux swap    [SWAP]
      /dev/nvme0n1p3    ~GB     Linux fs      / (btrfs)
      ```
+
+   **Packages systeme de base** (installes automatiquement par archinstall) :
+   - `base`, `linux`, `linux-firmware` — systeme de base + noyau
+   - `amd-ucode` — microcode AMD (correctifs securite/stabilite CPU)
+   - `sof-firmware` — firmware audio SOF
+   - `grub`, `efibootmgr` — bootloader UEFI
+   - `sudo` — elevation de privileges
+   - `lvm2` — gestion volumes logiques (si partitionnement LVM)
+
 5. **Bootloader** : Grub
 6. **Swap** : Yes (8GB)
 7. **Hostname** : arch-hyprland
@@ -381,9 +390,6 @@ cd ~
 git clone https://github.com/[votre-username]/dotfiles.git
 cd dotfiles
 
-# Installer les paquets de maintenance
-sudo pacman -S --needed borgbackup pacman-contrib
-
 # Executer script
 chmod +x install.sh
 ./install.sh
@@ -392,7 +398,7 @@ chmod +x install.sh
 **Le script installe :**
 - Tous les paquets (officiels + AUR)
 - Plugins Hyprland (hyprexpo, hyprgrass)
-- Services (NetworkManager, Bluetooth, Mullvad, Ollama, Docker)
+- Services (NetworkManager, Bluetooth, Mullvad, Docker, Syncthing)
 - Display manager (ly)
 
 Duree : 30-45 minutes
@@ -507,8 +513,8 @@ systemctl status NetworkManager    # Active
 systemctl status bluetooth         # Active
 systemctl status ly                # Active
 systemctl status mullvad-daemon    # Active
-systemctl status ollama            # Active
 systemctl status docker            # Active
+systemctl --user status syncthing  # Active
 ```
 
 ### Dotfiles
@@ -530,43 +536,6 @@ systemd-analyze             # Boot time ~5-8 secondes
 ---
 
 ## Post-installation
-
-### IA locale (Open WebUI)
-
-```bash
-# Lancer conteneur Docker
-docker run -d -p 3000:8080 \
-  -v open-webui:/app/backend/data \
-  --name open-webui \
-  --restart always \
-  ghcr.io/open-webui/open-webui:main
-
-# Verifier
-docker ps
-
-# Telecharger modele
-ollama pull llama3.2
-
-# Tester
-ollama run llama3.2
-# >>> Bonjour !
-# >>> /bye
-```
-
-**Premier acces Open WebUI :**
-1. Ouvrir http://localhost:3000 ou `SUPER + I`
-2. Creer compte local (email: `admin@localhost`, password: votre choix)
-3. Selectionner modele : `llama3.2`
-
-### Speech-to-text
-
-Vocalinux est installe automatiquement par `install.sh`. Il se lance au demarrage
-via l'autostart Hyprland.
-
-**Utilisation :**
-- `SUPER + S` : Demarrer/arreter la dictee (toggle)
-- `SUPER + SHIFT + S` : Forcer l'arret de la dictee
-- Le texte s'ecrit ou le curseur est positionne
 
 ### Monero GUI
 
@@ -640,6 +609,7 @@ Hyprland -v
 # Solutions courantes :
 # 1. Drivers AMD manquants
 sudo pacman -S mesa vulkan-radeon libva-mesa-driver
+# Si GPU ancien (pre-GCN / avant 2012) : sudo pacman -S xf86-video-ati
 
 # 2. Recharger config
 hyprctl reload
