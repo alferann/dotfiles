@@ -333,6 +333,7 @@ archinstall
 13. **Network** : NetworkManager
 14. **Timezone** : Europe/Paris
 15. **NTP** : Yes
+16. **Additional packages** : `git github-cli`
 
 **Verifier attentivement le resume puis Install !**
 
@@ -385,8 +386,8 @@ nmtui
 # Verifier connexion
 ping -c 3 archlinux.org
 
-# Git : non inclus dans l'installation de base archinstall
-sudo pacman -S --noconfirm git
+# Authentification GitHub (git et gh installes via archinstall)
+gh auth login
 ```
 
 ---
@@ -394,9 +395,9 @@ sudo pacman -S --noconfirm git
 ## Etape 5 : Installation dotfiles
 
 ```bash
-# Cloner ce repo (le repo doit etre public, gh n'est pas encore installe)
+# Cloner ce repo
 cd ~
-git clone https://github.com/[votre-username]/dotfiles.git
+gh repo clone [votre-username]/dotfiles
 cd dotfiles
 
 # Executer script (NE PAS lancer en sudo, le script gere sudo en interne)

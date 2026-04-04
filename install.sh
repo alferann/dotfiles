@@ -11,6 +11,12 @@ if [ "$EUID" -eq 0 ]; then
     exit 1
 fi
 
+# Ask for sudo password once and keep it alive for the entire script
+sudo -v
+while true; do sudo -n true; sleep 60; done 2>/dev/null &
+SUDO_KEEPALIVE_PID=$!
+trap 'kill $SUDO_KEEPALIVE_PID 2>/dev/null' EXIT
+
 ERRORS=()
 
 run_step() {
