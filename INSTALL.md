@@ -386,8 +386,8 @@ nmtui
 # Verifier connexion
 ping -c 3 archlinux.org
 
-# Authentification GitHub (git et gh installes via archinstall)
-gh auth login
+# Git : si non installe via archinstall
+sudo pacman -S --noconfirm git
 ```
 
 ---
@@ -397,7 +397,7 @@ gh auth login
 ```bash
 # Cloner ce repo
 cd ~
-gh repo clone [votre-username]/dotfiles
+git clone https://github.com/[votre-username]/dotfiles.git
 cd dotfiles
 
 # Executer script (NE PAS lancer en sudo, le script gere sudo en interne)

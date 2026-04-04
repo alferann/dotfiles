@@ -78,6 +78,9 @@ run_step "Paquets officiels" sudo pacman -S --needed --noconfirm \
     unzip 7zip wget curl tree less nano micro ufw \
     wdisplays wtype playerctl yad zenity
 
+# Hyprland may reload during package install and reset keyboard to us
+hyprctl keyword input:kb_layout fr 2>/dev/null || true
+
 # ============================================
 # [3/9] YAY (AUR helper)
 # ============================================
