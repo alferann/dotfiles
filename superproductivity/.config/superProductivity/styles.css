@@ -1,0 +1,189 @@
+/* SuperProductivity custom styles
+ * Theme: catppuccin-mocha (configured in-app)
+ * Managed via GNU Stow from ~/dotfiles/superproductivity/
+ * Goal: approximate macOS font rendering and UI aesthetics on Linux
+ *
+ * Loaded by Electron main process via insertCSS (main-window.js:184-201)
+ * Override app CSS variables to avoid specificity wars with Angular components
+ */
+
+/* ==========================================================================
+ * 1. Font stack & macOS-like rendering
+ *
+ * The app uses --font-primary-stack (default: "Open Sans").
+ * Override the variable so all components inherit Inter.
+ * font-weight: "Open Sans" renders thinner on Linux; bump to 500.
+ * ========================================================================== */
+
+:root {
+  --font-primary-stack: "Inter", "Open Sans", "Noto Sans",
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+    "Noto Color Emoji", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+}
+
+body,
+body.isDarkTheme {
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  text-rendering: optimizeLegibility !important;
+  letter-spacing: 0.03em !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+}
+
+/* Catch-all: force bold on every element (nuclear option) */
+* {
+  font-weight: 700 !important;
+  font-size: inherit !important;
+}
+
+/* Headers: even heavier */
+h1, h2 {
+  font-weight: 900 !important;
+  letter-spacing: -0.01em !important;
+}
+
+h3, h4, h5, h6 {
+  font-weight: 800 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* Buttons and labels */
+button,
+[mat-button],
+[mat-raised-button],
+[mat-flat-button],
+[mat-stroked-button],
+label {
+  font-weight: 700 !important;
+}
+
+/* ==========================================================================
+ * 2. Scrollbars (macOS-like: thin, rounded, overlay style)
+ *
+ * The app scopes scrollbars to .isNoMac and .isNoTouchOnly.
+ * Override those selectors + the catppuccin variables.
+ * ========================================================================== */
+
+body.isDarkTheme {
+  --scrollbar-thumb: rgba(205, 214, 244, 0.15) !important;
+  --scrollbar-thumb-hover: rgba(205, 214, 244, 0.3) !important;
+  --scrollbar-track: transparent !important;
+}
+
+.isNoMac ::-webkit-scrollbar,
+.isNoTouchOnly ::-webkit-scrollbar {
+  width: 8px !important;
+  height: 8px !important;
+}
+
+.isNoMac ::-webkit-scrollbar-track,
+.isNoTouchOnly ::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+.isNoMac ::-webkit-scrollbar-thumb,
+.isNoTouchOnly ::-webkit-scrollbar-thumb {
+  background: rgba(205, 214, 244, 0.15) !important;
+  border-radius: 4px !important;
+}
+
+.isNoMac ::-webkit-scrollbar-thumb:hover,
+.isNoTouchOnly ::-webkit-scrollbar-thumb:hover {
+  background: rgba(205, 214, 244, 0.3) !important;
+}
+
+/* ==========================================================================
+ * 3. Border radius (more generous, macOS aesthetic)
+ *
+ * Override the CSS variables used throughout the app.
+ * ========================================================================== */
+
+:root {
+  --card-border-radius: 10px !important;
+  --task-border-radius: 10px !important;
+}
+
+/* Panels, dialogs, modals */
+.cdk-overlay-pane .mat-mdc-dialog-container,
+.mat-mdc-dialog-surface,
+.cdk-overlay-pane .mat-mdc-menu-panel,
+.mat-mdc-menu-panel {
+  border-radius: 12px !important;
+}
+
+/* Buttons */
+.mat-mdc-button,
+.mat-mdc-raised-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-outlined-button,
+.mdc-button {
+  border-radius: 8px !important;
+}
+
+/* Chips, tags */
+.mat-mdc-chip,
+.mdc-evolution-chip {
+  border-radius: 16px !important;
+}
+
+/* Input fields */
+.mat-mdc-form-field .mdc-notched-outline .mdc-notched-outline__leading,
+.mat-mdc-form-field .mdc-notched-outline .mdc-notched-outline__trailing {
+  border-radius: 8px !important;
+}
+
+/* ==========================================================================
+ * 4. Softer shadows (diffuse, multi-layer like macOS)
+ *
+ * Override catppuccin shadow variables.
+ * ========================================================================== */
+
+body.isDarkTheme {
+  --task-current-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.2),
+    0 1px 3px rgba(0, 0, 0, 0.12) !important;
+  --task-selected-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.18),
+    0 1px 2px rgba(0, 0, 0, 0.1) !important;
+  --whiteframe-shadow-1dp:
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.08) !important;
+  --whiteframe-shadow-4dp:
+    0 2px 8px rgba(0, 0, 0, 0.18),
+    0 1px 3px rgba(0, 0, 0, 0.1) !important;
+  --shadow-key-umbra-opacity: 0.12 !important;
+  --shadow-key-penumbra-opacity: 0.08 !important;
+  --shadow-ambient-shadow-opacity: 0.06 !important;
+}
+
+/* Dialog / overlay shadows */
+.cdk-overlay-pane .mat-mdc-dialog-container,
+.mat-mdc-dialog-surface {
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.22),
+    0 2px 8px rgba(0, 0, 0, 0.14) !important;
+}
+
+/* ==========================================================================
+ * 5. Smooth transitions
+ *
+ * Catppuccin already defines --transition-fast / --transition-normal.
+ * Add transitions to interactive elements that may lack them.
+ * ========================================================================== */
+
+.task-c,
+.sub-task-c,
+.mat-mdc-button,
+.mat-mdc-raised-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-outlined-button,
+.mat-mdc-chip,
+.mat-mdc-menu-item {
+  transition:
+    box-shadow 0.2s ease,
+    background-color 0.15s ease,
+    transform 0.15s ease,
+    border-color 0.15s ease !important;
+}

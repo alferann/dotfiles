@@ -26,7 +26,6 @@ Configuration personnalisée complète pour Arch Linux avec Hyprland.
 - 🏝️ **Waybar en îlots** : Modules groupés avec séparateurs, design flottant
 - 🚀 **Wofi avec icônes** : Lanceur d'applications avec icônes natives
 - 🤖 **Claude Code** : Cheat sheet intégrée (SUPER+ALT+C), logo dans Waybar
-- 🎤 **Speech-to-text** : Français (nerd-dictation)
 - 💰 **Monero** : Wallet GUI intégré
 - 🔐 **VPN** : Mullvad
 - 📐 **Config modulaire** : Hyprland découpé en 7 sous-fichiers (conf.d/)
@@ -48,8 +47,8 @@ Configuration personnalisée complète pour Arch Linux avec Hyprland.
 
 **Créativité**
 - GIMP
-- FreeCAD
-- LibreOffice
+- OnlyOffice
+- Xournal++
 
 **Système**
 - Mullvad VPN
@@ -133,6 +132,12 @@ dotfiles/
 ├── gtk/                       # Thèmes GTK
 ├── bash/                      # Shell
 ├── pywal/                     # Templates couleurs
+├── mpv/                       # Lecteur multimedia
+│   └── .config/mpv/
+│       ├── mpv.conf           # Config video/audio/OSD
+│       └── input.conf         # Keybindings personnalises
+├── mimeapps/                  # Associations de fichiers par defaut
+│   └── .config/mimeapps.list  # Types MIME -> applications (video, audio, images, PDF, etc.)
 ├── maintenance/               # Backup borg + maintenance auto
 │   ├── .local/bin/            # 9 scripts (backup, cleanup, Obsidian)
 │   └── .config/systemd/user/  # 14 timers + services systemd

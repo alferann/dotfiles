@@ -93,10 +93,8 @@ liste complete, organisee par categorie, avec une description de chaque paquet.
 | `firefox` | Navigateur web libre et respectueux de la vie privee. Navigateur secondaire dans cette configuration (le principal est Brave). |
 | `telegram-desktop` | Client de messagerie Telegram. Application de chat, groupes, et canaux. |
 | `gimp` | Editeur d'images avance (equivalent libre de Photoshop). Permet la retouche photo, le dessin, la creation graphique. |
-| `freecad` | Logiciel de CAO 3D parametrique. Pour la modelisation 3D, l'ingenierie, et l'impression 3D. |
 | `xournalpp` | Application de prise de notes manuscrites et d'annotation de PDF. Ideal avec un stylet ou un ecran tactile. |
-| `libreoffice-fresh` | Suite bureautique complete (traitement de texte, tableur, presentations). Equivalent libre de Microsoft Office, version la plus recente. |
-| `vlc` | Lecteur multimedia universel. Lit pratiquement tous les formats audio et video existants. Lance avec SUPER+V. |
+| `onlyoffice-bin` | Suite bureautique complete (traitement de texte, tableur, presentations). Interface moderne compatible Microsoft Office. |
 
 ### 1.8 Outils systeme
 
@@ -107,6 +105,7 @@ liste complete, organisee par categorie, avec une description de chaque paquet.
 | `fastfetch` | Affiche les informations systeme de maniere esthetique dans le terminal (OS, noyau, RAM, GPU, etc.). |
 | `brightnessctl` | Controle de la luminosite de l'ecran en ligne de commande. Utilise par les touches de luminosite du clavier. |
 | `wdisplays` | Interface graphique pour configurer les ecrans (resolution, position, orientation). L'equivalent de "Parametres d'affichage" sous Linux Wayland. |
+| `wtype` | Simulateur de saisie clavier et souris pour Wayland. Equivalent de xdotool pour X11. |
 | `zenity` | Outil pour creer des dialogues graphiques simples depuis des scripts bash. Utilise par le script de selection de wallpaper. |
 
 ### 1.9 Outils de developpement
@@ -145,11 +144,11 @@ liste complete, organisee par categorie, avec une description de chaque paquet.
 | Paquet | Description |
 |--------|-------------|
 | `unzip` | Outil pour extraire les fichiers ZIP. |
-| `p7zip` | Outil pour les archives 7z. Support de nombreux formats de compression. |
+| `7zip` | Outil pour les archives 7z. Support de nombreux formats de compression. Remplace l'ancien p7zip. |
 | `wget` | Telechargement de fichiers depuis le web en ligne de commande. |
 | `curl` | Transfert de donnees depuis/vers des serveurs. Plus polyvalent que wget, utilise aussi dans les scripts. |
 | `tree` | Affiche l'arborescence des dossiers dans le terminal sous forme d'arbre. Utile pour visualiser la structure d'un projet. |
-| `ufw` | Pare-feu simplifie (Uncomplicated Firewall). Interface simple pour configurer le firewall Linux (iptables). Le script active le pare-feu et ouvre le port 3000 (utilise par Ollama). |
+| `ufw` | Pare-feu simplifie (Uncomplicated Firewall). Interface simple pour configurer le firewall Linux (iptables). |
 
 ### 1.13 Paquets AUR (Arch User Repository)
 
@@ -166,17 +165,15 @@ sont maintenus par la communaute. Ils sont installes via `yay`, un assistant AUR
 | `github-desktop-bin` | Client GitHub graphique. Simplifie les operations Git (commit, push, pull, branches) avec une interface visuelle. |
 | `mullvad-vpn-bin` | Client VPN Mullvad. Service VPN axe sur la vie privee, sans compte utilisateur. L'icone dans Waybar indique si le VPN est actif. |
 | `bitwarden-bin` | Gestionnaire de mots de passe. Stocke et genere des mots de passe forts de maniere securisee. |
-| `monero-gui` | Portefeuille Monero avec interface graphique. Monero est une cryptomonnaie axee sur la confidentialite. Lance avec SUPER+M, assigne au workspace 2. |
-| `nerd-dictation-git` | Dictee vocale (speech-to-text). Permet de dicter du texte au clavier en francais. Utilise le modele Vosk pour la reconnaissance vocale hors ligne. |
+| `monero-gui` | Portefeuille Monero avec interface graphique. Monero est une cryptomonnaie axee sur la confidentialite. Lance avec SUPER+M, assigne au workspace 5. |
 | `hyprpicker` | Pipette de couleurs pour Hyprland. Cliquez n'importe ou sur l'ecran pour copier la couleur du pixel dans le presse-papiers. Lance avec SUPER+SHIFT+C. |
 | `hyprshot` | Outil de capture d'ecran pour Hyprland. Supporte la capture de region, de fenetre, ou d'ecran entier. |
-| `hyprkeys` | Affiche la liste des raccourcis clavier Hyprland. Utile pour decouvrir ou se rappeler les keybindings. Lance avec SUPER+K. |
-| `nwg-dock-hyprland` | Dock d'applications en bas de l'ecran, style macOS. Affiche les applications favorites et les fenetres ouvertes. |
 | `nwg-look` | Outil pour configurer l'apparence GTK (themes, icones, curseurs, polices). Equivalent de `lxappearance` pour Wayland. |
 | `catppuccin-gtk-theme-mocha` | Theme GTK Catppuccin Mocha. Theme sombre et colore pour les applications GTK. |
-| `nordic-theme-git` | Theme GTK Nordic. Theme sombre inspire des couleurs nordiques. |
-| `arc-gtk-theme` | Theme GTK Arc. Theme moderne et elegant. C'est le theme GTK actif par defaut dans cette configuration (Arc-Dark). |
-| `ollama` | Moteur d'inference IA local. Permet d'executer des modeles de langage (LLM) comme Llama, Mistral, etc. directement sur votre machine, sans connexion internet. L'interface web est accessible sur le port 3000 (SUPER+I). |
+| `claude-code-stable` | Claude Code CLI (Anthropic). Assistant IA en ligne de commande pour le developpement. |
+| `onlyoffice-bin` | Suite bureautique complete (traitement de texte, tableur, presentations). Interface moderne compatible Microsoft Office. |
+| `ledger-udev` | Regles udev pour hardware wallet Ledger. Permet la communication avec le Ledger pour les transactions crypto. |
+| `wpgtk` | Interface graphique pour pywal. Gestion des themes et palettes de couleurs. |
 
 ### 1.14 Plugins Hyprland
 
@@ -203,7 +200,7 @@ Tous les raccourcis sont definis dans `hyprland.conf`.
 | `SUPER + E` | Ouvrir Nautilus | Lance le gestionnaire de fichiers |
 | `SUPER + D` | Ouvrir Wofi | Lance le menu de recherche d'applications (avec icones). Tapez le nom de l'app et appuyez sur Entree. |
 | `SUPER + C` | Ouvrir VS Code | Lance l'editeur de code |
-| `SUPER + V` | Ouvrir VLC | Lance le lecteur multimedia |
+| `SUPER + V` | Ouvrir Vesktop | Lance le client Discord (Vesktop) |
 | `SUPER + M` | Ouvrir Monero GUI | Lance le portefeuille Monero |
 | `SUPER + N` | Ouvrir Obsidian | Lance l'application de notes |
 
@@ -221,19 +218,11 @@ Tous les raccourcis sont definis dans `hyprland.conf`.
 
 | Raccourci | Action | Description |
 |-----------|--------|-------------|
-| `SUPER + K` | Hyprkeys | Affiche la liste de tous les raccourcis clavier configures |
-| `SUPER + I` | Ollama Web | Ouvre l'interface web d'Ollama (IA locale) dans Brave sur `localhost:3000` |
+| `SUPER + K` | Raccourcis visuels | Affiche la liste de tous les raccourcis clavier configures |
 | `SUPER + SHIFT + C` | Pipette couleur | Active la pipette : cliquez sur n'importe quel pixel pour copier sa couleur dans le presse-papiers |
 | `SUPER + ALT + C` | Claude Code Cheat Sheet | Affiche la cheat sheet Claude Code (skills, MCPs, agents, hooks) dans un popup yad |
 
-### 2.4 Dictee vocale (Speech-to-text)
-
-| Raccourci | Action | Description |
-|-----------|--------|-------------|
-| `SUPER + S` | Commencer la dictee | Demarre la reconnaissance vocale en francais. Parlez dans votre micro, le texte sera tape automatiquement. |
-| `SUPER + SHIFT + S` | Arreter la dictee | Stoppe la reconnaissance vocale |
-
-### 2.5 Captures d'ecran
+### 2.4 Captures d'ecran
 
 | Raccourci | Action | Description |
 |-----------|--------|-------------|
@@ -942,8 +931,8 @@ windowrule {
 
 # Bureautique sur workspace 5 (avec Nautilus)
 windowrule {
-    name = ws-libreoffice
-    match:class = ^(libreoffice.*)$
+    name = ws-onlyoffice
+    match:class = ^(ONLYOFFICE.*)$
     workspace = 5
 }
 

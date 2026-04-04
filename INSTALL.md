@@ -316,6 +316,15 @@ archinstall
      /dev/nvme0n1p2    8 GB    Linux swap    [SWAP]
      /dev/nvme0n1p3    ~GB     Linux fs      / (btrfs)
      ```
+
+   **Packages systeme de base** (installes automatiquement par archinstall) :
+   - `base`, `linux`, `linux-firmware` — systeme de base + noyau
+   - `amd-ucode` — microcode AMD (correctifs securite/stabilite CPU)
+   - `sof-firmware` — firmware audio SOF
+   - `grub`, `efibootmgr` — bootloader UEFI
+   - `sudo` — elevation de privileges
+   - `lvm2` — gestion volumes logiques (si partitionnement LVM)
+
 5. **Bootloader** : Grub
 6. **Swap** : Yes (8GB)
 7. **Hostname** : arch-hyprland
@@ -366,9 +375,24 @@ reboot
 # Login
 arch-hyprland login: [votre nom]
 Password: [votre mot de passe]
+```
 
-# Test internet
+### Configuration initiale
+
+```bash
+# Clavier : Hyprland demarre en QWERTY par defaut
+# Correction temporaire (la config permanente viendra avec stow)
+hyprctl keyword input:kb_layout fr
+
+# WiFi : la connexion de l'installation n'est pas conservee
+nmtui
+# -> "Activate a connection" -> choisir le reseau -> mot de passe
+
+# Verifier connexion
 ping -c 3 archlinux.org
+
+# Git : non inclus dans l'installation de base archinstall
+sudo pacman -S --noconfirm git
 ```
 
 ---
@@ -376,15 +400,12 @@ ping -c 3 archlinux.org
 ## Etape 5 : Installation dotfiles
 
 ```bash
-# Cloner ce repo
+# Cloner ce repo (le repo doit etre public, gh n'est pas encore installe)
 cd ~
 git clone https://github.com/[votre-username]/dotfiles.git
 cd dotfiles
 
-# Installer les paquets de maintenance
-sudo pacman -S --needed borgbackup pacman-contrib
-
-# Executer script
+# Executer script (NE PAS lancer en sudo, le script gere sudo en interne)
 chmod +x install.sh
 ./install.sh
 ```
@@ -392,8 +413,7 @@ chmod +x install.sh
 **Le script installe :**
 - Tous les paquets (officiels + AUR)
 - Plugins Hyprland (hyprexpo, hyprgrass)
-- Services (NetworkManager, Bluetooth, Mullvad, Ollama, Docker)
-- Display manager (ly)
+- Services (NetworkManager, Bluetooth, Mullvad, Docker, Syncthing)
 
 Duree : 30-45 minutes
 
@@ -507,8 +527,8 @@ systemctl status NetworkManager    # Active
 systemctl status bluetooth         # Active
 systemctl status ly                # Active
 systemctl status mullvad-daemon    # Active
-systemctl status ollama            # Active
 systemctl status docker            # Active
+systemctl --user status syncthing  # Active
 ```
 
 ### Dotfiles
@@ -530,53 +550,6 @@ systemd-analyze             # Boot time ~5-8 secondes
 ---
 
 ## Post-installation
-
-### IA locale (Open WebUI)
-
-```bash
-# Lancer conteneur Docker
-docker run -d -p 3000:8080 \
-  -v open-webui:/app/backend/data \
-  --name open-webui \
-  --restart always \
-  ghcr.io/open-webui/open-webui:main
-
-# Verifier
-docker ps
-
-# Telecharger modele
-ollama pull llama3.2
-
-# Tester
-ollama run llama3.2
-# >>> Bonjour !
-# >>> /bye
-```
-
-**Premier acces Open WebUI :**
-1. Ouvrir http://localhost:3000 ou `SUPER + I`
-2. Creer compte local (email: `admin@localhost`, password: votre choix)
-3. Selectionner modele : `llama3.2`
-
-### Speech-to-text
-
-```bash
-mkdir -p ~/.local/share/nerd-dictation
-cd ~/.local/share/nerd-dictation
-wget https://alphacephei.com/vosk/models/vosk-model-small-fr-0.22.zip
-unzip vosk-model-small-fr-0.22.zip
-mv vosk-model-small-fr-0.22 model-fr
-rm vosk-model-small-fr-0.22.zip
-
-# Verifier
-ls model-fr/
-# -> am/ conf/ graph/ ivector/ ...
-```
-
-**Utilisation :**
-- `SUPER + S` : Demarrer la dictee
-- `SUPER + SHIFT + S` : Arreter la dictee
-- Le texte s'ecrit ou le curseur est positionne
 
 ### Monero GUI
 
@@ -650,6 +623,7 @@ Hyprland -v
 # Solutions courantes :
 # 1. Drivers AMD manquants
 sudo pacman -S mesa vulkan-radeon libva-mesa-driver
+# Si GPU ancien (pre-GCN / avant 2012) : sudo pacman -S xf86-video-ati
 
 # 2. Recharger config
 hyprctl reload

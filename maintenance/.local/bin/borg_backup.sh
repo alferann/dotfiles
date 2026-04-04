@@ -9,7 +9,7 @@ set -euo pipefail
 readonly LOG_FILE="/tmp/borg_backup_$(date +%Y%m%d).log"
 readonly PASSPHRASE_FILE="$HOME/10-19_personnel/14_securite/.borg_passphrase"
 readonly KEY_EXPORT_FILE="$HOME/10-19_personnel/14_securite/borg_key_export.txt"
-readonly MOUNT_BASE="/run/media/alferann"
+readonly MOUNT_BASE="/run/media/$USER"
 readonly ARCHIVE_NAME="{hostname}-{now:%Y-%m-%d_%H%M%S}"
 readonly KEEP_MONTHLY=6
 

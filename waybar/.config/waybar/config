@@ -48,7 +48,7 @@
 
     "group/system": {
         "orientation": "inherit",
-        "modules": ["custom/speech-indicator", "tray"]
+        "modules": ["tray"]
     },
 
     "custom/arch-menu": {
@@ -163,15 +163,6 @@
         "on-click": "nwg-look",
         "on-click-right": "~/.config/waybar/scripts/wallpaper-picker.sh",
         "tooltip-text": "Left: Themes | Right: Wallpaper"
-    },
-
-    "custom/speech-indicator": {
-        "format": "{}",
-        "exec": "~/.config/waybar/scripts/speech-indicator.sh",
-        "interval": 1,
-        "return-type": "json",
-        "on-click": "~/.config/waybar/scripts/speech-toggle.sh",
-        "tooltip": true
     },
 
     "custom/claude-code": {

@@ -4,7 +4,7 @@ CONF="$HOME/.config/gammastep/location.conf"
 # Creer le fichier config avec valeurs par defaut si absent
 if [ ! -f "$CONF" ]; then
     mkdir -p "$(dirname "$CONF")"
-    printf '# Gammastep location (latitude:longitude)\nLAT=44.8378\nLON=-0.5792\n' > "$CONF"
+    printf '# Gammastep location (latitude:longitude) - set your own coordinates\nLAT=48.8566\nLON=2.3522\n' > "$CONF"
 fi
 
 # Lire les coordonnees

@@ -127,6 +127,9 @@ chromium_cache_paths=(
     "$HOME/.config/discord/Code Cache"
     "$HOME/.config/Slack/Cache"
     "$HOME/.config/Slack/Code Cache"
+    "$HOME/.config/superProductivity/Cache"
+    "$HOME/.config/superProductivity/Code Cache"
+    "$HOME/.config/superProductivity/GPUCache"
 )
 
 for cache_path in "${chromium_cache_paths[@]}"; do

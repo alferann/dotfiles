@@ -1,8 +1,15 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 # ============================================
 # INSTALLATION ARCH + HYPRLAND
 # Script automatique complet
 # ============================================
+
+if [ "$EUID" -eq 0 ]; then
+    echo "[ERR] Ne pas lancer ce script en sudo/root."
+    echo "      Le script gere sudo en interne la ou necessaire."
+    exit 1
+fi
 
 ERRORS=()
 
@@ -41,20 +48,29 @@ run_step "Paquets officiels" sudo pacman -S --needed --noconfirm \
     hyprland hyprpaper hyprlock hypridle hyprpolkitagent hyprland-qt-support \
     xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
     waybar wofi mako \
-    kitty bash starship \
-    pipewire pipewire-alsa pipewire-pulse wireplumber pavucontrol \
-    networkmanager network-manager-applet \
+    kitty bash starship tmux \
+    pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber pavucontrol \
+    gst-plugin-pipewire libpulse \
+    networkmanager network-manager-applet wpa_supplicant \
     bluez bluez-utils blueman openssh \
     nautilus gvfs gvfs-mtp gvfs-smb file-roller \
-    telegram-desktop gimp freecad xournalpp libreoffice-fresh vlc imv \
-    btop fastfetch brightnessctl \
-    git base-devel stow docker cmake cpio \
-    ttf-cascadia-code-nerd ttf-jetbrains-mono-nerd \
-    noto-fonts noto-fonts-emoji ttf-font-awesome \
+    telegram-desktop gimp xournalpp mpv imv \
+    btop htop fastfetch brightnessctl \
+    git base-devel stow docker docker-compose cmake cpio \
+    github-cli typst uv meson ninja \
+    vulkan-radeon xf86-video-amdgpu xorg-server \
+    qt5-wayland qt6-wayland uwsm \
+    smartmontools power-profiles-daemon zram-generator \
+    btrfs-progs pacman-contrib borg syncthing \
+    grim slurp \
+    ttf-cascadia-code-nerd ttf-jetbrains-mono-nerd ttf-inconsolata-nerd \
+    noto-fonts noto-fonts-emoji ttf-font-awesome woff2-font-awesome \
+    inter-font \
     papirus-icon-theme capitaine-cursors \
-    python-pywal imagemagick gammastep \
+    python-pywal python-openpyxl imagemagick gammastep ghostscript \
     keepassxc \
-    unzip p7zip wget curl tree ufw wdisplays playerctl yad zenity micro less
+    unzip 7zip wget curl tree less nano micro ufw \
+    wdisplays wtype playerctl yad zenity
 
 # ============================================
 # [3/9] YAY (AUR helper)
@@ -77,12 +93,13 @@ fi
 echo ""
 echo "[4/9] Paquets AUR..."
 AUR_PACKAGES=(
-    ly brave-bin vesktop visual-studio-code-bin
+    ly sddm brave-bin vesktop visual-studio-code-bin
     github-desktop-bin mullvad-vpn-bin bitwarden-bin
-    monero-gui obsidian-bin
-    nerd-dictation-git hyprpicker hyprshot
-    nwg-look swayosd-git
-    catppuccin-gtk-theme-mocha nordic-theme-git arc-gtk-theme
+    monero-gui obsidian onlyoffice-bin
+    hyprpicker hyprshot
+    nwg-look swayosd-git superproductivity-bin
+    catppuccin-gtk-theme-mocha
+    claude-code-stable ledger-udev wpgtk ttf-segoe-ui-variable
 )
 for pkg in "${AUR_PACKAGES[@]}"; do
     echo "  -> $pkg"
@@ -118,6 +135,7 @@ run_step "Enable bluetooth" sudo systemctl enable --now bluetooth
 run_step "Enable docker" sudo systemctl enable docker
 run_step "Enable mullvad" sudo systemctl enable --now mullvad-daemon
 run_step "Enable ufw" sudo ufw enable
+run_step "Enable syncthing" systemctl --user enable --now syncthing
 run_step "Ajout groupes user" sudo usermod -aG docker,video "$USER"
 
 # ============================================
@@ -142,7 +160,12 @@ ln -sf ~/.cache/wal/colors-waybar.css ~/.config/waybar/colors-waybar.css
 # ============================================
 echo ""
 echo "[9/9] Activation display manager..."
-run_step "Enable ly" sudo systemctl enable ly
+# ly est installe via archinstall, on verifie juste qu'il est active
+if systemctl is-enabled ly &> /dev/null; then
+    echo "  ly deja active"
+else
+    run_step "Enable ly" sudo systemctl enable ly
+fi
 
 # ============================================
 # RAPPORT
