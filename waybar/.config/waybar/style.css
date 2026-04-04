@@ -41,7 +41,7 @@ window#waybar {
 
 #custom-claude-code {
     background-color: alpha(@background, 0.85);
-    background-image: url("/home/alferann/.config/waybar/icons/claude.png");
+    background-image: url("icons/claude.png");
     background-size: 18px 18px;
     background-repeat: no-repeat;
     background-position: center;

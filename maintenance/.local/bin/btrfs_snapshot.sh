@@ -11,7 +11,7 @@ readonly SNAPSHOT_PREFIX="@snapshots_home_"
 readonly TIMESTAMP=$(date '+%Y%m%d_%H%M%S')
 readonly SNAPSHOT_NAME="${SNAPSHOT_PREFIX}${TIMESTAMP}"
 readonly MAX_SNAPSHOTS=4
-readonly TARGET_USER="alferann"
+readonly TARGET_USER="$USER"
 readonly MOUNT_POINT=$(mktemp -d /tmp/btrfs_toplevel.XXXXXX)
 
 # -- Logging --

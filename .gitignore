@@ -16,3 +16,6 @@
 # OS
 .DS_Store
 Thumbs.db
+
+# Personal bookmarks (contains local paths)
+gtk/.config/gtk-3.0/bookmarks

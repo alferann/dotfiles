@@ -6,8 +6,8 @@ if [ -f "$CONF" ]; then
     CUR_LAT=$(grep '^LAT=' "$CONF" | cut -d= -f2)
     CUR_LON=$(grep '^LON=' "$CONF" | cut -d= -f2)
 else
-    CUR_LAT=44.8378
-    CUR_LON=-0.5792
+    CUR_LAT=48.8566
+    CUR_LON=2.3522
 fi
 
 # Dialog zenity
