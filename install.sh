@@ -5,6 +5,12 @@ set -euo pipefail
 # Script automatique complet
 # ============================================
 
+if [ "$EUID" -eq 0 ]; then
+    echo "[ERR] Ne pas lancer ce script en sudo/root."
+    echo "      Le script gere sudo en interne la ou necessaire."
+    exit 1
+fi
+
 ERRORS=()
 
 run_step() {
@@ -154,7 +160,12 @@ ln -sf ~/.cache/wal/colors-waybar.css ~/.config/waybar/colors-waybar.css
 # ============================================
 echo ""
 echo "[9/9] Activation display manager..."
-run_step "Enable ly" sudo systemctl enable ly
+# ly est installe via archinstall, on verifie juste qu'il est active
+if systemctl is-enabled ly &> /dev/null; then
+    echo "  ly deja active"
+else
+    run_step "Enable ly" sudo systemctl enable ly
+fi
 
 # ============================================
 # RAPPORT

@@ -375,9 +375,24 @@ reboot
 # Login
 arch-hyprland login: [votre nom]
 Password: [votre mot de passe]
+```
 
-# Test internet
+### Configuration initiale
+
+```bash
+# Clavier : Hyprland demarre en QWERTY par defaut
+# Correction temporaire (la config permanente viendra avec stow)
+hyprctl keyword input:kb_layout fr
+
+# WiFi : la connexion de l'installation n'est pas conservee
+nmtui
+# -> "Activate a connection" -> choisir le reseau -> mot de passe
+
+# Verifier connexion
 ping -c 3 archlinux.org
+
+# Git : non inclus dans l'installation de base archinstall
+sudo pacman -S --noconfirm git
 ```
 
 ---
@@ -385,12 +400,12 @@ ping -c 3 archlinux.org
 ## Etape 5 : Installation dotfiles
 
 ```bash
-# Cloner ce repo
+# Cloner ce repo (le repo doit etre public, gh n'est pas encore installe)
 cd ~
 git clone https://github.com/[votre-username]/dotfiles.git
 cd dotfiles
 
-# Executer script
+# Executer script (NE PAS lancer en sudo, le script gere sudo en interne)
 chmod +x install.sh
 ./install.sh
 ```
@@ -399,7 +414,6 @@ chmod +x install.sh
 - Tous les paquets (officiels + AUR)
 - Plugins Hyprland (hyprexpo, hyprgrass)
 - Services (NetworkManager, Bluetooth, Mullvad, Docker, Syncthing)
-- Display manager (ly)
 
 Duree : 30-45 minutes
 
