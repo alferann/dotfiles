@@ -62,10 +62,10 @@ run_step "Paquets officiels" sudo pacman -S --needed --noconfirm \
     nautilus gvfs gvfs-mtp gvfs-smb file-roller \
     telegram-desktop gimp xournalpp mpv imv \
     btop htop fastfetch brightnessctl \
-    git base-devel stow docker docker-compose cmake cpio \
-    github-cli typst uv meson ninja \
+    git base-devel stow docker docker-compose cpio \
+    github-cli typst uv \
     vulkan-radeon xf86-video-amdgpu xorg-server \
-    qt5-wayland qt6-wayland uwsm \
+    qt5-wayland qt6-wayland \
     smartmontools power-profiles-daemon zram-generator \
     btrfs-progs pacman-contrib borg syncthing \
     grim slurp \
@@ -102,8 +102,8 @@ fi
 echo ""
 echo "[4/9] Paquets AUR..."
 AUR_PACKAGES=(
-    ly sddm brave-bin vesktop visual-studio-code-bin
-    github-desktop-bin mullvad-vpn-bin bitwarden-bin
+    ly brave-bin vesktop visual-studio-code-bin
+    mullvad-vpn-bin bitwarden-bin
     monero-gui obsidian onlyoffice-bin
     hyprpicker hyprshot
     nwg-look swayosd-git superproductivity-bin

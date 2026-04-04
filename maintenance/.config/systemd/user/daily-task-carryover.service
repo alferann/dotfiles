@@ -1,8 +1,0 @@
-[Unit]
-Description=Daily task carryover
-
-[Service]
-Type=oneshot
-ExecStart=%h/.local/bin/daily_task_carryover.sh
-StandardOutput=journal
-StandardError=journal

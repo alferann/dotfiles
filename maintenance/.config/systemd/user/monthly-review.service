@@ -1,8 +1,0 @@
-[Unit]
-Description=Monthly review
-
-[Service]
-Type=oneshot
-ExecStart=%h/.local/bin/monthly_review.sh
-StandardOutput=journal
-StandardError=journal

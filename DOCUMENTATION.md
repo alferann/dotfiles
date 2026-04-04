@@ -116,7 +116,6 @@ liste complete, organisee par categorie, avec une description de chaque paquet.
 | `base-devel` | Meta-paquet contenant les outils de compilation (gcc, make, etc.). Necessaire pour compiler des paquets depuis l'AUR. |
 | `stow` | Gestionnaire de liens symboliques (symlinks). Utilise pour deployer les dotfiles : chaque dossier du repo correspond a un programme, et `stow` cree les liens au bon endroit dans `~/.config/`. |
 | `docker` | Plateforme de conteneurisation. Permet d'executer des applications dans des environnements isoles (conteneurs). |
-| `cmake` | Systeme de build multiplateforme. Utilise pour compiler de nombreux projets C/C++. Necessaire pour certains paquets AUR. |
 | `cpio` | Outil d'archivage. Utilise par certains processus de build et d'installation. |
 
 ### 1.10 Polices de caracteres
@@ -162,7 +161,6 @@ sont maintenus par la communaute. Ils sont installes via `yay`, un assistant AUR
 | `brave-bin` | Navigateur web base sur Chromium, avec bloqueur de pubs et trackers integre. Navigateur principal dans cette configuration (SUPER+B). |
 | `vesktop` | Client Discord alternatif avec support natif Wayland et partage d'ecran. Mieux integre que le Discord officiel sous Linux. |
 | `visual-studio-code-bin` | Editeur de code Microsoft VS Code. Environnement de developpement complet avec extensions, terminal integre, et debogueur. Lance avec SUPER+C. |
-| `github-desktop-bin` | Client GitHub graphique. Simplifie les operations Git (commit, push, pull, branches) avec une interface visuelle. |
 | `mullvad-vpn-bin` | Client VPN Mullvad. Service VPN axe sur la vie privee, sans compte utilisateur. L'icone dans Waybar indique si le VPN est actif. |
 | `bitwarden-bin` | Gestionnaire de mots de passe. Stocke et genere des mots de passe forts de maniere securisee. |
 | `monero-gui` | Portefeuille Monero avec interface graphique. Monero est une cryptomonnaie axee sur la confidentialite. Lance avec SUPER+M, assigne au workspace 5. |

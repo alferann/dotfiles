@@ -1,8 +1,0 @@
-[Unit]
-Description=Backlog review reminder
-
-[Service]
-Type=oneshot
-ExecStart=%h/.local/bin/backlog_review_reminder.sh
-StandardOutput=journal
-StandardError=journal

@@ -702,7 +702,7 @@ Les erreurs sont collectees dans un tableau sans arreter le script. A la fin, un
 - Audio (pipewire, pipewire-jack, wireplumber, pavucontrol)
 - Reseau et Bluetooth (NetworkManager, wpa_supplicant, bluez, blueman)
 - Applications (brave, gimp, onlyoffice, xournalpp, mpv...)
-- Outils de dev (git, docker, docker-compose, cmake, github-cli, typst, uv)
+- Outils de dev (git, docker, docker-compose, github-cli, typst, uv)
 - Drivers GPU AMD (vulkan-radeon, xf86-video-amdgpu)
 - Outils systeme (smartmontools, power-profiles-daemon, zram-generator, btrfs-progs, borg, syncthing)
 - Polices (CaskaydiaCove, JetBrains Mono, Inconsolata, Inter, Noto, Font Awesome)
