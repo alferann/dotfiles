@@ -7,13 +7,11 @@ Installation complete Arch Linux + Hyprland de A a Z.
 ### Prerequis materiel
 
 - **Cle USB** : 8 GB minimum (sera effacee)
-- **PC cible** :
-  - CPU : AMD Ryzen 5/7 7000 Series
-  - GPU : AMD Radeon integre
-  - RAM : 16 GB DDR5
-  - SSD : ~300 GB NVMe
-  - Trackpad (laptop)
-  - Jusqu'a 3 ecrans (laptop + 2 externes)
+- **Config minimale** :
+  - CPU : x86_64 (Intel ou AMD)
+  - GPU : Intel, AMD ou NVIDIA (AMD recommande pour Wayland)
+  - RAM : 4 GB minimum (8 GB recommande)
+  - SSD : 50 GB minimum
 - **Connexion Internet** : Ethernet recommande (WiFi possible)
 - **Clavier** : AZERTY francais
 
@@ -263,16 +261,16 @@ root@archiso ~ #
 ### Verifications essentielles
 
 ```bash
-# 1. Mode UEFI (doit afficher une liste de fichiers)
+# 1. Clavier FR (IMPORTANT : faire en premier pour que le mot de passe soit defini en AZERTY)
+loadkeys fr
+
+# 2. Mode UEFI (doit afficher une liste de fichiers)
 ls /sys/firmware/efi/efivars
 # Si erreur "No such file" -> retourner au BIOS et activer UEFI
 
-# 2. Internet
+# 3. Internet
 ping -c 3 archlinux.org
 # Si ca ne marche pas -> voir "Connection WiFi" ci-dessous
-
-# 3. Clavier FR
-loadkeys fr
 
 # 4. Synchronisation horloge
 timedatectl set-ntp true
@@ -319,20 +317,19 @@ archinstall
 
    **Packages systeme de base** (installes automatiquement par archinstall) :
    - `base`, `linux`, `linux-firmware` — systeme de base + noyau
-   - `amd-ucode` — microcode AMD (correctifs securite/stabilite CPU)
+   - `amd-ucode` ou `intel-ucode` — microcode CPU (selon processeur)
    - `sof-firmware` — firmware audio SOF
-   - `grub`, `efibootmgr` — bootloader UEFI
+   - `systemd-boot`, `efibootmgr` — bootloader UEFI
    - `sudo` — elevation de privileges
-   - `lvm2` — gestion volumes logiques (si partitionnement LVM)
 
-5. **Bootloader** : Grub
+5. **Bootloader** : systemd-boot
 6. **Swap** : Yes (8GB)
 7. **Hostname** : arch-hyprland
 8. **Root password** : [mot de passe fort, 12+ caracteres]
 9. **User** : [votre nom, minuscules, pas d'espaces] + sudo : **Yes** *(sans sudo, pas d'admin !)*
 10. **Profile** : Desktop -> Hyprland
 11. **Audio** : PipeWire
-12. **Graphics** : AMD / ATI (open-source)
+12. **Graphics** : selon votre GPU (AMD / Intel / NVIDIA)
 13. **Network** : NetworkManager
 14. **Timezone** : Europe/Paris
 15. **NTP** : Yes
@@ -349,11 +346,8 @@ Quand demande "Would you like to chroot into the newly created installation?" :
 # Repondre y (yes)
 
 # Dans le chroot :
-# Editer locales
-nano /etc/locale.gen
-# Decommenter : fr_FR.UTF-8 UTF-8 et en_US.UTF-8 UTF-8
-
-locale-gen
+# fr_FR.UTF-8 est deja decommente par archinstall
+# On s'assure juste que la locale et le keymap sont bien definis
 echo "LANG=fr_FR.UTF-8" > /etc/locale.conf
 echo "KEYMAP=fr" > /etc/vconsole.conf
 
@@ -370,7 +364,7 @@ reboot
 ### Login
 
 ```bash
-# GRUB : selectionner "Arch Linux" et Enter
+# systemd-boot : selectionner "Arch Linux" et Enter
 
 # Login
 arch-hyprland login: [votre nom]

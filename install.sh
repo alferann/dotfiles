@@ -115,11 +115,12 @@ done
 echo ""
 echo "[5/9] Plugins Hyprland..."
 if command -v hyprpm &> /dev/null; then
+    # hyprpm ne doit pas etre lance en root
     run_step "hyprpm update" hyprpm update
     run_step "hyprpm add hyprland-plugins" hyprpm add https://github.com/hyprwm/hyprland-plugins
     run_step "hyprpm enable hyprexpo" hyprpm enable hyprexpo
-    run_step "hyprpm add hyprgrass" hyprpm add https://github.com/horriblename/hyprgrass
-    run_step "hyprpm enable hyprgrass" hyprpm enable hyprgrass
+    # hyprscrolling is built into Hyprland core since v0.54
+    # hyprgrass is incompatible with Hyprland >= 0.45
 else
     echo "  [WARN] hyprpm non disponible, plugins ignores"
     ERRORS+=("hyprpm non disponible")
