@@ -74,6 +74,7 @@
     },
 
     "clock": {
+        "timezone": "Europe/Paris",
         "locale": "fr_FR.UTF-8",
         "format": "{:%H:%M}",
         "format-alt": "{:%A %d %B %Y - %H:%M:%S}",

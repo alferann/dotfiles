@@ -39,4 +39,7 @@ EOF
         gammastep -l "${NEW_LAT}:${NEW_LON}" &
     fi
     notify-send "Gammastep" "Location: ${NEW_LAT}, ${NEW_LON}"
+
+    # Sync waybar clock timezone to the new location
+    "$HOME/.config/waybar/scripts/sync_timezone.sh" || true
 fi
