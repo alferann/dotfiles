@@ -3,8 +3,8 @@ set -euo pipefail
 
 # Sync waybar clock timezone with gammastep location.
 # Reads ~/.config/gammastep/location.conf (LAT/LON), resolves the IANA
-# timezone via python-timezonefinder, patches the "timezone" field of
-# waybar's clock module, then reloads waybar (SIGUSR2).
+# timezone via timeapi.io (offline fallback: previous cache), patches
+# the "timezone" field of waybar's clock module, then reloads waybar.
 
 CONF="$HOME/.config/gammastep/location.conf"
 WAYBAR_CFG="$HOME/.config/waybar/config"
@@ -19,14 +19,26 @@ fi
 LAT=$(grep '^LAT=' "$CONF" | cut -d= -f2)
 LON=$(grep '^LON=' "$CONF" | cut -d= -f2)
 
-TZ_NAME=$(python3 - "$LAT" "$LON" <<'PY'
-import sys
-from timezonefinder import TimezoneFinder
-tf = TimezoneFinder()
-tz = tf.timezone_at(lat=float(sys.argv[1]), lng=float(sys.argv[2]))
-print(tz or "UTC")
-PY
-)
+# Resolve IANA timezone from lat/lon via free HTTP API (no key required).
+URL="https://timeapi.io/api/timezone/coordinate?latitude=${LAT}&longitude=${LON}"
+RESP=$(curl -fsS --max-time 10 "$URL" 2>/dev/null || true)
+TZ_NAME=$(printf '%s' "$RESP" | sed -n 's/.*"timeZone"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')
+
+# Fallback: keep previous cached value, else UTC.
+if [ -z "$TZ_NAME" ]; then
+    if [ -s "$CACHE" ]; then
+        TZ_NAME=$(cat "$CACHE")
+        notify-send "Fuseau horaire" "API injoignable, conserve $TZ_NAME" 2>/dev/null || true
+    else
+        TZ_NAME="UTC"
+    fi
+fi
+
+# Sanity check: IANA names contain "/" (except UTC).
+if [ "$TZ_NAME" != "UTC" ] && [ -n "${TZ_NAME##*/*}" ]; then
+    echo "Invalid tz returned: $TZ_NAME" >&2
+    exit 1
+fi
 
 echo "$TZ_NAME" > "$CACHE"
 
