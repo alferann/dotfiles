@@ -11,7 +11,7 @@
     "modules-left": [
         "custom/arch-menu",
         "custom/claude-code",
-        "mpris"
+        "custom/mpris"
     ],
 
     "modules-center": [
@@ -57,24 +57,20 @@
         "tooltip": false
     },
 
-    "mpris": {
-        "format": "{player_icon} {artist} - {title}",
-        "format-paused": "{status_icon} {artist} - {title}",
-        "player-icons": {
-            "default": "󰎆"
-        },
-        "status-icons": {
-            "paused": "󰏤"
-        },
-        "max-length": 40,
+    "custom/mpris": {
+        "format": "{}",
+        "exec": "~/.config/waybar/scripts/mpris-status.sh",
+        "interval": 2,
+        "return-type": "json",
         "on-click": "playerctl play-pause",
         "on-click-right": "playerctl next",
         "on-scroll-up": "playerctl volume 0.05+",
-        "on-scroll-down": "playerctl volume 0.05-"
+        "on-scroll-down": "playerctl volume 0.05-",
+        "tooltip": true
     },
 
     "clock": {
-        "timezone": "America/Costa_Rica",
+        "timezone": "Asia/Bangkok",
         "locale": "fr_FR.UTF-8",
         "format": "{:%H:%M}",
         "format-alt": "{:%A %d %B %Y - %H:%M:%S}",
@@ -85,7 +81,7 @@
     "hyprland/workspaces": {
         "format": "●",
         "persistent-workspaces": {
-            "*": [1, 2, 3, 4, 5, 6]
+            "*": [1, 2, 3, 4, 5, 6, 7]
         },
         "on-click": "activate",
         "on-scroll-up": "hyprctl dispatch workspace e+1",

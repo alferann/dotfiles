@@ -7,40 +7,25 @@ set -euo pipefail
 # Note: Ce systeme est concu comme solution temporaire,
 # potentiellement remplacable par hyprscrolling.
 
-STATE_FILE="/tmp/hypr-strip-state"
-
 # Detect connected monitors sorted left to right by X position
 mapfile -t MONITORS < <(hyprctl monitors -j | jq -r 'sort_by(.x) | .[].name')
 MON_COUNT=${#MONITORS[@]}
 
 # Workspaces in circular order
-WORKSPACES=(1 2 3 4 5 6)
+WORKSPACES=(1 2 3 4 5 6 7)
 WS_COUNT=${#WORKSPACES[@]}
 
-# Initialize strip with one workspace per monitor
-init_strip() {
+# Read the strip from reality: STRIP[i] = workspace currently shown on
+# MONITORS[i]. Stateless by design — no /tmp file that drifts out of sync when
+# workspaces are changed by other means (SUPER+N, scroll, waybar click).
+read_live_strip() {
     STRIP=()
+    local mons_json
+    mons_json=$(hyprctl monitors -j)
     for ((i = 0; i < MON_COUNT; i++)); do
-        STRIP+=("${WORKSPACES[$i]}")
+        STRIP+=("$(jq -r --arg m "${MONITORS[$i]}" \
+            '.[] | select(.name==$m) | .activeWorkspace.id' <<<"$mons_json")")
     done
-    save_state
-}
-
-# Read current state or initialize
-read_state() {
-    if [[ -f "$STATE_FILE" ]]; then
-        mapfile -t STRIP < "$STATE_FILE"
-        # Reinitialize if monitor count changed
-        if [[ ${#STRIP[@]} -ne $MON_COUNT ]]; then
-            init_strip
-        fi
-    else
-        init_strip
-    fi
-}
-
-save_state() {
-    printf '%s\n' "${STRIP[@]}" > "$STATE_FILE"
 }
 
 # Find workspace index in circular array
@@ -103,15 +88,30 @@ find_next_available() {
     echo "$current_ws"
 }
 
-# Apply strip layout: move each workspace to its monitor
+# Apply strip layout: move each workspace to its monitor, then focus the
+# monitor that ends up displaying $focus_ws. Following the workspace (not a
+# fixed physical monitor) keeps the active window focused even when a slide
+# shifts workspaces across monitors.
 # Uses --batch to execute all commands atomically in a single frame,
 # preventing overlapping animations between workspaces during transition.
 apply_strip() {
+    local focus_ws=$1
+
     if [[ $MON_COUNT -eq 1 ]]; then
         # Single monitor: just switch workspace directly
         hyprctl dispatch workspace "${STRIP[0]}" > /dev/null 2>&1
         return
     fi
+
+    # Monitor index that will show the workspace we want focused.
+    # Falls back to the leftmost monitor if $focus_ws slid off the strip.
+    local focus_idx=0
+    for i in "${!STRIP[@]}"; do
+        if [[ "${STRIP[$i]}" == "$focus_ws" ]]; then
+            focus_idx=$i
+            break
+        fi
+    done
 
     local batch_cmd=""
     for ((i = 0; i < MON_COUNT; i++)); do
@@ -121,7 +121,7 @@ apply_strip() {
         batch_cmd+="dispatch focusmonitor ${MONITORS[$i]} ; "
         batch_cmd+="dispatch workspace ${STRIP[$i]} ; "
     done
-    batch_cmd+="dispatch focusmonitor ${MONITORS[$ACTIVE_MON_IDX]}"
+    batch_cmd+="dispatch focusmonitor ${MONITORS[$focus_idx]}"
     hyprctl --batch "$batch_cmd" > /dev/null 2>&1
 }
 
@@ -140,44 +140,37 @@ get_active_monitor_idx() {
 
 # --- Commands ---
 
+# Horizontal slide = shift the viewport over the workspace ring while keeping
+# the strip's order intact (e.g. [2 4 6] -> right -> [4 6 7]): drop the far
+# element, append the next/prev of the opposite end. Focus stays on the middle
+# monitor so the cursor is fixed and the content scrolls underneath it.
 slide_right() {
-    read_state
-    ACTIVE_MON_IDX=$(get_active_monitor_idx)
-    local new_strip=()
-    for ((i = 0; i < MON_COUNT; i++)); do
-        new_strip+=("$(ws_next "${STRIP[$i]}")")
-    done
-    STRIP=("${new_strip[@]}")
-    save_state
-    apply_strip
+    read_live_strip
+    local last_ws="${STRIP[$((MON_COUNT - 1))]}"
+    STRIP=("${STRIP[@]:1}" "$(ws_next "$last_ws")")
+    apply_strip "${STRIP[$((MON_COUNT / 2))]}"
 }
 
 slide_left() {
-    read_state
-    ACTIVE_MON_IDX=$(get_active_monitor_idx)
-    local new_strip=()
-    for ((i = 0; i < MON_COUNT; i++)); do
-        new_strip+=("$(ws_prev "${STRIP[$i]}")")
-    done
-    STRIP=("${new_strip[@]}")
-    save_state
-    apply_strip
+    read_live_strip
+    local first_ws="${STRIP[0]}"
+    STRIP=("$(ws_prev "$first_ws")" "${STRIP[@]:0:$((MON_COUNT - 1))}")
+    apply_strip "${STRIP[$((MON_COUNT / 2))]}"
 }
 
+# Vertical = change only the active monitor's workspace; keep focus there.
 monitor_prev() {
-    read_state
+    read_live_strip
     ACTIVE_MON_IDX=$(get_active_monitor_idx)
     STRIP[$ACTIVE_MON_IDX]=$(find_next_available "${STRIP[$ACTIVE_MON_IDX]}" "prev")
-    save_state
-    apply_strip
+    apply_strip "${STRIP[$ACTIVE_MON_IDX]}"
 }
 
 monitor_next() {
-    read_state
+    read_live_strip
     ACTIVE_MON_IDX=$(get_active_monitor_idx)
     STRIP[$ACTIVE_MON_IDX]=$(find_next_available "${STRIP[$ACTIVE_MON_IDX]}" "next")
-    save_state
-    apply_strip
+    apply_strip "${STRIP[$ACTIVE_MON_IDX]}"
 }
 
 # --- Main ---
