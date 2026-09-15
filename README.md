@@ -2,6 +2,11 @@
 
 Configuration personnalisée complète pour Arch Linux avec Hyprland.
 
+Configuration active depuis septembre 2026 : `hyprland.lua` et `conf/*.lua`.
+Voir la [configuration Hyprland](hypr/.config/hypr/README.md) et le
+[correctif Waybar pour Lua](waybar/.config/waybar/README.md) pour les fichiers
+actifs, les vérifications et la compilation locale de Waybar.
+
 ![Arch](https://img.shields.io/badge/Arch-Linux-1793D1?logo=arch-linux&logoColor=white)
 ![Hyprland](https://img.shields.io/badge/Hyprland-Wayland-58E1FF)
 ![Status](https://img.shields.io/badge/Status-Production-success)
@@ -19,8 +24,7 @@ Configuration personnalisée complète pour Arch Linux avec Hyprland.
 ## ✨ Features
 
 - 🖥️ **Multi-écrans** : Support 3 écrans (laptop + 2 externes) avec bande glissante circulaire
-- 🖱️ **Gestes trackpad** : 3/4 doigts (hyprgrass)
-- 🔍 **Overview** : Vue d'ensemble workspaces (hyprexpo)
+- **Gestes trackpad** : navigation native à trois doigts entre les bureaux
 - 🎨 **Blur & transparence** : Optimisé AMD
 - 🌈 **Thème dynamique** : Pywal s'adapte au wallpaper
 - 🏝️ **Waybar en îlots** : Modules groupés avec séparateurs, design flottant
@@ -28,7 +32,7 @@ Configuration personnalisée complète pour Arch Linux avec Hyprland.
 - 🤖 **Claude Code** : Cheat sheet intégrée (SUPER+ALT+C), logo dans Waybar
 - 💰 **Monero** : Wallet GUI intégré
 - 🔐 **VPN** : Mullvad
-- 📐 **Config modulaire** : Hyprland découpé en 7 sous-fichiers (conf.d/)
+- **Config modulaire** : Hyprland en Lua (`hyprland.lua` et `conf/*.lua`)
 - 💾 **Backup borg** : Backup chiffré avec déduplication vers disque externe
 - 🔧 **Maintenance auto** : Nettoyage cache, orphelins, snapshots Btrfs via systemd timers
 - 📝 **Obsidian auto** : Daily notes, report de tâches, review mensuelle automatisés

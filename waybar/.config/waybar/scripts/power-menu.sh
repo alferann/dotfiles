@@ -5,5 +5,5 @@ case "$choice" in
     "⏾ Sleep") systemctl suspend ;;
     "⏻ Shutdown") systemctl poweroff ;;
     " Reboot") systemctl reboot ;;
-    "󰍃 Logout") hyprctl dispatch exit ;;
+    "󰍃 Logout") hyprctl dispatch 'hl.dsp.exit()' ;;
 esac

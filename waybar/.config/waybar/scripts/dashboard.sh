@@ -6,14 +6,14 @@ case "$choice" in
     "🔊 Audio") pavucontrol ;;
     "📶 Network") nm-connection-editor ;;
     "🔵 Bluetooth") blueman-manager ;;
-    "⚙️ Config principale") kitty -e micro ~/.config/hypr/hyprland.conf ;;
-    "📺 Moniteurs") kitty -e micro ~/.config/hypr/conf.d/monitors.conf ;;
-    "🚀 Autostart") kitty -e micro ~/.config/hypr/conf.d/autostart.conf ;;
-    "⌨️ Input / Trackpad") kitty -e micro ~/.config/hypr/conf.d/input.conf ;;
-    "🎨 Apparence") kitty -e micro ~/.config/hypr/conf.d/appearance.conf ;;
-    "📐 Layout / Plugins") kitty -e micro ~/.config/hypr/conf.d/layout.conf ;;
-    "🎹 Raccourcis") kitty -e micro ~/.config/hypr/conf.d/keybinds.conf ;;
-    "🪟 Window Rules") kitty -e micro ~/.config/hypr/conf.d/windowrules.conf ;;
+    "⚙️ Config principale") kitty -e micro ~/.config/hypr/hyprland.lua ;;
+    "📺 Moniteurs") kitty -e micro ~/.config/hypr/conf/monitors.lua ;;
+    "🚀 Autostart") kitty -e micro ~/.config/hypr/conf/autostart.lua ;;
+    "⌨️ Input / Trackpad") kitty -e micro ~/.config/hypr/conf/input.lua ;;
+    "🎨 Apparence") kitty -e micro ~/.config/hypr/conf/appearance.lua ;;
+    "📐 Layout / Plugins") kitty -e micro ~/.config/hypr/conf/layout.lua ;;
+    "🎹 Raccourcis") kitty -e micro ~/.config/hypr/conf/keybinds.lua ;;
+    "🪟 Window Rules") kitty -e micro ~/.config/hypr/conf/windowrules.lua ;;
     "📊 System Monitor") kitty -e btop ;;
     "ℹ️ System Info") kitty -e sh -c "fastfetch && read" ;;
 esac

@@ -58,7 +58,7 @@ window#waybar {
 
 /* --- Media --- */
 
-#mpris {
+#custom-mpris {
     background-color: alpha(@background, 0.85);
     color: @foreground;
     padding: 0 15px;
@@ -68,8 +68,8 @@ window#waybar {
     transition: all 0.3s ease;
 }
 
-#mpris.playing { color: @color2; }
-#mpris.paused { color: @color3; opacity: 0.7; }
+#custom-mpris.playing { color: @color2; }
+#custom-mpris.paused { color: @color3; opacity: 0.7; }
 
 /* --- Memory (ilot seul) --- */
 

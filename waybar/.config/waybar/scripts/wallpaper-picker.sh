@@ -12,7 +12,7 @@ if [ -n "$wallpaper" ]; then
     # Nouvelle syntaxe hyprpaper (v0.8+): wallpaper '[monitor], [path], [fit_mode]'
     hyprctl hyprpaper wallpaper ", $WALLPAPER, cover"
     # Recharger waybar et mako avec les nouvelles couleurs
-    sleep 1 && pkill waybar && waybar &
+    sleep 1 && pkill waybar && /home/alferann/.config/waybar/scripts/start_waybar.sh &
     pkill mako; sleep 0.3; mako &
     # Appliquer les couleurs pywal a ly (en arriere-plan pour ne pas bloquer)
     "$SCRIPT_DIR/ly-pywal.sh" &
