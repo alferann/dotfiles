@@ -17,7 +17,7 @@ fournisseur Lua et les commandes corrigées. Le paquet système reste installé.
 (`conf/autostart.lua`) et le changement de fond d'écran utilisent ce lanceur.
 Les rechargements par `SIGUSR2` conservent le même exécutable.
 
-Les sept points et leur style restent gérés par `hyprland/workspaces`.
+Les neuf points et leur style restent gérés par `hyprland/workspaces`.
 Le clic ouvre le bureau sur l'écran auquel il est affecté, comme auparavant.
 
 ## Validation et entretien

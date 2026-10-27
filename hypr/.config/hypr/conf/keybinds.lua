@@ -46,14 +46,15 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"))
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"))
 
 
-hl.bind("SUPER + code:10", hl.dsp.focus({ workspace = "1", on_current_monitor = true })) -- @help:WORKSPACES:Aller au workspace (sur le moniteur focus):SUPER + 1-7
+hl.bind("SUPER + code:10", hl.dsp.focus({ workspace = "1", on_current_monitor = true })) -- @help:WORKSPACES:Aller au workspace (sur le moniteur focus):SUPER + 1-9
 hl.bind("SUPER + code:11", hl.dsp.focus({ workspace = "2", on_current_monitor = true }))
 hl.bind("SUPER + code:12", hl.dsp.focus({ workspace = "3", on_current_monitor = true }))
 hl.bind("SUPER + code:13", hl.dsp.focus({ workspace = "4", on_current_monitor = true }))
 hl.bind("SUPER + code:14", hl.dsp.focus({ workspace = "5", on_current_monitor = true }))
 hl.bind("SUPER + code:15", hl.dsp.focus({ workspace = "6", on_current_monitor = true }))
 hl.bind("SUPER + code:16", hl.dsp.focus({ workspace = "7", on_current_monitor = true }))
-hl.bind("SUPER + code:18", hl.dsp.window.move({ workspace = "9", follow = true }))
+hl.bind("SUPER + code:17", hl.dsp.focus({ workspace = "8", on_current_monitor = true }))
+hl.bind("SUPER + code:18", hl.dsp.focus({ workspace = "9", on_current_monitor = true }))
 
 hl.bind("SUPER + SHIFT + code:10", hl.dsp.window.move({ workspace = "1", follow = true })) -- @help:WORKSPACES:Deplacer fenetre:SUPER + Shift + #
 hl.bind("SUPER + SHIFT + code:11", hl.dsp.window.move({ workspace = "2", follow = true }))
@@ -62,6 +63,7 @@ hl.bind("SUPER + SHIFT + code:13", hl.dsp.window.move({ workspace = "4", follow 
 hl.bind("SUPER + SHIFT + code:14", hl.dsp.window.move({ workspace = "5", follow = true }))
 hl.bind("SUPER + SHIFT + code:15", hl.dsp.window.move({ workspace = "6", follow = true }))
 hl.bind("SUPER + SHIFT + code:16", hl.dsp.window.move({ workspace = "7", follow = true }))
+hl.bind("SUPER + SHIFT + code:17", hl.dsp.window.move({ workspace = "8", follow = true }))
 hl.bind("SUPER + SHIFT + code:18", hl.dsp.window.move({ workspace = "9", follow = true }))
 
 hl.bind("SUPER + mouse_down", hl.dsp.focus({ workspace = "e+1" }))

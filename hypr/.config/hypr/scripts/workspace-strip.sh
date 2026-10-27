@@ -12,7 +12,7 @@ mapfile -t MONITORS < <(hyprctl monitors -j | jq -r 'sort_by(.x) | .[].name')
 MON_COUNT=${#MONITORS[@]}
 
 # Workspaces in circular order
-WORKSPACES=(1 2 3 4 5 6 7)
+WORKSPACES=(1 2 3 4 5 6 7 8 9)
 WS_COUNT=${#WORKSPACES[@]}
 
 # Read the strip from reality: STRIP[i] = workspace currently shown on
