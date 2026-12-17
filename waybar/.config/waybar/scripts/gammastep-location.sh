@@ -12,9 +12,11 @@ fi
 
 # Dialog zenity
 RESULT=$(zenity --forms --title="Gammastep - Location" \
-    --text="Coordonnees pour Gammastep :" \
-    --add-entry="Latitude (actuel: $CUR_LAT)" \
-    --add-entry="Longitude (actuel: $CUR_LON)" 2>/dev/null)
+    --width=520 \
+    --text="Coordonnees actuelles : $CUR_LAT, $CUR_LON
+(laisser vide pour conserver)" \
+    --add-entry="Latitude" \
+    --add-entry="Longitude" 2>/dev/null)
 
 if [ $? -eq 0 ] && [ -n "$RESULT" ]; then
     NEW_LAT=$(echo "$RESULT" | cut -d'|' -f1)

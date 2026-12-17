@@ -42,6 +42,15 @@ fi
 
 echo "$TZ_NAME" > "$CACHE"
 
+# Sync system timezone (affects hyprlock, terminals, date(1), everything reading
+# /etc/localtime). Requires NOPASSWD sudoers rule on `timedatectl set-timezone`.
+CURRENT_SYS_TZ=$(timedatectl show -p Timezone --value 2>/dev/null || echo "")
+if [ "$CURRENT_SYS_TZ" != "$TZ_NAME" ]; then
+    if ! sudo -n timedatectl set-timezone "$TZ_NAME" 2>/dev/null; then
+        notify-send "Fuseau horaire" "TZ systeme inchange ($CURRENT_SYS_TZ) — sudo requis" 2>/dev/null || true
+    fi
+fi
+
 # Patch waybar config (live + dotfiles) — add or replace "timezone" line
 # inside the "clock" block.
 patch_cfg() {
