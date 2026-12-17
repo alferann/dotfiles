@@ -15,7 +15,7 @@ apply_effects() {
             dim_inactive = false,
             rounding = 0,
         },
-    }); hl.monitor({ output = "eDP-1", mode = "2560x1600@60", position = "0x0", scale = 1.25 })'
+    }); hl.monitor({ output = "desc:BOE NE160QDM-NZ6", mode = "2560x1600@60", position = "0x0", scale = 1.25 })'
 }
 
 activate() {
@@ -36,10 +36,10 @@ deactivate() {
     # Reload config from disk — restores all original values
     hyprctl reload
 
-    # Restore balanced power profile
-    powerprofilesctl set balanced
+    # Restore performance power profile
+    powerprofilesctl set performance
 
-    notify-send -u low -i battery-full "Voyage Mode" "Deactivated — effects restored, 120Hz, balanced"
+    notify-send -u low -i battery-full "Voyage Mode" "Deactivated — effects and display settings restored, performance"
 }
 
 reapply() {
