@@ -13,6 +13,8 @@ Migration vers Lua effectuée le 15 septembre 2026 et validée avec Hyprland
 - `conf/colors.lua` : palette Pywal avec une palette de secours si le cache
   n'existe pas.
 - `scripts/voyage_mode.sh` : mode économie d'énergie adapté à `hyprctl eval`.
+- `scripts/record_toggle.sh` : enregistrement vidéo d'un ou plusieurs écrans avec
+  wf-recorder (`SUPER + SHIFT + F11` ou `+ Print`, clic sur chaque écran puis Échap).
 
 Les anciens fichiers `hyprland.conf` et `conf.d/*.conf` sont conservés comme
 référence ; ils ne sont plus chargés. Les configurations de Hypridle, Hyprlock

@@ -1,7 +1,7 @@
 hl.bind("SUPER + Return", hl.dsp.exec_cmd("kitty")) -- @help:APPLICATIONS:Terminal
 hl.bind("SUPER + D", hl.dsp.exec_cmd("wofi --show drun --allow-images")) -- @help:APPLICATIONS:Lanceur
 hl.bind("SUPER + B", hl.dsp.exec_cmd("brave --password-store=basic")) -- @help:APPLICATIONS:Brave
-hl.bind("SUPER + E", hl.dsp.exec_cmd("nautilus")) -- @help:APPLICATIONS:Nautilus
+hl.bind("SUPER + E", hl.dsp.exec_cmd("nautilus --new-window")) -- @help:APPLICATIONS:Nautilus
 hl.bind("SUPER + N", hl.dsp.exec_cmd("obsidian")) -- @help:APPLICATIONS:Obsidian
 hl.bind("SUPER + O", hl.dsp.exec_cmd("superproductivity")) -- @help:APPLICATIONS:SuperProductivity
 hl.bind("SUPER + C", hl.dsp.exec_cmd("code")) -- @help:APPLICATIONS:VS Code
@@ -26,6 +26,8 @@ hl.bind("SUPER + ALT + C", hl.dsp.exec_cmd("~/.config/waybar/scripts/claude-chea
 hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m region")) -- @help:MEDIA:Capture region
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m window")) -- @help:MEDIA:Capture fenetre
 hl.bind("SUPER + Print", hl.dsp.exec_cmd("hyprshot -m output")) -- @help:MEDIA:Capture ecran
+hl.bind("SUPER + SHIFT + Print", hl.dsp.exec_cmd("~/.config/hypr/scripts/record_toggle.sh")) -- @help:MEDIA:Enregistrer ecran (toggle)
+hl.bind("SUPER + SHIFT + F11", hl.dsp.exec_cmd("~/.config/hypr/scripts/record_toggle.sh")) -- @help:MEDIA:Enregistrer ecran (toggle, sans Fn)
 
 
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("swayosd-client --output-volume raise"), { repeating = true })
