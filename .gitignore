@@ -30,3 +30,6 @@ maintenance/.local/bin/higgs
 maintenance/.local/bin/higgsfield
 maintenance/.local/bin/python3.*
 maintenance/.local/bin/slopcheck
+
+# Local Turning Trade wrappers, kept out of this public repository
+maintenance/.local/bin/turningtrade_*.sh
