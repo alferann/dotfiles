@@ -1,7 +1,7 @@
 hl.on("hyprland.start", function() hl.exec_cmd("hyprpaper") end)
 hl.on("hyprland.start", function() hl.exec_cmd("sleep 1 && wal -R") end)
 
-hl.on("hyprland.start", function() hl.exec_cmd("sleep 2 && /home/alferann/.config/waybar/scripts/start_waybar.sh") end)
+hl.on("hyprland.start", function() hl.exec_cmd("sleep 2 && waybar") end)
 hl.on("hyprland.start", function() hl.exec_cmd("mako") end)
 hl.on("hyprland.start", function() hl.exec_cmd("sleep 2 && nm-applet") end)
 hl.on("hyprland.start", function() hl.exec_cmd("sleep 2 && blueman-applet") end)
