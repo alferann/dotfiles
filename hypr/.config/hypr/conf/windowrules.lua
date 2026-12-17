@@ -182,3 +182,16 @@ hl.window_rule({
     match = { class = "^(Bitwarden)$" },
     opacity = "0.92 0.85",
 })
+
+-- MotiveWave tool palettes are untitled floating X11 windows. Their requested
+-- position can land on another monitor; anchor them next to the invoking cursor.
+hl.window_rule({
+    name = "motivewave_palette_position",
+    match = {
+        class = "^MotiveWave$",
+        title = "^$",
+        float = true,
+        xwayland = true,
+    },
+    move = { "cursor_x+20", "cursor_y+10" },
+})

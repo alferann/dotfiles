@@ -46,3 +46,8 @@ hl.animation({ leaf = "windows", enabled = true, speed = 7, bezier = "myBezier" 
 hl.animation({ leaf = "windowsOut", enabled = true, speed = 7, bezier = "default", style = "popin 80%" })
 hl.animation({ leaf = "fade", enabled = true, speed = 7, bezier = "default" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 4, bezier = "almostLinear", style = "slide" })
+
+-- Hyprland 0.57 offers an HDR image description to any fullscreen surface and, with
+-- cm_auto_hdr = 1, switches the output to HDR mode when the client takes it (Brave does):
+-- modeset blackout then washed-out SDR colours on the HDR-capable externals (DP-3/DP-4).
+hl.config({ ["render.cm_auto_hdr"] = 0 })
