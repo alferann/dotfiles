@@ -1,6 +1,6 @@
 [Default Applications]
 text/x-devicetree-source=code.desktop
-text/plain=code.desktop
+text/plain=com.microsoft.VSCode.desktop
 text/css=code.desktop
 x-scheme-handler/discord=vesktop.desktop
 image/jpeg=imv.desktop
@@ -25,7 +25,7 @@ text/markdown=code.desktop
 
 [Added Associations]
 text/x-devicetree-source=vim.desktop;code.desktop;
-text/plain=vim.desktop;code.desktop;
+text/plain=vim.desktop;code.desktop;com.microsoft.VSCode.desktop;
 text/css=code.desktop;
 image/jpeg=imv.desktop;
 application/vnd.ms-publisher=micro.desktop;code.desktop;
