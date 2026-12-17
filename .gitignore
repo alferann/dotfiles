@@ -19,3 +19,14 @@ Thumbs.db
 
 # Personal bookmarks (contains local paths)
 gtk/.config/gtk-3.0/bookmarks
+
+# Super Productivity runtime data (cookies, task backups)
+superproductivity/.config/superProductivity/superProductivity/
+
+# Machine-specific symlinks created by installers in the stowed ~/.local/bin
+maintenance/.local/bin/claude
+maintenance/.local/bin/codex
+maintenance/.local/bin/higgs
+maintenance/.local/bin/higgsfield
+maintenance/.local/bin/python3.*
+maintenance/.local/bin/slopcheck
