@@ -23,3 +23,11 @@ eval "$(starship init bash)"
 
 [[ -f ~/.cache/wal/sequences ]] && (cat ~/.cache/wal/sequences &)
 [[ -f ~/.cache/wal/colors-tty.sh ]] && source ~/.cache/wal/colors-tty.sh
+
+# pnpm
+export PNPM_HOME="/home/alferann/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end

@@ -1,0 +1,15 @@
+hl.on("hyprland.start", function() hl.exec_cmd("hyprpaper") end)
+hl.on("hyprland.start", function() hl.exec_cmd("sleep 1 && wal -R") end)
+
+hl.on("hyprland.start", function() hl.exec_cmd("sleep 2 && waybar") end)
+hl.on("hyprland.start", function() hl.exec_cmd("mako") end)
+hl.on("hyprland.start", function() hl.exec_cmd("sleep 2 && nm-applet") end)
+hl.on("hyprland.start", function() hl.exec_cmd("sleep 2 && blueman-applet") end)
+hl.on("hyprland.start", function() hl.exec_cmd("hypridle") end)
+hl.on("hyprland.start", function() hl.exec_cmd("~/.config/waybar/scripts/gammastep-toggle.sh") end)
+hl.on("hyprland.start", function() hl.exec_cmd("nm-online -q -t 60 && ~/.config/waybar/scripts/sync_timezone.sh") end)
+hl.on("hyprland.start", function() hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent") end)
+hl.on("hyprland.start", function() hl.exec_cmd("swayosd-server") end)
+
+hl.on("config.reloaded", function() hl.exec_cmd("~/.config/hypr/scripts/voyage_mode.sh reapply") end)
+hl.on("hyprland.start", function() hl.exec_cmd("~/.config/hypr/scripts/voyage_mode.sh reapply") end)

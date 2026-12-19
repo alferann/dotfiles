@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=MotiveWave
+Comment=Advanced trading and charting application
+Exec=/home/alferann/.local/bin/motivewave
+Icon=motivewave
+Terminal=false
+Categories=Office;Finance;
+StartupNotify=true

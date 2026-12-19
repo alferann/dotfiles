@@ -6,19 +6,22 @@ set -euo pipefail
 
 STATE_FILE="/tmp/hypr_voyage_mode"
 
+apply_effects() {
+    hyprctl eval 'hl.config({
+        animations = { enabled = false },
+        decoration = {
+            blur = { enabled = false },
+            shadow = { enabled = false },
+            dim_inactive = false,
+            rounding = 0,
+        },
+    }); hl.monitor({ output = "desc:BOE NE160QDM-NZ6", mode = "2560x1600@60", position = "0x0", scale = 1.25 })'
+}
+
 activate() {
     touch "$STATE_FILE"
 
-    # Disable visual effects in a single batch for speed
-    hyprctl --batch "\
-        keyword animations:enabled false; \
-        keyword decoration:blur:enabled false; \
-        keyword decoration:shadow:enabled false; \
-        keyword decoration:dim_inactive false; \
-        keyword general:rounding 0"
-
-    # Drop eDP-1 to 60Hz
-    hyprctl keyword monitor "eDP-1,2560x1600@60,0x0,1.25"
+    apply_effects
 
     # Switch to power-saver profile
     powerprofilesctl set power-saver
@@ -31,25 +34,18 @@ deactivate() {
     rm -f "$STATE_FILE"
 
     # Reload config from disk — restores all original values
-    hyprctl reload config-only
+    hyprctl reload
 
-    # Restore balanced power profile
-    powerprofilesctl set balanced
+    # Restore performance power profile
+    powerprofilesctl set performance
 
-    notify-send -u low -i battery-full "Voyage Mode" "Deactivated — effects restored, 120Hz, balanced"
+    notify-send -u low -i battery-full "Voyage Mode" "Deactivated — effects and display settings restored, performance"
 }
 
 reapply() {
     # Called on hyprctl reload — silently re-apply if state file exists
     if [[ -f "$STATE_FILE" ]]; then
-        hyprctl --batch "\
-            keyword animations:enabled false; \
-            keyword decoration:blur:enabled false; \
-            keyword decoration:shadow:enabled false; \
-            keyword decoration:dim_inactive false; \
-            keyword general:rounding 0"
-
-        hyprctl keyword monitor "eDP-1,2560x1600@60,0x0,1.25"
+        apply_effects
         powerprofilesctl set power-saver
     fi
 }

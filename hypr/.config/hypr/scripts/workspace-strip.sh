@@ -12,7 +12,7 @@ mapfile -t MONITORS < <(hyprctl monitors -j | jq -r 'sort_by(.x) | .[].name')
 MON_COUNT=${#MONITORS[@]}
 
 # Workspaces in circular order
-WORKSPACES=(1 2 3 4 5 6 7)
+WORKSPACES=(1 2 3 4 5 6 7 8 9)
 WS_COUNT=${#WORKSPACES[@]}
 
 # Read the strip from reality: STRIP[i] = workspace currently shown on
@@ -92,14 +92,13 @@ find_next_available() {
 # monitor that ends up displaying $focus_ws. Following the workspace (not a
 # fixed physical monitor) keeps the active window focused even when a slide
 # shifts workspaces across monitors.
-# Uses --batch to execute all commands atomically in a single frame,
-# preventing overlapping animations between workspaces during transition.
+# Uses one Lua evaluation to apply the layout without intermediate IPC calls.
 apply_strip() {
     local focus_ws=$1
 
     if [[ $MON_COUNT -eq 1 ]]; then
         # Single monitor: just switch workspace directly
-        hyprctl dispatch workspace "${STRIP[0]}" > /dev/null 2>&1
+        hyprctl dispatch "hl.dsp.focus({ workspace = \"${STRIP[0]}\" })"
         return
     fi
 
@@ -114,15 +113,19 @@ apply_strip() {
     done
 
     local batch_cmd=""
+    local monitor_lua
     for ((i = 0; i < MON_COUNT; i++)); do
-        batch_cmd+="dispatch moveworkspacetomonitor ${STRIP[$i]} ${MONITORS[$i]} ; "
+        monitor_lua=$(jq -Rn --arg name "${MONITORS[$i]}" '$name')
+        batch_cmd+="hl.dispatch(hl.dsp.workspace.move({ workspace = \"${STRIP[$i]}\", monitor = $monitor_lua })); "
     done
     for ((i = 0; i < MON_COUNT; i++)); do
-        batch_cmd+="dispatch focusmonitor ${MONITORS[$i]} ; "
-        batch_cmd+="dispatch workspace ${STRIP[$i]} ; "
+        monitor_lua=$(jq -Rn --arg name "${MONITORS[$i]}" '$name')
+        batch_cmd+="hl.dispatch(hl.dsp.focus({ monitor = $monitor_lua })); "
+        batch_cmd+="hl.dispatch(hl.dsp.focus({ workspace = \"${STRIP[$i]}\" })); "
     done
-    batch_cmd+="dispatch focusmonitor ${MONITORS[$focus_idx]}"
-    hyprctl --batch "$batch_cmd" > /dev/null 2>&1
+    monitor_lua=$(jq -Rn --arg name "${MONITORS[$focus_idx]}" '$name')
+    batch_cmd+="hl.dispatch(hl.dsp.focus({ monitor = $monitor_lua }))"
+    hyprctl eval "$batch_cmd"
 }
 
 # Detect active monitor index

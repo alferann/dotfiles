@@ -1,0 +1,8 @@
+[Unit]
+Description=Detect CPU locked at minimum frequency (Framework EC bug)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/cpu_freq_watch.sh
+StandardOutput=journal
+StandardError=journal

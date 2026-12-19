@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# Dynamically generates keybinds help from annotations in keybinds.conf
-# Annotation format: # @help:SECTION:Description or # @help:SECTION:Description:Key override
+# Generate keybinds help from annotations in the active Lua configuration.
+# Annotation format: -- @help:SECTION:Description[:Key override]
 
-KEYBINDS_CONF="$HOME/.config/hypr/conf.d/keybinds.conf"
+KEYBINDS_CONF="$HOME/.config/hypr/conf/keybinds.lua"
 
 # Load pywal colors
 set +u
@@ -55,12 +55,13 @@ translate_key() {
 # Storage: associative array section -> HTML rows
 declare -A SECTION_ROWS
 
-# Parse keybinds.conf
+# Parse the quoted key combination in hl.bind calls.
+bind_pattern='^hl\.bind\("([^"]+)"'
 while IFS= read -r line; do
-    [[ "$line" == *"# @help:"* ]] || continue
+    [[ "$line" == *"-- @help:"* ]] || continue
 
     # Extract annotation
-    annotation="${line##*# @help:}"
+    annotation="${line##*-- @help:}"
 
     # Split on colon (max 3 fields)
     IFS=':' read -r section description key_override <<< "$annotation"
@@ -70,18 +71,20 @@ while IFS= read -r line; do
         key_display="$key_override"
     else
         # Auto-extract mode: parse the bind line
-        bind_part="${line%%# @help:*}"
+        bind_part="${line%%-- @help:*}"
 
         # Skip standalone comments (no bind statement)
-        if [[ ! "$bind_part" =~ ^bind ]]; then
+        if [[ ! "$bind_part" =~ $bind_pattern ]]; then
             continue
         fi
 
-        # Extract modifiers and key from: bind[flags] = MODS, KEY, ...
-        bind_body="${bind_part#*= }"
-        raw_mods="${bind_body%%,*}"
-        rest="${bind_body#*,}"
-        raw_key="${rest%%,*}"
+        combination="${BASH_REMATCH[1]}"
+        raw_key="${combination##* + }"
+        raw_mods=""
+        if [[ "$combination" == *" + "* ]]; then
+            raw_mods="${combination% + *}"
+            raw_mods="${raw_mods// + / }"
+        fi
 
         mod_display="$(parse_modifiers "$raw_mods")"
         key_translated="$(translate_key "$raw_key")"
